@@ -1,0 +1,59 @@
+# f1-explained
+
+A command-line tool that explains Formula 1 races and pit strategy in plain English, for people who are new to the sport. It pulls race data from the free [OpenF1 API](https://openf1.org) and turns it into short, readable stories.
+
+## What it does
+- `f1 explain`: tells the story of one driver's race (starting tyres, each pit stop, overall strategy).
+- `f1 why-pit`: explains why a driver pitted on a particular lap (tyre wear, undercut, defence).
+- `f1 glossary`: defines common F1 terms like *undercut*, *DRS*, and *stint*.
+
+## Installation
+Requires Python 3.10+.
+
+```bash
+git clone <your-repo-url>
+cd f1-explained
+python -m venv .venv
+source .venv/Scripts/activate    # Git Bash on Windows (macOS/Linux: source .venv/bin/activate)
+pip install -e .
+```
+
+## Usage
+```bash
+f1 explain --year 2024 --race Monza --driver NOR
+f1 why-pit --year 2024 --race Monza --driver NOR --lap 14 --gap-ahead 1.8
+f1 glossary undercut
+f1 glossary            # list all terms
+```
+`--race` accepts a country, circuit, or location. `--driver` accepts a 3-letter code (`VER`) or car number. Add `--data-dir <folder>` to read saved JSON files instead of the network.
+
+## Examples
+These outputs come from the sample fixture data in `tests/fixtures/` (synthetic values, not real results):
+
+```
+$ f1 explain --year 2024 --race Monza --driver NOR --data-dir tests/fixtures
+Lando Norris started the race on soft tyres.
+On lap 14, Lando Norris pitted and switched to medium tyres (about 23.1s in the pit lane), ending a 14-lap stint on softs.
+On lap 35, Lando Norris pitted and switched to hard tyres (about 22.8s in the pit lane), ending a 21-lap stint on mediums.
+Overall that was a two-stop strategy.
+
+$ f1 why-pit --year 2024 --race Monza --driver NOR --lap 14 --gap-ahead 1.8 --data-dir tests/fixtures
+He came in from soft tyres that were 14 laps old and fitted fresh mediums.
+Tyre wear: softs usually last about 18 laps, so at 14 laps the grip was fading and lap times would have started to drop.
+Undercut: the car ahead was only 1.8s away. ...
+
+$ f1 glossary undercut
+undercut: Pitting before a rival so fresh tyres give faster laps, letting you jump ahead when they stop.
+```
+
+## Running the tests
+```bash
+pip install -e ".[dev]"
+pytest -v
+```
+Tests run fully offline using fixtures.
+
+## Known limitations
+- Tyre-life figures are rough teaching heuristics, not real team models.
+- Gaps to cars ahead/behind are passed in manually for now.
+- Only race sessions with stint and pit data are supported; live data is not.

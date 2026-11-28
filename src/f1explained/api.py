@@ -1,0 +1,65 @@
+"""OpenF1 access. Network and file-backed fetchers share one signature
+(`fetch(endpoint, **params) -> list[dict]`) so tests and CI never need the network."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Callable
+
+import requests
+
+BASE_URL = "https://api.openf1.org/v1"
+
+Fetch = Callable[..., list]
+
+
+class OpenF1Error(Exception):
+    """Raised when data can't be fetched or something isn't found."""
+
+
+def http_fetch(endpoint: str, **params) -> list:
+    try:
+        resp = requests.get(f"{BASE_URL}/{endpoint}", params=params, timeout=15)
+        resp.raise_for_status()
+        return resp.json()
+    except (requests.RequestException, ValueError) as exc:
+        raise OpenF1Error(f"Could not get '{endpoint}' from OpenF1: {exc}") from exc
+
+
+def file_fetch(data_dir: str | Path) -> Fetch:
+    """Fetcher that reads `<data_dir>/<endpoint>.json` and filters by params."""
+    base = Path(data_dir)
+
+    def fetch(endpoint: str, **params) -> list:
+        path = base / f"{endpoint}.json"
+        if not path.exists():
+            raise OpenF1Error(f"No data file for '{endpoint}' in {base}")
+        items = json.loads(path.read_text(encoding="utf-8"))
+        return [
+            item
+            for item in items
+            if all(str(item.get(k)) == str(v) for k, v in params.items())
+        ]
+
+    return fetch
+
+
+def find_session(year: int, race: str, session_name: str = "Race", fetch: Fetch = http_fetch) -> dict:
+    """Find one session by year and a race name (country, circuit or location)."""
+    sessions = fetch("sessions", year=year, session_name=session_name)
+    wanted = race.strip().lower()
+    for s in sessions:
+        names = (s.get("country_name"), s.get("circuit_short_name"), s.get("location"))
+        if any(n and n.lower() == wanted for n in names):
+            return s
+    raise OpenF1Error(f"No {session_name} session found for '{race}' in {year}")
+
+
+def find_driver(drivers: list, ident: str) -> dict:
+    """Match a driver by 3-letter acronym (VER) or car number (1)."""
+    ident = ident.strip().upper()
+    for d in drivers:
+        if str(d.get("name_acronym", "")).upper() == ident or str(d.get("driver_number")) == ident:
+            return d
+    raise OpenF1Error(f"No driver '{ident}' in this session")
