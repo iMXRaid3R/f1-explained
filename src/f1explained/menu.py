@@ -7,7 +7,7 @@ that talks to the user, and only through those two functions."""
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import datetime, timezone
 from typing import Callable
 
 from .api import Fetch, OpenF1Error
@@ -36,10 +36,34 @@ def choose(ask: Ask, say: Say, title: str, options: list[str]) -> int | None:
         say(f"Please type a number from 1 to {len(options)}, or q to quit.")
 
 
-def race_label(session: dict) -> str:
+def _when(value: str | None) -> datetime | None:
+    """Parse an OpenF1 date like '2024-09-01T13:00:00+00:00'; None if missing or unreadable."""
+    try:
+        parsed = datetime.fromisoformat(value)
+    except (TypeError, ValueError):
+        return None
+    return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
+
+
+def race_status(session: dict, now: datetime) -> str | None:
+    """'upcoming' if the race hasn't started, 'live' if it's running now, else None (finished)."""
+    start, end = _when(session.get("date_start")), _when(session.get("date_end"))
+    if start and now < start:
+        return "upcoming"
+    if start and end and now < end:
+        return "live"
+    return None
+
+
+# Shown after a race in the list, and explained if the user picks it anyway.
+TAGS = {"upcoming": "[upcoming, no data yet]", "live": "[live now, data after the race]", "no data": "[no data]"}
+
+
+def race_label(session: dict, status: str | None = None) -> str:
     when = (session.get("date_start") or "")[:10]
     place = f"{session.get('country_name')} ({session.get('circuit_short_name')})"
-    return f"{when}  {place}" if when else place
+    label = f"{when}  {place}" if when else place
+    return f"{label}  {TAGS[status]}" if status else label
 
 
 def driver_label(driver: dict) -> str:
@@ -59,10 +83,10 @@ def ask_year(ask: Ask, say: Say, this_year: int) -> int | None:
         say(f"Please type a year from {FIRST_YEAR} to {this_year}.")
 
 
-def pick_race(fetch: Fetch, ask: Ask, say: Say, this_year: int) -> tuple[dict, dict] | None:
+def pick_race(fetch: Fetch, ask: Ask, say: Say, now: datetime) -> tuple[dict, dict] | None:
     """Ask for a season, race and driver. Returns (session, driver), or None to quit."""
     while True:
-        year = ask_year(ask, say, this_year)
+        year = ask_year(ask, say, now.year)
         if year is None:
             return None
         races = sorted(fetch("sessions", year=year, session_name="Race"), key=lambda s: s.get("date_start") or "")
@@ -70,15 +94,28 @@ def pick_race(fetch: Fetch, ask: Ask, say: Say, this_year: int) -> tuple[dict, d
             break
         say(f"No races found for {year}. Try another season.")
 
+    # Upcoming/live comes from the race dates. "No data" is only known once someone picks the
+    # race (checking every race up front would mean one extra request per race), so remember it.
+    no_data: set[int] = set()
     while True:
-        picked = choose(ask, say, f"\nRaces in {year}:", [race_label(s) for s in races])
+        statuses = [race_status(s, now) or ("no data" if s["session_key"] in no_data else None) for s in races]
+        picked = choose(ask, say, f"\nRaces in {year}:", [race_label(s, st) for s, st in zip(races, statuses)])
         if picked is None:
             return None
-        session = races[picked]
+        session, status = races[picked], statuses[picked]
+        if status == "upcoming":
+            say(f"That race hasn't happened yet (it starts {session['date_start'][:10]}), "
+                "so there's no data to explain. Pick another race.")
+            continue
+        if status == "live":
+            say("That race is happening right now. OpenF1 only shares its data with free users "
+                "once it has finished. Pick another race.")
+            continue
         drivers = sorted(fetch("drivers", session_key=session["session_key"]), key=driver_label)
         if drivers:
             break
-        say("No driver data for that race yet. Pick another one.")
+        no_data.add(session["session_key"])
+        say("OpenF1 has no data for that race, so there's nothing to explain. Pick another race.")
 
     picked = choose(ask, say, "\nDrivers:", [driver_label(d) for d in drivers])
     return None if picked is None else (session, drivers[picked])
@@ -116,13 +153,15 @@ def explain_term(ask: Ask, say: Say) -> None:
         say(exc.args[0])
 
 
-def run_menu(fetch: Fetch, ask: Ask | None = None, say: Say | None = None, this_year: int | None = None) -> int:
-    """Run the menu until the user quits. Returns the exit code."""
+def run_menu(fetch: Fetch, ask: Ask | None = None, say: Say | None = None, now: datetime | None = None) -> int:
+    """Run the menu until the user quits. Returns the exit code.
+
+    `now` decides which races count as upcoming or live; tests pass a fixed time."""
     # Look up input/print when called (not as default values), so tests can swap them out.
     ask = ask or input
     say = say or print
     say("F1 explained: pick a race and a driver, and get their race in plain English.")
-    picked = pick_race(fetch, ask, say, this_year or date.today().year)
+    picked = pick_race(fetch, ask, say, now or datetime.now(timezone.utc))
     if picked is None:
         return 0
     race = load_driver_race(fetch, *picked)

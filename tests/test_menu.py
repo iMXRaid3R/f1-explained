@@ -1,7 +1,10 @@
 import builtins
+from datetime import datetime, timezone
 
 from f1explained.cli import main
-from f1explained.menu import choose, run_menu
+from f1explained.menu import choose, race_status, run_menu
+
+NOW = datetime(2024, 12, 1, tzinfo=timezone.utc)  # after Monza, a week before Abu Dhabi (fixtures)
 
 
 def scripted(*answers):
@@ -16,9 +19,9 @@ def scripted(*answers):
     return ask, printed.append, printed
 
 
-def run(fetch, *answers):
+def run(fetch, *answers, now=NOW):
     ask, say, printed = scripted(*answers)
-    code = run_menu(fetch, ask=ask, say=say, this_year=2024)
+    code = run_menu(fetch, ask=ask, say=say, now=now)
     return code, "\n".join(printed)
 
 
@@ -70,10 +73,34 @@ def test_bad_year_and_empty_season_are_asked_again(fetch):
     assert "No races found for 2023." in out
 
 
-def test_race_without_driver_data_returns_to_race_list(fetch):
+def test_race_without_data_is_marked_after_trying_it(fetch):
     code, out = run(fetch, "2024", "1", "q")  # Bahrain has no driver data in the fixtures
-    assert "No driver data for that race yet." in out
-    assert out.count("Races in 2024:") == 2
+    assert "OpenF1 has no data for that race" in out
+    first_list, second_list = out.split("Races in 2024:")[1:]
+    assert "Bahrain (Sakhir)  [no data]" not in first_list
+    assert "Bahrain (Sakhir)  [no data]" in second_list
+
+
+def test_upcoming_race_is_marked_and_explained(fetch):
+    code, out = run(fetch, "2024", "3", "q")
+    assert "2024-12-08  United Arab Emirates (Yas Marina Circuit)  [upcoming, no data yet]" in out
+    assert "That race hasn't happened yet (it starts 2024-12-08)" in out
+    assert "Drivers:" not in out
+
+
+def test_live_race_is_marked_and_explained(fetch):
+    code, out = run(fetch, "2024", "3", "q", now=datetime(2024, 12, 8, 14, 0, tzinfo=timezone.utc))
+    assert "[live now, data after the race]" in out
+    assert "That race is happening right now." in out
+
+
+def test_race_status_from_dates():
+    race = {"date_start": "2024-12-08T13:00:00+00:00", "date_end": "2024-12-08T15:00:00+00:00"}
+    assert race_status(race, datetime(2024, 12, 8, 12, 59, tzinfo=timezone.utc)) == "upcoming"
+    assert race_status(race, datetime(2024, 12, 8, 13, 0, tzinfo=timezone.utc)) == "live"
+    assert race_status(race, datetime(2024, 12, 8, 15, 0, tzinfo=timezone.utc)) is None
+    assert race_status({}, NOW) is None  # no dates: treat as a normal past race
+    assert race_status({"date_start": "soon"}, NOW) is None  # unreadable date
 
 
 def test_cli_menu_command_quits_on_ctrl_d(monkeypatch, capsys, data_dir):
