@@ -86,7 +86,7 @@ def main(argv: list[str] | None = None) -> int:
             lines = explain_race(name, stints, pits)
         else:
             gap_ahead, gap_behind = _gaps(args, fetch, key, number, stints)
-            lines = why_pit(stints, args.lap, gap_ahead, gap_behind)
+            lines = why_pit(name, stints, args.lap, gap_ahead, gap_behind)
         print("\n".join(lines))
         return 0
     except (api.OpenF1Error, ValueError, KeyError) as exc:

@@ -22,6 +22,7 @@ def find_pit_transition(stints: list[Stint], lap: int) -> tuple[Stint, Stint]:
 
 
 def why_pit(
+    driver_name: str,
     stints: list[Stint],
     lap: int,
     gap_ahead: float | None = None,
@@ -33,7 +34,7 @@ def why_pit(
     life = TYPICAL_LIFE.get(prev.compound)
 
     reasons = [
-        f"He came in from {prev.compound.lower()} tyres that were {tyre_age} laps old "
+        f"{driver_name} came in from {prev.compound.lower()} tyres that were {tyre_age} laps old "
         f"and fitted fresh {cur.compound.lower()}s."
     ]
 
@@ -51,7 +52,7 @@ def why_pit(
     if gap_ahead is not None and gap_ahead <= UNDERCUT_GAP_S:
         reasons.append(
             f"Undercut: the car ahead was only {gap_ahead:.1f}s away. Stopping first lets fresh tyres "
-            "set quicker laps, so he can jump ahead when the rival makes their own stop."
+            "set quicker laps, so the driver can jump ahead when the rival makes their own stop."
         )
     if gap_behind is not None and gap_behind <= DEFEND_GAP_S:
         reasons.append(

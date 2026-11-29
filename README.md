@@ -54,7 +54,7 @@ On lap 35, Lando Norris pitted and switched to hard tyres (about 22.8s in the pi
 Overall that was a two-stop strategy.
 
 $ f1 why-pit --year 2024 --race Monza --driver NOR --lap 14 --data-dir tests/fixtures
-He came in from soft tyres that were 14 laps old and fitted fresh mediums.
+Lando Norris came in from soft tyres that were 14 laps old and fitted fresh mediums.
 Tyre wear: softs usually last about 18 laps, so at 14 laps the grip was fading and lap times would have started to drop.
 Undercut: the car ahead was only 1.6s away. ...
 
