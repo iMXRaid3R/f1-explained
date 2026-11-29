@@ -20,7 +20,7 @@ Due: the Sunday before exam week, 11:59 PM. Submit the public repo link on Canva
 - [ ] README: review every claim against actual behavior (after the real-data check)
 - [x] AGENTS.md: add naming and commit-message conventions
 - [x] Code quality: `why-pit` says "He came in"; use neutral wording
-- [ ] Code quality: tidy `cli._load_driver_data` (returns six values)
+- [x] Code quality: `cli._load_driver_data` (six-value tuple) replaced by `_load_driver_race` returning a `_DriverRace` dataclass
 - [ ] AI_USAGE.md: rewrite in my own words; remove placeholders; add how each mistake was caught; fill in "What I would change"
 - [ ] Understanding check: be able to explain every line in `src/` and `tests/`
 - [ ] Final: tests pass locally, Actions green on `main`, submit repo link on Canvas
