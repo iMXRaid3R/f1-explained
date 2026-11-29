@@ -140,3 +140,24 @@ def test_http_fetch_non_list_response_raises(monkeypatch):
     monkeypatch.setattr(api.requests, "get", fake_get)
     with pytest.raises(api.OpenF1Error, match="Unexpected response"):
         api.http_fetch("stints")
+
+
+def _http_error(status_code, data):
+    """A fake response that fails with `status_code`, the way requests reports it."""
+    response = FakeResponse(data=data, status_code=status_code)
+    response.status_error = requests.HTTPError(f"{status_code} Client Error", response=response)
+    return response
+
+
+def test_http_404_no_results_is_an_empty_list(monkeypatch):
+    # Real OpenF1 reply for a driver with no pit stops (Stroll, Sao Paulo 2024).
+    fake_get, _ = fake_get_returning(_http_error(404, {"detail": "No results found."}))
+    monkeypatch.setattr(api.requests, "get", fake_get)
+    assert api.http_fetch("pit", session_key=9636, driver_number=18) == []
+
+
+def test_http_429_says_to_wait(monkeypatch):
+    fake_get, _ = fake_get_returning(_http_error(429, {"detail": "Rate limit exceeded. Max 30 requests/minute."}))
+    monkeypatch.setattr(api.requests, "get", fake_get)
+    with pytest.raises(api.OpenF1Error, match="Wait a minute"):
+        api.http_fetch("intervals")

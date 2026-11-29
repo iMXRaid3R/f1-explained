@@ -17,6 +17,9 @@ LIVE_MARGIN_MIN = 30
 
 Fetch = Callable[..., list]
 
+# OpenF1's `detail` when a query matches nothing. It sends this with a 404 instead of an empty list.
+NO_RESULTS = "No results found."
+
 
 class OpenF1Error(Exception):
     """Raised when data can't be fetched or something isn't found."""
@@ -37,8 +40,13 @@ def http_fetch(endpoint: str, **params) -> list:
         resp.raise_for_status()
         data = resp.json()
     except requests.HTTPError as exc:
+        status = getattr(exc.response, "status_code", None)
+        if status == 404 and _detail(exc.response) == f" ({NO_RESULTS})":
+            return []  # OpenF1 answers "nothing matched" with a 404, e.g. a driver who never pitted
         message = f"OpenF1 refused '{endpoint}': {exc}{_detail(exc.response)}"
-        if getattr(exc.response, "status_code", None) == 401:  # the free API has no logins, so 401 = live lock
+        if status == 429:
+            message += "\nOpenF1 allows about 30 requests a minute for free. Wait a minute and try again."
+        if status == 401:  # the free API has no logins, so 401 = live lock
             message += (
                 f"\nThis usually means an F1 session is live: OpenF1 pauses free access from {LIVE_MARGIN_MIN} "
                 f"minutes before a session starts until {LIVE_MARGIN_MIN} minutes after it ends, even for past races. "
