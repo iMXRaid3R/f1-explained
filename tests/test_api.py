@@ -63,6 +63,19 @@ def test_file_fetch_missing_endpoint_raises(tmp_path):
         api.file_fetch(tmp_path)("stints")
 
 
+def test_file_fetch_invalid_json_raises(tmp_path):
+    (tmp_path / "stints.json").write_text("not json")
+    with pytest.raises(api.OpenF1Error, match="not valid JSON"):
+        api.file_fetch(tmp_path)("stints")
+
+
+def test_file_fetch_object_instead_of_list_raises(tmp_path):
+    # Used to crash with an AttributeError traceback.
+    (tmp_path / "stints.json").write_text('{"oops": 1}')
+    with pytest.raises(api.OpenF1Error, match="JSON list of objects"):
+        api.file_fetch(tmp_path)("stints")
+
+
 def test_http_fetch_returns_list_and_sends_params(monkeypatch):
     fake_get, calls = fake_get_returning(FakeResponse(data=[{"stint_number": 1}]))
     monkeypatch.setattr(api.requests, "get", fake_get)
@@ -84,6 +97,15 @@ def test_http_fetch_http_error_raises(monkeypatch):
     monkeypatch.setattr(api.requests, "get", fake_get)
     with pytest.raises(api.OpenF1Error, match="404"):
         api.http_fetch("stints")
+
+
+def test_http_fetch_refusal_includes_openf1_detail(monkeypatch):
+    refused = FakeResponse(data={"detail": "Live F1 session in progress"})
+    refused.status_error = requests.HTTPError("401 Client Error: Unauthorized", response=refused)
+    fake_get, _ = fake_get_returning(refused)
+    monkeypatch.setattr(api.requests, "get", fake_get)
+    with pytest.raises(api.OpenF1Error, match=r"401 .*\(Live F1 session in progress\)"):
+        api.http_fetch("sessions")
 
 
 def test_http_fetch_bad_json_raises(monkeypatch):

@@ -18,11 +18,22 @@ class OpenF1Error(Exception):
     """Raised when data can't be fetched or something isn't found."""
 
 
+def _detail(resp) -> str:
+    """OpenF1 explains most refusals in a JSON `detail` field; return it in brackets, or ''."""
+    try:
+        detail = resp.json().get("detail")
+    except (AttributeError, ValueError):  # no response, not JSON, or not a dict
+        return ""
+    return f" ({detail})" if detail else ""
+
+
 def http_fetch(endpoint: str, **params) -> list:
     try:
         resp = requests.get(f"{BASE_URL}/{endpoint}", params=params, timeout=15)
         resp.raise_for_status()
         data = resp.json()
+    except requests.HTTPError as exc:  # e.g. 401 while a live session is on
+        raise OpenF1Error(f"OpenF1 refused '{endpoint}': {exc}{_detail(exc.response)}") from exc
     except (requests.RequestException, ValueError) as exc:
         raise OpenF1Error(f"Could not get '{endpoint}' from OpenF1: {exc}") from exc
     # OpenF1 normally returns a list; an error comes back as a dict like {"detail": "..."}.
@@ -39,7 +50,12 @@ def file_fetch(data_dir: str | Path) -> Fetch:
         path = base / f"{endpoint}.json"
         if not path.exists():
             raise OpenF1Error(f"No data file for '{endpoint}' in {base}")
-        items = json.loads(path.read_text(encoding="utf-8"))
+        try:
+            items = json.loads(path.read_text(encoding="utf-8"))
+        except ValueError as exc:
+            raise OpenF1Error(f"{path} is not valid JSON: {exc}") from exc
+        if not isinstance(items, list) or not all(isinstance(item, dict) for item in items):
+            raise OpenF1Error(f"{path} should contain a JSON list of objects, like an OpenF1 response")
         return [
             item
             for item in items

@@ -72,4 +72,4 @@ Tests run fully offline using fixtures.
 - Tyre-life figures are rough teaching heuristics, not real team models.
 - Gaps are read at the moment the stop lap began; OpenF1 `intervals` exists only for races from 2023 onwards.
 - Only race sessions with stint and pit data are supported; live data is not.
-- While an F1 session is running live, OpenF1 limits all data, including past races, to paying users. During that time network commands fail with `error: Could not get 'sessions' from OpenF1: 401 Client Error: Unauthorized ...`. Try again after the session, or use `--data-dir` with saved files.
+- While an F1 session is running live, OpenF1 limits all data, including past races, to paying users. During that time network commands fail with `error: OpenF1 refused 'sessions': 401 Client Error: Unauthorized ... (Live F1 session in progress. ...)`. Try again after the session, or use `--data-dir` with saved files.
