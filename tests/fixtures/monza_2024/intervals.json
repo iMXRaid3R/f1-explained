@@ -1,0 +1,4114 @@
+[
+ {
+  "date": "2024-09-01T13:21:01.783000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.202,
+  "driver_number": 43,
+  "gap_to_leader": 30.566
+ },
+ {
+  "date": "2024-09-01T13:21:02.202000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 4.12,
+  "driver_number": 3,
+  "gap_to_leader": 54.239
+ },
+ {
+  "date": "2024-09-01T13:21:02.619000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 2.062,
+  "driver_number": 16,
+  "gap_to_leader": 2.062
+ },
+ {
+  "date": "2024-09-01T13:21:03.081000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.671,
+  "driver_number": 24,
+  "gap_to_leader": 33.537
+ },
+ {
+  "date": "2024-09-01T13:21:03.124000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.313,
+  "driver_number": 77,
+  "gap_to_leader": 31.879
+ },
+ {
+  "date": "2024-09-01T13:21:03.177000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 2.899,
+  "driver_number": 55,
+  "gap_to_leader": 6.185
+ },
+ {
+  "date": "2024-09-01T13:21:03.258000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.744,
+  "driver_number": 11,
+  "gap_to_leader": 11.72
+ },
+ {
+  "date": "2024-09-01T13:21:03.666000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.207,
+  "driver_number": 43,
+  "gap_to_leader": 30.58
+ },
+ {
+  "date": "2024-09-01T13:21:03.807000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.646,
+  "driver_number": 10,
+  "gap_to_leader": 50.248
+ },
+ {
+  "date": "2024-09-01T13:21:03.823000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.17,
+  "driver_number": 4,
+  "gap_to_leader": 3.232
+ },
+ {
+  "date": "2024-09-01T13:21:04.347000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.455,
+  "driver_number": 20,
+  "gap_to_leader": 23.332
+ },
+ {
+  "date": "2024-09-01T13:21:04.368000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 2.744,
+  "driver_number": 18,
+  "gap_to_leader": 27.361
+ },
+ {
+  "date": "2024-09-01T13:21:04.389000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 8.2,
+  "driver_number": 23,
+  "gap_to_leader": 20.082
+ },
+ {
+  "date": "2024-09-01T13:21:04.790000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.665,
+  "driver_number": 24,
+  "gap_to_leader": 33.544
+ },
+ {
+  "date": "2024-09-01T13:21:04.930000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.31,
+  "driver_number": 77,
+  "gap_to_leader": 31.89
+ },
+ {
+  "date": "2024-09-01T13:21:05.140000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 13.367,
+  "driver_number": 63,
+  "gap_to_leader": 46.617
+ },
+ {
+  "date": "2024-09-01T13:21:05.148000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.99,
+  "driver_number": 44,
+  "gap_to_leader": 8.175
+ },
+ {
+  "date": "2024-09-01T13:21:05.599000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.261,
+  "driver_number": 31,
+  "gap_to_leader": 24.593
+ },
+ {
+  "date": "2024-09-01T13:21:05.689000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 2.02,
+  "driver_number": 16,
+  "gap_to_leader": 2.02
+ },
+ {
+  "date": "2024-09-01T13:21:06.058000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 7.197,
+  "driver_number": 27,
+  "gap_to_leader": 61.321
+ },
+ {
+  "date": "2024-09-01T13:21:06.589000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.662,
+  "driver_number": 24,
+  "gap_to_leader": 33.552
+ },
+ {
+  "date": "2024-09-01T13:21:06.741000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 2.943,
+  "driver_number": 55,
+  "gap_to_leader": 6.175
+ },
+ {
+  "date": "2024-09-01T13:21:06.871000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.167,
+  "driver_number": 4,
+  "gap_to_leader": 3.187
+ },
+ {
+  "date": "2024-09-01T13:21:06.934000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.771,
+  "driver_number": 1,
+  "gap_to_leader": 9.946
+ },
+ {
+  "date": "2024-09-01T13:21:07.553000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.197,
+  "driver_number": 43,
+  "gap_to_leader": 30.558
+ },
+ {
+  "date": "2024-09-01T13:21:07.932000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.453,
+  "driver_number": 20,
+  "gap_to_leader": 23.535
+ },
+ {
+  "date": "2024-09-01T13:21:07.982000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 4.35,
+  "driver_number": 3,
+  "gap_to_leader": 54.598
+ },
+ {
+  "date": "2024-09-01T13:21:08.292000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 2.705,
+  "driver_number": 18,
+  "gap_to_leader": 27.298
+ },
+ {
+  "date": "2024-09-01T13:21:08.609000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.958,
+  "driver_number": 44,
+  "gap_to_leader": 8.133
+ },
+ {
+  "date": "2024-09-01T13:21:08.656000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.74,
+  "driver_number": 11,
+  "gap_to_leader": 11.686
+ },
+ {
+  "date": "2024-09-01T13:21:08.736000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.66,
+  "driver_number": 10,
+  "gap_to_leader": 50.277
+ },
+ {
+  "date": "2024-09-01T13:21:08.817000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.301,
+  "driver_number": 77,
+  "gap_to_leader": 31.859
+ },
+ {
+  "date": "2024-09-01T13:21:09.211000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 7.07,
+  "driver_number": 27,
+  "gap_to_leader": 61.309
+ },
+ {
+  "date": "2024-09-01T13:21:09.237000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.354,
+  "driver_number": 31,
+  "gap_to_leader": 24.889
+ },
+ {
+  "date": "2024-09-01T13:21:09.255000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 13.391,
+  "driver_number": 63,
+  "gap_to_leader": 46.636
+ },
+ {
+  "date": "2024-09-01T13:21:09.935000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.019,
+  "driver_number": 55,
+  "gap_to_leader": 6.206
+ },
+ {
+  "date": "2024-09-01T13:21:10.412000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.78,
+  "driver_number": 1,
+  "gap_to_leader": 9.913
+ },
+ {
+  "date": "2024-09-01T13:21:10.479000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 2.223,
+  "driver_number": 16,
+  "gap_to_leader": 2.223
+ },
+ {
+  "date": "2024-09-01T13:21:10.497000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.659,
+  "driver_number": 24,
+  "gap_to_leader": 33.518
+ },
+ {
+  "date": "2024-09-01T13:21:11.495000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 8.257,
+  "driver_number": 23,
+  "gap_to_leader": 19.977
+ },
+ {
+  "date": "2024-09-01T13:21:11.530000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.201,
+  "driver_number": 43,
+  "gap_to_leader": 30.499
+ },
+ {
+  "date": "2024-09-01T13:21:11.582000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.087,
+  "driver_number": 4,
+  "gap_to_leader": 3.31
+ },
+ {
+  "date": "2024-09-01T13:21:11.827000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 2.607,
+  "driver_number": 18,
+  "gap_to_leader": 27.496
+ },
+ {
+  "date": "2024-09-01T13:21:11.871000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.969,
+  "driver_number": 44,
+  "gap_to_leader": 8.175
+ },
+ {
+  "date": "2024-09-01T13:21:12.110000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.717,
+  "driver_number": 11,
+  "gap_to_leader": 11.63
+ },
+ {
+  "date": "2024-09-01T13:21:12.851000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.356,
+  "driver_number": 77,
+  "gap_to_leader": 31.855
+ },
+ {
+  "date": "2024-09-01T13:21:12.912000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.596,
+  "driver_number": 10,
+  "gap_to_leader": 50.232
+ },
+ {
+  "date": "2024-09-01T13:21:13.123000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 4.357,
+  "driver_number": 3,
+  "gap_to_leader": 54.634
+ },
+ {
+  "date": "2024-09-01T13:21:13.245000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 25.869,
+  "driver_number": 63,
+  "gap_to_leader": 46.651
+ },
+ {
+  "date": "2024-09-01T13:21:13.649000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.796,
+  "driver_number": 1,
+  "gap_to_leader": 9.971
+ },
+ {
+  "date": "2024-09-01T13:21:13.947000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 2.249,
+  "driver_number": 16,
+  "gap_to_leader": 2.249
+ },
+ {
+  "date": "2024-09-01T13:21:14.476000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.631,
+  "driver_number": 24,
+  "gap_to_leader": 33.486
+ },
+ {
+  "date": "2024-09-01T13:21:14.696000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.112,
+  "driver_number": 55,
+  "gap_to_leader": 6.422
+ },
+ {
+  "date": "2024-09-01T13:21:15.063000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.082,
+  "driver_number": 4,
+  "gap_to_leader": 3.331
+ },
+ {
+  "date": "2024-09-01T13:21:15.073000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 7.001,
+  "driver_number": 27,
+  "gap_to_leader": 61.599
+ },
+ {
+  "date": "2024-09-01T13:21:15.112000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.262,
+  "driver_number": 43,
+  "gap_to_leader": 30.758
+ },
+ {
+  "date": "2024-09-01T13:21:15.145000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.547,
+  "driver_number": 20,
+  "gap_to_leader": 23.524
+ },
+ {
+  "date": "2024-09-01T13:21:15.346000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.701,
+  "driver_number": 11,
+  "gap_to_leader": 11.672
+ },
+ {
+  "date": "2024-09-01T13:21:16.212000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 25.84,
+  "driver_number": 63,
+  "gap_to_leader": 46.69
+ },
+ {
+  "date": "2024-09-01T13:21:16.305000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.289,
+  "driver_number": 31,
+  "gap_to_leader": 24.813
+ },
+ {
+  "date": "2024-09-01T13:21:16.546000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.824,
+  "driver_number": 44,
+  "gap_to_leader": 8.246
+ },
+ {
+  "date": "2024-09-01T13:21:16.630000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.554,
+  "driver_number": 77,
+  "gap_to_leader": 32.312
+ },
+ {
+  "date": "2024-09-01T13:21:16.822000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.574,
+  "driver_number": 10,
+  "gap_to_leader": 50.225
+ },
+ {
+  "date": "2024-09-01T13:21:17.010000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 8.328,
+  "driver_number": 23,
+  "gap_to_leader": 20.014
+ },
+ {
+  "date": "2024-09-01T13:21:17.217000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 4.39,
+  "driver_number": 3,
+  "gap_to_leader": 54.622
+ },
+ {
+  "date": "2024-09-01T13:21:17.907000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 25.647,
+  "driver_number": 63,
+  "gap_to_leader": 46.688
+ },
+ {
+  "date": "2024-09-01T13:21:18.136000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.118,
+  "driver_number": 55,
+  "gap_to_leader": 6.449
+ },
+ {
+  "date": "2024-09-01T13:21:18.162000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.502,
+  "driver_number": 24,
+  "gap_to_leader": 33.814
+ },
+ {
+  "date": "2024-09-01T13:21:18.295000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.754,
+  "driver_number": 1,
+  "gap_to_leader": 10.0
+ },
+ {
+  "date": "2024-09-01T13:21:18.665000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 2.291,
+  "driver_number": 16,
+  "gap_to_leader": 2.291
+ },
+ {
+  "date": "2024-09-01T13:21:18.885000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 2.55,
+  "driver_number": 18,
+  "gap_to_leader": 27.363
+ },
+ {
+  "date": "2024-09-01T13:21:19.737000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 13.144,
+  "driver_number": 63,
+  "gap_to_leader": 46.696
+ },
+ {
+  "date": "2024-09-01T13:21:19.769000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.554,
+  "driver_number": 10,
+  "gap_to_leader": 50.244
+ },
+ {
+  "date": "2024-09-01T13:21:19.898000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.155,
+  "driver_number": 4,
+  "gap_to_leader": 3.446
+ },
+ {
+  "date": "2024-09-01T13:21:19.914000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.773,
+  "driver_number": 44,
+  "gap_to_leader": 8.222
+ },
+ {
+  "date": "2024-09-01T13:21:20.022000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.719,
+  "driver_number": 11,
+  "gap_to_leader": 11.719
+ },
+ {
+  "date": "2024-09-01T13:21:20.107000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 7.009,
+  "driver_number": 27,
+  "gap_to_leader": 61.643
+ },
+ {
+  "date": "2024-09-01T13:21:20.524000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 8.379,
+  "driver_number": 23,
+  "gap_to_leader": 20.009
+ },
+ {
+  "date": "2024-09-01T13:21:20.578000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.538,
+  "driver_number": 20,
+  "gap_to_leader": 23.552
+ },
+ {
+  "date": "2024-09-01T13:21:21.377000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 4.56,
+  "driver_number": 3,
+  "gap_to_leader": 54.785
+ },
+ {
+  "date": "2024-09-01T13:21:21.466000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.556,
+  "driver_number": 10,
+  "gap_to_leader": null
+ },
+ {
+  "date": "2024-09-01T13:21:21.604000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.753,
+  "driver_number": 1,
+  "gap_to_leader": 9.975
+ },
+ {
+  "date": "2024-09-01T13:21:21.772000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.245,
+  "driver_number": 31,
+  "gap_to_leader": 24.797
+ },
+ {
+  "date": "2024-09-01T13:21:22.219000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.348,
+  "driver_number": 43,
+  "gap_to_leader": 30.711
+ },
+ {
+  "date": "2024-09-01T13:21:22.966000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.122,
+  "driver_number": 55,
+  "gap_to_leader": 6.568
+ },
+ {
+  "date": "2024-09-01T13:21:23.274000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.549,
+  "driver_number": 10,
+  "gap_to_leader": 50.245
+ },
+ {
+  "date": "2024-09-01T13:21:23.322000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.672,
+  "driver_number": 11,
+  "gap_to_leader": 11.647
+ },
+ {
+  "date": "2024-09-01T13:21:23.669000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": null,
+  "driver_number": 63,
+  "gap_to_leader": 46.685
+ },
+ {
+  "date": "2024-09-01T13:21:23.770000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 8.438,
+  "driver_number": 23,
+  "gap_to_leader": 20.11
+ },
+ {
+  "date": "2024-09-01T13:21:23.819000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.624,
+  "driver_number": 77,
+  "gap_to_leader": 32.335
+ },
+ {
+  "date": "2024-09-01T13:21:23.855000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 2.414,
+  "driver_number": 16,
+  "gap_to_leader": 2.414
+ },
+ {
+  "date": "2024-09-01T13:21:24.057000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.534,
+  "driver_number": 20,
+  "gap_to_leader": 23.543
+ },
+ {
+  "date": "2024-09-01T13:21:24.305000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 7.013,
+  "driver_number": 27,
+  "gap_to_leader": 61.635
+ },
+ {
+  "date": "2024-09-01T13:21:24.336000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 4.629,
+  "driver_number": 3,
+  "gap_to_leader": 54.873
+ },
+ {
+  "date": "2024-09-01T13:21:24.370000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 2.577,
+  "driver_number": 18,
+  "gap_to_leader": 27.374
+ },
+ {
+  "date": "2024-09-01T13:21:24.755000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.806,
+  "driver_number": 44,
+  "gap_to_leader": 8.374
+ },
+ {
+  "date": "2024-09-01T13:21:25.116000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.178,
+  "driver_number": 4,
+  "gap_to_leader": 3.592
+ },
+ {
+  "date": "2024-09-01T13:21:25.234000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.211,
+  "driver_number": 31,
+  "gap_to_leader": 24.754
+ },
+ {
+  "date": "2024-09-01T13:21:25.316000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.479,
+  "driver_number": 24,
+  "gap_to_leader": null
+ },
+ {
+  "date": "2024-09-01T13:21:26.047000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 11.545,
+  "driver_number": 14,
+  "gap_to_leader": 45.031
+ },
+ {
+  "date": "2024-09-01T13:21:26.092000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 4.644,
+  "driver_number": 3,
+  "gap_to_leader": 54.888
+ },
+ {
+  "date": "2024-09-01T13:21:26.348000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.632,
+  "driver_number": 1,
+  "gap_to_leader": 10.006
+ },
+ {
+  "date": "2024-09-01T13:21:27.166000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 2.438,
+  "driver_number": 16,
+  "gap_to_leader": 2.438
+ },
+ {
+  "date": "2024-09-01T13:21:27.209000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.424,
+  "driver_number": 20,
+  "gap_to_leader": 23.534
+ },
+ {
+  "date": "2024-09-01T13:21:27.231000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.542,
+  "driver_number": 10,
+  "gap_to_leader": 50.227
+ },
+ {
+  "date": "2024-09-01T13:21:27.694000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.674,
+  "driver_number": 63,
+  "gap_to_leader": 46.705
+ },
+ {
+  "date": "2024-09-01T13:21:27.737000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.383,
+  "driver_number": 43,
+  "gap_to_leader": 30.757
+ },
+ {
+  "date": "2024-09-01T13:21:27.830000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 2.613,
+  "driver_number": 18,
+  "gap_to_leader": 27.367
+ },
+ {
+  "date": "2024-09-01T13:21:27.935000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 4.651,
+  "driver_number": 3,
+  "gap_to_leader": 54.896
+ },
+ {
+  "date": "2024-09-01T13:21:28.115000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.712,
+  "driver_number": 11,
+  "gap_to_leader": 11.718
+ },
+ {
+  "date": "2024-09-01T13:21:28.197000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.102,
+  "driver_number": 55,
+  "gap_to_leader": 6.694
+ },
+ {
+  "date": "2024-09-01T13:21:28.215000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 6.81,
+  "driver_number": 27,
+  "gap_to_leader": 61.595
+ },
+ {
+  "date": "2024-09-01T13:21:28.368000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.199,
+  "driver_number": 4,
+  "gap_to_leader": 3.637
+ },
+ {
+  "date": "2024-09-01T13:21:28.435000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 8.443,
+  "driver_number": 23,
+  "gap_to_leader": 20.162
+ },
+ {
+  "date": "2024-09-01T13:21:28.495000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.263,
+  "driver_number": 31,
+  "gap_to_leader": 24.797
+ },
+ {
+  "date": "2024-09-01T13:21:29.297000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.572,
+  "driver_number": 77,
+  "gap_to_leader": 32.329
+ },
+ {
+  "date": "2024-09-01T13:21:29.783000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 11.633,
+  "driver_number": 14,
+  "gap_to_leader": 45.447
+ },
+ {
+  "date": "2024-09-01T13:21:29.966000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.819,
+  "driver_number": 44,
+  "gap_to_leader": 8.513
+ },
+ {
+  "date": "2024-09-01T13:21:30.767000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.484,
+  "driver_number": 24,
+  "gap_to_leader": 33.813
+ },
+ {
+  "date": "2024-09-01T13:21:31.172000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 6.762,
+  "driver_number": 27,
+  "gap_to_leader": 61.635
+ },
+ {
+  "date": "2024-09-01T13:21:31.203000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 2.698,
+  "driver_number": 18,
+  "gap_to_leader": 27.495
+ },
+ {
+  "date": "2024-09-01T13:21:31.217000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.431,
+  "driver_number": 63,
+  "gap_to_leader": 46.878
+ },
+ {
+  "date": "2024-09-01T13:21:31.290000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.53,
+  "driver_number": 10,
+  "gap_to_leader": 50.235
+ },
+ {
+  "date": "2024-09-01T13:21:31.290000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.369,
+  "driver_number": 43,
+  "gap_to_leader": 30.736
+ },
+ {
+  "date": "2024-09-01T13:21:31.430000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.073,
+  "driver_number": 55,
+  "gap_to_leader": 6.71
+ },
+ {
+  "date": "2024-09-01T13:21:31.516000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.556,
+  "driver_number": 1,
+  "gap_to_leader": 10.069
+ },
+ {
+  "date": "2024-09-01T13:21:31.755000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 2.41,
+  "driver_number": 16,
+  "gap_to_leader": 2.41
+ },
+ {
+  "date": "2024-09-01T13:21:31.820000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 8.49,
+  "driver_number": 23,
+  "gap_to_leader": 20.137
+ },
+ {
+  "date": "2024-09-01T13:21:31.873000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 4.667,
+  "driver_number": 3,
+  "gap_to_leader": 54.894
+ },
+ {
+  "date": "2024-09-01T13:21:32.008000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.552,
+  "driver_number": 20,
+  "gap_to_leader": 23.714
+ },
+ {
+  "date": "2024-09-01T13:21:32.791000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.573,
+  "driver_number": 77,
+  "gap_to_leader": 32.309
+ },
+ {
+  "date": "2024-09-01T13:21:32.868000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 6.742,
+  "driver_number": 27,
+  "gap_to_leader": 61.63
+ },
+ {
+  "date": "2024-09-01T13:21:32.936000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.173,
+  "driver_number": 4,
+  "gap_to_leader": 3.583
+ },
+ {
+  "date": "2024-09-01T13:21:33.247000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.832,
+  "driver_number": 44,
+  "gap_to_leader": 8.542
+ },
+ {
+  "date": "2024-09-01T13:21:33.336000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.73,
+  "driver_number": 11,
+  "gap_to_leader": 11.799
+ },
+ {
+  "date": "2024-09-01T13:21:33.336000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.311,
+  "driver_number": 31,
+  "gap_to_leader": 25.025
+ },
+ {
+  "date": "2024-09-01T13:21:34.285000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.47,
+  "driver_number": 24,
+  "gap_to_leader": 33.779
+ },
+ {
+  "date": "2024-09-01T13:21:34.515000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.295,
+  "driver_number": 43,
+  "gap_to_leader": 30.79
+ },
+ {
+  "date": "2024-09-01T13:21:34.666000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 6.73,
+  "driver_number": 27,
+  "gap_to_leader": 61.626
+ },
+ {
+  "date": "2024-09-01T13:21:34.785000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.578,
+  "driver_number": 10,
+  "gap_to_leader": 50.456
+ },
+ {
+  "date": "2024-09-01T13:21:34.795000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.532,
+  "driver_number": 1,
+  "gap_to_leader": 10.074
+ },
+ {
+  "date": "2024-09-01T13:21:34.911000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 2.405,
+  "driver_number": 16,
+  "gap_to_leader": 2.405
+ },
+ {
+  "date": "2024-09-01T13:21:35.546000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.726,
+  "driver_number": 20,
+  "gap_to_leader": 23.863
+ },
+ {
+  "date": "2024-09-01T13:21:36.042000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 2.602,
+  "driver_number": 18,
+  "gap_to_leader": 27.627
+ },
+ {
+  "date": "2024-09-01T13:21:36.042000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 4.726,
+  "driver_number": 3,
+  "gap_to_leader": 54.961
+ },
+ {
+  "date": "2024-09-01T13:21:36.064000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.081,
+  "driver_number": 55,
+  "gap_to_leader": 6.664
+ },
+ {
+  "date": "2024-09-01T13:21:36.117000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.177,
+  "driver_number": 4,
+  "gap_to_leader": 3.582
+ },
+ {
+  "date": "2024-09-01T13:21:36.138000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.66,
+  "driver_number": 77,
+  "gap_to_leader": 32.45
+ },
+ {
+  "date": "2024-09-01T13:21:36.488000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.729,
+  "driver_number": 11,
+  "gap_to_leader": 11.803
+ },
+ {
+  "date": "2024-09-01T13:21:36.614000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 8.521,
+  "driver_number": 23,
+  "gap_to_leader": 20.239
+ },
+ {
+  "date": "2024-09-01T13:21:36.803000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.219,
+  "driver_number": 31,
+  "gap_to_leader": 25.082
+ },
+ {
+  "date": "2024-09-01T13:21:36.896000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 11.567,
+  "driver_number": 14,
+  "gap_to_leader": 45.381
+ },
+ {
+  "date": "2024-09-01T13:21:37.555000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.457,
+  "driver_number": 24,
+  "gap_to_leader": 33.907
+ },
+ {
+  "date": "2024-09-01T13:21:37.814000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.842,
+  "driver_number": 44,
+  "gap_to_leader": 8.506
+ },
+ {
+  "date": "2024-09-01T13:21:38.083000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.18,
+  "driver_number": 63,
+  "gap_to_leader": 46.561
+ },
+ {
+  "date": "2024-09-01T13:21:38.556000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 6.703,
+  "driver_number": 27,
+  "gap_to_leader": 61.597
+ },
+ {
+  "date": "2024-09-01T13:21:39.175000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.078,
+  "driver_number": 55,
+  "gap_to_leader": 6.66
+ },
+ {
+  "date": "2024-09-01T13:21:39.238000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.294,
+  "driver_number": 43,
+  "gap_to_leader": 30.921
+ },
+ {
+  "date": "2024-09-01T13:21:39.378000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.53,
+  "driver_number": 1,
+  "gap_to_leader": 10.036
+ },
+ {
+  "date": "2024-09-01T13:21:39.378000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 2.613,
+  "driver_number": 18,
+  "gap_to_leader": 27.695
+ },
+ {
+  "date": "2024-09-01T13:21:39.659000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 4.868,
+  "driver_number": 3,
+  "gap_to_leader": 55.324
+ },
+ {
+  "date": "2024-09-01T13:21:40.417000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.801,
+  "driver_number": 20,
+  "gap_to_leader": 24.04
+ },
+ {
+  "date": "2024-09-01T13:21:40.657000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 2.548,
+  "driver_number": 16,
+  "gap_to_leader": 2.548
+ },
+ {
+  "date": "2024-09-01T13:21:40.855000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.629,
+  "driver_number": 77,
+  "gap_to_leader": 32.55
+ },
+ {
+  "date": "2024-09-01T13:21:41.026000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.826,
+  "driver_number": 44,
+  "gap_to_leader": 8.486
+ },
+ {
+  "date": "2024-09-01T13:21:41.086000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.712,
+  "driver_number": 11,
+  "gap_to_leader": 11.748
+ },
+ {
+  "date": "2024-09-01T13:21:41.698000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.28,
+  "driver_number": 31,
+  "gap_to_leader": 25.32
+ },
+ {
+  "date": "2024-09-01T13:21:41.795000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.675,
+  "driver_number": 10,
+  "gap_to_leader": 50.236
+ },
+ {
+  "date": "2024-09-01T13:21:41.843000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.161,
+  "driver_number": 4,
+  "gap_to_leader": 3.709
+ },
+ {
+  "date": "2024-09-01T13:21:41.865000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 8.569,
+  "driver_number": 23,
+  "gap_to_leader": 20.368
+ },
+ {
+  "date": "2024-09-01T13:21:42.387000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 11.594,
+  "driver_number": 14,
+  "gap_to_leader": 45.407
+ },
+ {
+  "date": "2024-09-01T13:21:42.586000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.625,
+  "driver_number": 24,
+  "gap_to_leader": 34.175
+ },
+ {
+  "date": "2024-09-01T13:21:42.624000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 6.649,
+  "driver_number": 27,
+  "gap_to_leader": 61.61
+ },
+ {
+  "date": "2024-09-01T13:21:42.624000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.573,
+  "driver_number": 1,
+  "gap_to_leader": 10.059
+ },
+ {
+  "date": "2024-09-01T13:21:42.655000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.262,
+  "driver_number": 43,
+  "gap_to_leader": 30.957
+ },
+ {
+  "date": "2024-09-01T13:21:43.531000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.112,
+  "driver_number": 63,
+  "gap_to_leader": 46.519
+ },
+ {
+  "date": "2024-09-01T13:21:44.207000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.588,
+  "driver_number": 77,
+  "gap_to_leader": 32.545
+ },
+ {
+  "date": "2024-09-01T13:21:44.273000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.688,
+  "driver_number": 11,
+  "gap_to_leader": 11.747
+ },
+ {
+  "date": "2024-09-01T13:21:44.356000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 2.677,
+  "driver_number": 18,
+  "gap_to_leader": 27.997
+ },
+ {
+  "date": "2024-09-01T13:21:44.926000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.1,
+  "driver_number": 55,
+  "gap_to_leader": 6.809
+ },
+ {
+  "date": "2024-09-01T13:21:45.125000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 8.595,
+  "driver_number": 23,
+  "gap_to_leader": 20.398
+ },
+ {
+  "date": "2024-09-01T13:21:45.654000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.804,
+  "driver_number": 20,
+  "gap_to_leader": 24.172
+ },
+ {
+  "date": "2024-09-01T13:21:45.676000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 2.546,
+  "driver_number": 16,
+  "gap_to_leader": 2.546
+ },
+ {
+  "date": "2024-09-01T13:21:45.811000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.644,
+  "driver_number": 24,
+  "gap_to_leader": 34.189
+ },
+ {
+  "date": "2024-09-01T13:21:45.908000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 11.611,
+  "driver_number": 14,
+  "gap_to_leader": 45.39
+ },
+ {
+  "date": "2024-09-01T13:21:46.080000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 6.407,
+  "driver_number": 27,
+  "gap_to_leader": 61.731
+ },
+ {
+  "date": "2024-09-01T13:21:46.592000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.716,
+  "driver_number": 44,
+  "gap_to_leader": 8.525
+ },
+ {
+  "date": "2024-09-01T13:21:46.776000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 4.916,
+  "driver_number": 3,
+  "gap_to_leader": 55.152
+ },
+ {
+  "date": "2024-09-01T13:21:46.845000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.133,
+  "driver_number": 4,
+  "gap_to_leader": 3.679
+ },
+ {
+  "date": "2024-09-01T13:21:46.980000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.094,
+  "driver_number": 63,
+  "gap_to_leader": 46.484
+ },
+ {
+  "date": "2024-09-01T13:21:47.023000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.361,
+  "driver_number": 31,
+  "gap_to_leader": 25.533
+ },
+ {
+  "date": "2024-09-01T13:21:47.204000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.705,
+  "driver_number": 10,
+  "gap_to_leader": 50.224
+ },
+ {
+  "date": "2024-09-01T13:21:47.523000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.166,
+  "driver_number": 43,
+  "gap_to_leader": 31.163
+ },
+ {
+  "date": "2024-09-01T13:21:48.170000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.574,
+  "driver_number": 1,
+  "gap_to_leader": 10.099
+ },
+ {
+  "date": "2024-09-01T13:21:48.924000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.81,
+  "driver_number": 20,
+  "gap_to_leader": 24.208
+ },
+ {
+  "date": "2024-09-01T13:21:49.052000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 11.463,
+  "driver_number": 14,
+  "gap_to_leader": 45.37
+ },
+ {
+  "date": "2024-09-01T13:21:49.135000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.616,
+  "driver_number": 77,
+  "gap_to_leader": 32.779
+ },
+ {
+  "date": "2024-09-01T13:21:49.707000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 2.682,
+  "driver_number": 18,
+  "gap_to_leader": 28.215
+ },
+ {
+  "date": "2024-09-01T13:21:49.737000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 8.631,
+  "driver_number": 23,
+  "gap_to_leader": 20.379
+ },
+ {
+  "date": "2024-09-01T13:21:49.875000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 2.529,
+  "driver_number": 16,
+  "gap_to_leader": 2.529
+ },
+ {
+  "date": "2024-09-01T13:21:49.941000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.117,
+  "driver_number": 55,
+  "gap_to_leader": 6.796
+ },
+ {
+  "date": "2024-09-01T13:21:49.975000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.774,
+  "driver_number": 11,
+  "gap_to_leader": 11.873
+ },
+ {
+  "date": "2024-09-01T13:21:50.153000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.109,
+  "driver_number": 63,
+  "gap_to_leader": 46.479
+ },
+ {
+  "date": "2024-09-01T13:21:50.271000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.345,
+  "driver_number": 31,
+  "gap_to_leader": 25.553
+ },
+ {
+  "date": "2024-09-01T13:21:50.723000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.724,
+  "driver_number": 10,
+  "gap_to_leader": 50.208
+ },
+ {
+  "date": "2024-09-01T13:21:50.757000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.621,
+  "driver_number": 24,
+  "gap_to_leader": 34.4
+ },
+ {
+  "date": "2024-09-01T13:21:50.948000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.1,
+  "driver_number": 4,
+  "gap_to_leader": 3.629
+ },
+ {
+  "date": "2024-09-01T13:21:51.643000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.683,
+  "driver_number": 44,
+  "gap_to_leader": 8.479
+ },
+ {
+  "date": "2024-09-01T13:21:52.120000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 4.909,
+  "driver_number": 3,
+  "gap_to_leader": 55.133
+ },
+ {
+  "date": "2024-09-01T13:21:52.881000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.217,
+  "driver_number": 43,
+  "gap_to_leader": 31.432
+ },
+ {
+  "date": "2024-09-01T13:21:52.908000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 8.683,
+  "driver_number": 23,
+  "gap_to_leader": 20.43
+ },
+ {
+  "date": "2024-09-01T13:21:52.936000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 2.686,
+  "driver_number": 18,
+  "gap_to_leader": 28.239
+ },
+ {
+  "date": "2024-09-01T13:21:53.177000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 6.485,
+  "driver_number": 27,
+  "gap_to_leader": 61.637
+ },
+ {
+  "date": "2024-09-01T13:21:53.199000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.581,
+  "driver_number": 1,
+  "gap_to_leader": 10.06
+ },
+ {
+  "date": "2024-09-01T13:21:53.528000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.812,
+  "driver_number": 20,
+  "gap_to_leader": 24.191
+ },
+ {
+  "date": "2024-09-01T13:21:53.702000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 11.245,
+  "driver_number": 14,
+  "gap_to_leader": 45.42
+ },
+ {
+  "date": "2024-09-01T13:21:53.911000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 2.661,
+  "driver_number": 16,
+  "gap_to_leader": 2.661
+ },
+ {
+  "date": "2024-09-01T13:21:53.981000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.819,
+  "driver_number": 10,
+  "gap_to_leader": 50.298
+ },
+ {
+  "date": "2024-09-01T13:21:54.075000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.146,
+  "driver_number": 55,
+  "gap_to_leader": 6.775
+ },
+ {
+  "date": "2024-09-01T13:21:54.463000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.583,
+  "driver_number": 77,
+  "gap_to_leader": 33.015
+ },
+ {
+  "date": "2024-09-01T13:21:54.808000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.099,
+  "driver_number": 63,
+  "gap_to_leader": 46.519
+ },
+ {
+  "date": "2024-09-01T13:21:54.898000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.334,
+  "driver_number": 31,
+  "gap_to_leader": 25.525
+ },
+ {
+  "date": "2024-09-01T13:21:54.970000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.779,
+  "driver_number": 11,
+  "gap_to_leader": 11.839
+ },
+ {
+  "date": "2024-09-01T13:21:55.009000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.091,
+  "driver_number": 4,
+  "gap_to_leader": 3.752
+ },
+ {
+  "date": "2024-09-01T13:21:55.600000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 4.899,
+  "driver_number": 3,
+  "gap_to_leader": 55.107
+ },
+ {
+  "date": "2024-09-01T13:21:55.692000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.647,
+  "driver_number": 44,
+  "gap_to_leader": 8.422
+ },
+ {
+  "date": "2024-09-01T13:21:56.181000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.728,
+  "driver_number": 24,
+  "gap_to_leader": 34.743
+ },
+ {
+  "date": "2024-09-01T13:21:56.197000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.226,
+  "driver_number": 43,
+  "gap_to_leader": 31.465
+ },
+ {
+  "date": "2024-09-01T13:21:56.707000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.771,
+  "driver_number": 20,
+  "gap_to_leader": 24.201
+ },
+ {
+  "date": "2024-09-01T13:21:57.011000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 2.818,
+  "driver_number": 16,
+  "gap_to_leader": 2.818
+ },
+ {
+  "date": "2024-09-01T13:21:57.110000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 11.218,
+  "driver_number": 14,
+  "gap_to_leader": 45.407
+ },
+ {
+  "date": "2024-09-01T13:21:57.281000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.602,
+  "driver_number": 1,
+  "gap_to_leader": 10.024
+ },
+ {
+  "date": "2024-09-01T13:21:57.603000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 2.709,
+  "driver_number": 18,
+  "gap_to_leader": 28.234
+ },
+ {
+  "date": "2024-09-01T13:21:57.706000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 0.0,
+  "driver_number": 81,
+  "gap_to_leader": 0.0
+ },
+ {
+  "date": "2024-09-01T13:21:57.727000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.574,
+  "driver_number": 77,
+  "gap_to_leader": 33.039
+ },
+ {
+  "date": "2024-09-01T13:21:58.005000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 0.989,
+  "driver_number": 4,
+  "gap_to_leader": 3.807
+ },
+ {
+  "date": "2024-09-01T13:21:58.152000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.113,
+  "driver_number": 55,
+  "gap_to_leader": 6.865
+ },
+ {
+  "date": "2024-09-01T13:21:58.191000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.102,
+  "driver_number": 63,
+  "gap_to_leader": 46.509
+ },
+ {
+  "date": "2024-09-01T13:21:58.202000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.434,
+  "driver_number": 31,
+  "gap_to_leader": 25.635
+ },
+ {
+  "date": "2024-09-01T13:21:58.597000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 8.589,
+  "driver_number": 23,
+  "gap_to_leader": 20.462
+ },
+ {
+  "date": "2024-09-01T13:21:58.623000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.767,
+  "driver_number": 10,
+  "gap_to_leader": 50.286
+ },
+ {
+  "date": "2024-09-01T13:21:58.635000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 6.483,
+  "driver_number": 27,
+  "gap_to_leader": 61.616
+ },
+ {
+  "date": "2024-09-01T13:21:58.752000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 2.839,
+  "driver_number": 16,
+  "gap_to_leader": 2.839
+ },
+ {
+  "date": "2024-09-01T13:21:58.826000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 4.848,
+  "driver_number": 3,
+  "gap_to_leader": 55.146
+ },
+ {
+  "date": "2024-09-01T13:21:59.053000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.774,
+  "driver_number": 11,
+  "gap_to_leader": 11.798
+ },
+ {
+  "date": "2024-09-01T13:21:59.476000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.738,
+  "driver_number": 24,
+  "gap_to_leader": 34.777
+ },
+ {
+  "date": "2024-09-01T13:21:59.688000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 0.974,
+  "driver_number": 4,
+  "gap_to_leader": 3.813
+ },
+ {
+  "date": "2024-09-01T13:21:59.842000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.753,
+  "driver_number": 44,
+  "gap_to_leader": 8.618
+ },
+ {
+  "date": "2024-09-01T13:22:00.595000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 2.855,
+  "driver_number": 16,
+  "gap_to_leader": 2.855
+ },
+ {
+  "date": "2024-09-01T13:22:00.804000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.216,
+  "driver_number": 43,
+  "gap_to_leader": 31.45
+ },
+ {
+  "date": "2024-09-01T13:22:00.873000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 2.723,
+  "driver_number": 18,
+  "gap_to_leader": 28.358
+ },
+ {
+  "date": "2024-09-01T13:22:01.107000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 3.106,
+  "driver_number": 55,
+  "gap_to_leader": 6.913
+ },
+ {
+  "date": "2024-09-01T13:22:01.339000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 1.459,
+  "driver_number": 1,
+  "gap_to_leader": 10.077
+ },
+ {
+  "date": "2024-09-01T13:22:01.512000+00:00",
+  "session_key": 9590,
+  "meeting_key": 1244,
+  "interval": 0.953,
+  "driver_number": 4,
+  "gap_to_leader": 3.808
+ },
+ {
+  "date": "2024-09-01T13:46:36.502000+00:00",
+  "session_key": 9590,
+  "interval": 12.346,
+  "meeting_key": 1244,
+  "driver_number": 55,
+  "gap_to_leader": 17.202
+ },
+ {
+  "date": "2024-09-01T13:46:36.540000+00:00",
+  "session_key": 9590,
+  "interval": 1.737,
+  "meeting_key": 1244,
+  "driver_number": 16,
+  "gap_to_leader": 4.944
+ },
+ {
+  "date": "2024-09-01T13:46:36.704000+00:00",
+  "session_key": 9590,
+  "interval": 0.599,
+  "meeting_key": 1244,
+  "driver_number": 63,
+  "gap_to_leader": 30.603
+ },
+ {
+  "date": "2024-09-01T13:46:36.751000+00:00",
+  "session_key": 9590,
+  "interval": 0.64,
+  "meeting_key": 1244,
+  "driver_number": 10,
+  "gap_to_leader": 56.506
+ },
+ {
+  "date": "2024-09-01T13:46:36.969000+00:00",
+  "session_key": 9590,
+  "interval": 0.245,
+  "meeting_key": 1244,
+  "driver_number": 18,
+  "gap_to_leader": 56.751
+ },
+ {
+  "date": "2024-09-01T13:46:37.779000+00:00",
+  "session_key": 9590,
+  "interval": 7.459,
+  "meeting_key": 1244,
+  "driver_number": 1,
+  "gap_to_leader": 25.99
+ },
+ {
+  "date": "2024-09-01T13:46:37.812000+00:00",
+  "session_key": 9590,
+  "interval": 1.294,
+  "meeting_key": 1244,
+  "driver_number": 44,
+  "gap_to_leader": 18.496
+ },
+ {
+  "date": "2024-09-01T13:46:37.946000+00:00",
+  "session_key": 9590,
+  "interval": 4.01,
+  "meeting_key": 1244,
+  "driver_number": 11,
+  "gap_to_leader": 30.014
+ },
+ {
+  "date": "2024-09-01T13:46:38.080000+00:00",
+  "session_key": 9590,
+  "interval": 8.629,
+  "meeting_key": 1244,
+  "driver_number": 27,
+  "gap_to_leader": 65.57
+ },
+ {
+  "date": "2024-09-01T13:46:38.238000+00:00",
+  "session_key": 9590,
+  "interval": 3.158,
+  "meeting_key": 1244,
+  "driver_number": 4,
+  "gap_to_leader": 3.158
+ },
+ {
+  "date": "2024-09-01T13:46:38.303000+00:00",
+  "session_key": 9590,
+  "interval": 10.056,
+  "meeting_key": 1244,
+  "driver_number": 14,
+  "gap_to_leader": 40.523
+ },
+ {
+  "date": "2024-09-01T13:46:38.435000+00:00",
+  "session_key": 9590,
+  "interval": 2.691,
+  "meeting_key": 1244,
+  "driver_number": 77,
+  "gap_to_leader": 55.111
+ },
+ {
+  "date": "2024-09-01T13:46:38.533000+00:00",
+  "session_key": 9590,
+  "interval": 0.577,
+  "meeting_key": 1244,
+  "driver_number": 63,
+  "gap_to_leader": 30.591
+ },
+ {
+  "date": "2024-09-01T13:46:38.728000+00:00",
+  "session_key": 9590,
+  "interval": 4.547,
+  "meeting_key": 1244,
+  "driver_number": 31,
+  "gap_to_leader": 45.059
+ },
+ {
+  "date": "2024-09-01T13:46:38.756000+00:00",
+  "session_key": 9590,
+  "interval": 6.089,
+  "meeting_key": 1244,
+  "driver_number": 24,
+  "gap_to_leader": 71.232
+ },
+ {
+  "date": "2024-09-01T13:46:39.350000+00:00",
+  "session_key": 9590,
+  "interval": 0.856,
+  "meeting_key": 1244,
+  "driver_number": 43,
+  "gap_to_leader": 55.967
+ },
+ {
+  "date": "2024-09-01T13:46:39.930000+00:00",
+  "session_key": 9590,
+  "interval": 1.714,
+  "meeting_key": 1244,
+  "driver_number": 16,
+  "gap_to_leader": 4.872
+ },
+ {
+  "date": "2024-09-01T13:46:40.039000+00:00",
+  "session_key": 9590,
+  "interval": 1.293,
+  "meeting_key": 1244,
+  "driver_number": 23,
+  "gap_to_leader": 46.352
+ },
+ {
+  "date": "2024-09-01T13:46:40.050000+00:00",
+  "session_key": 9590,
+  "interval": 0.739,
+  "meeting_key": 1244,
+  "driver_number": 10,
+  "gap_to_leader": 56.706
+ },
+ {
+  "date": "2024-09-01T13:46:40.307000+00:00",
+  "session_key": 9590,
+  "interval": 0.301,
+  "meeting_key": 1244,
+  "driver_number": 18,
+  "gap_to_leader": 57.007
+ },
+ {
+  "date": "2024-09-01T13:46:41.243000+00:00",
+  "session_key": 9590,
+  "interval": 3.023,
+  "meeting_key": 1244,
+  "driver_number": 4,
+  "gap_to_leader": 3.023
+ },
+ {
+  "date": "2024-09-01T13:46:41.286000+00:00",
+  "session_key": 9590,
+  "interval": 8.691,
+  "meeting_key": 1244,
+  "driver_number": 27,
+  "gap_to_leader": 65.634
+ },
+ {
+  "date": "2024-09-01T13:46:41.297000+00:00",
+  "session_key": 9590,
+  "interval": 1.279,
+  "meeting_key": 1244,
+  "driver_number": 20,
+  "gap_to_leader": 47.631
+ },
+ {
+  "date": "2024-09-01T13:46:41.421000+00:00",
+  "session_key": 9590,
+  "interval": 5.157,
+  "meeting_key": 1244,
+  "driver_number": 3,
+  "gap_to_leader": 52.741
+ },
+ {
+  "date": "2024-09-01T13:46:41.831000+00:00",
+  "session_key": 9590,
+  "interval": 4.015,
+  "meeting_key": 1244,
+  "driver_number": 11,
+  "gap_to_leader": 30.005
+ },
+ {
+  "date": "2024-09-01T13:46:41.848000+00:00",
+  "session_key": 9590,
+  "interval": 7.585,
+  "meeting_key": 1244,
+  "driver_number": 1,
+  "gap_to_leader": 26.036
+ },
+ {
+  "date": "2024-09-01T13:46:42.269000+00:00",
+  "session_key": 9590,
+  "interval": 10.158,
+  "meeting_key": 1244,
+  "driver_number": 14,
+  "gap_to_leader": 40.736
+ },
+ {
+  "date": "2024-09-01T13:46:42.301000+00:00",
+  "session_key": 9590,
+  "interval": 0.477,
+  "meeting_key": 1244,
+  "driver_number": 63,
+  "gap_to_leader": 30.482
+ },
+ {
+  "date": "2024-09-01T13:46:43.119000+00:00",
+  "session_key": 9590,
+  "interval": 4.617,
+  "meeting_key": 1244,
+  "driver_number": 31,
+  "gap_to_leader": 45.14
+ },
+ {
+  "date": "2024-09-01T13:46:43.170000+00:00",
+  "session_key": 9590,
+  "interval": 1.764,
+  "meeting_key": 1244,
+  "driver_number": 16,
+  "gap_to_leader": 4.787
+ },
+ {
+  "date": "2024-09-01T13:46:43.496000+00:00",
+  "session_key": 9590,
+  "interval": 12.328,
+  "meeting_key": 1244,
+  "driver_number": 55,
+  "gap_to_leader": 17.287
+ },
+ {
+  "date": "2024-09-01T13:46:44.075000+00:00",
+  "session_key": 9590,
+  "interval": 6.052,
+  "meeting_key": 1244,
+  "driver_number": 24,
+  "gap_to_leader": 71.622
+ },
+ {
+  "date": "2024-09-01T13:46:44.096000+00:00",
+  "session_key": 9590,
+  "interval": 2.658,
+  "meeting_key": 1244,
+  "driver_number": 77,
+  "gap_to_leader": 55.399
+ },
+ {
+  "date": "2024-09-01T13:46:44.139000+00:00",
+  "session_key": 9590,
+  "interval": 1.217,
+  "meeting_key": 1244,
+  "driver_number": 23,
+  "gap_to_leader": 46.357
+ },
+ {
+  "date": "2024-09-01T13:46:44.766000+00:00",
+  "session_key": 9590,
+  "interval": 1.313,
+  "meeting_key": 1244,
+  "driver_number": 44,
+  "gap_to_leader": 18.6
+ },
+ {
+  "date": "2024-09-01T13:46:45.040000+00:00",
+  "session_key": 9590,
+  "interval": 0.947,
+  "meeting_key": 1244,
+  "driver_number": 43,
+  "gap_to_leader": 56.346
+ },
+ {
+  "date": "2024-09-01T13:46:45.261000+00:00",
+  "session_key": 9590,
+  "interval": 10.23,
+  "meeting_key": 1244,
+  "driver_number": 14,
+  "gap_to_leader": 40.844
+ },
+ {
+  "date": "2024-09-01T13:46:45.337000+00:00",
+  "session_key": 9590,
+  "interval": 7.549,
+  "meeting_key": 1244,
+  "driver_number": 1,
+  "gap_to_leader": 26.045
+ },
+ {
+  "date": "2024-09-01T13:46:45.440000+00:00",
+  "session_key": 9590,
+  "interval": 1.28,
+  "meeting_key": 1244,
+  "driver_number": 20,
+  "gap_to_leader": 47.637
+ },
+ {
+  "date": "2024-09-01T13:46:45.892000+00:00",
+  "session_key": 9590,
+  "interval": 8.912,
+  "meeting_key": 1244,
+  "driver_number": 27,
+  "gap_to_leader": 65.663
+ },
+ {
+  "date": "2024-09-01T13:46:45.908000+00:00",
+  "session_key": 9590,
+  "interval": 0.806,
+  "meeting_key": 1244,
+  "driver_number": 10,
+  "gap_to_leader": 57.152
+ },
+ {
+  "date": "2024-09-01T13:46:45.924000+00:00",
+  "session_key": 9590,
+  "interval": 4.047,
+  "meeting_key": 1244,
+  "driver_number": 11,
+  "gap_to_leader": 30.083
+ },
+ {
+  "date": "2024-09-01T13:46:46.158000+00:00",
+  "session_key": 9590,
+  "interval": 0.203,
+  "meeting_key": 1244,
+  "driver_number": 63,
+  "gap_to_leader": 30.286
+ },
+ {
+  "date": "2024-09-01T13:46:46.176000+00:00",
+  "session_key": 9590,
+  "interval": 0.321,
+  "meeting_key": 1244,
+  "driver_number": 18,
+  "gap_to_leader": 57.473
+ },
+ {
+  "date": "2024-09-01T13:46:46.440000+00:00",
+  "session_key": 9590,
+  "interval": 5.155,
+  "meeting_key": 1244,
+  "driver_number": 3,
+  "gap_to_leader": 52.786
+ },
+ {
+  "date": "2024-09-01T13:46:46.980000+00:00",
+  "session_key": 9590,
+  "interval": 10.268,
+  "meeting_key": 1244,
+  "driver_number": 14,
+  "gap_to_leader": 40.871
+ },
+ {
+  "date": "2024-09-01T13:46:47.064000+00:00",
+  "session_key": 9590,
+  "interval": 4.802,
+  "meeting_key": 1244,
+  "driver_number": 31,
+  "gap_to_leader": 45.538
+ },
+ {
+  "date": "2024-09-01T13:46:47.288000+00:00",
+  "session_key": 9590,
+  "interval": 6.033,
+  "meeting_key": 1244,
+  "driver_number": 24,
+  "gap_to_leader": 71.667
+ },
+ {
+  "date": "2024-09-01T13:46:47.513000+00:00",
+  "session_key": 9590,
+  "interval": 4.794,
+  "meeting_key": 1244,
+  "driver_number": 16,
+  "gap_to_leader": 4.794
+ },
+ {
+  "date": "2024-09-01T13:46:48.220000+00:00",
+  "session_key": 9590,
+  "interval": 1.134,
+  "meeting_key": 1244,
+  "driver_number": 23,
+  "gap_to_leader": 46.672
+ },
+ {
+  "date": "2024-09-01T13:46:48.836000+00:00",
+  "session_key": 9590,
+  "interval": 10.304,
+  "meeting_key": 1244,
+  "driver_number": 14,
+  "gap_to_leader": 40.895
+ },
+ {
+  "date": "2024-09-01T13:46:48.951000+00:00",
+  "session_key": 9590,
+  "interval": 14.088,
+  "meeting_key": 1244,
+  "driver_number": 55,
+  "gap_to_leader": 17.295
+ },
+ {
+  "date": "2024-09-01T13:46:49.075000+00:00",
+  "session_key": 9590,
+  "interval": 8.769,
+  "meeting_key": 1244,
+  "driver_number": 27,
+  "gap_to_leader": 65.776
+ },
+ {
+  "date": "2024-09-01T13:46:49.136000+00:00",
+  "session_key": 9590,
+  "interval": 2.67,
+  "meeting_key": 1244,
+  "driver_number": 77,
+  "gap_to_leader": 55.456
+ },
+ {
+  "date": "2024-09-01T13:46:49.438000+00:00",
+  "session_key": 9590,
+  "interval": 4.111,
+  "meeting_key": 1244,
+  "driver_number": 63,
+  "gap_to_leader": 30.156
+ },
+ {
+  "date": "2024-09-01T13:46:49.518000+00:00",
+  "session_key": 9590,
+  "interval": 0.026,
+  "meeting_key": 1244,
+  "driver_number": 11,
+  "gap_to_leader": 30.182
+ },
+ {
+  "date": "2024-09-01T13:46:49.518000+00:00",
+  "session_key": 9590,
+  "interval": 1.267,
+  "meeting_key": 1244,
+  "driver_number": 20,
+  "gap_to_leader": 47.939
+ },
+ {
+  "date": "2024-09-01T13:46:49.998000+00:00",
+  "session_key": 9590,
+  "interval": 0.886,
+  "meeting_key": 1244,
+  "driver_number": 43,
+  "gap_to_leader": 56.342
+ },
+ {
+  "date": "2024-09-01T13:46:50.105000+00:00",
+  "session_key": 9590,
+  "interval": 4.87,
+  "meeting_key": 1244,
+  "driver_number": 31,
+  "gap_to_leader": 45.714
+ },
+ {
+  "date": "2024-09-01T13:46:50.173000+00:00",
+  "session_key": 9590,
+  "interval": 1.319,
+  "meeting_key": 1244,
+  "driver_number": 44,
+  "gap_to_leader": 18.614
+ },
+ {
+  "date": "2024-09-01T13:46:50.609000+00:00",
+  "session_key": 9590,
+  "interval": 5.196,
+  "meeting_key": 1244,
+  "driver_number": 3,
+  "gap_to_leader": 52.833
+ },
+ {
+  "date": "2024-09-01T13:46:50.689000+00:00",
+  "session_key": 9590,
+  "interval": 4.631,
+  "meeting_key": 1244,
+  "driver_number": 4,
+  "gap_to_leader": 4.631
+ },
+ {
+  "date": "2024-09-01T13:46:50.842000+00:00",
+  "session_key": 9590,
+  "interval": 0.827,
+  "meeting_key": 1244,
+  "driver_number": 10,
+  "gap_to_leader": 57.169
+ },
+ {
+  "date": "2024-09-01T13:46:50.937000+00:00",
+  "session_key": 9590,
+  "interval": 0.245,
+  "meeting_key": 1244,
+  "driver_number": 16,
+  "gap_to_leader": 4.876
+ },
+ {
+  "date": "2024-09-01T13:46:51.121000+00:00",
+  "session_key": 9590,
+  "interval": 0.277,
+  "meeting_key": 1244,
+  "driver_number": 18,
+  "gap_to_leader": 57.446
+ },
+ {
+  "date": "2024-09-01T13:46:51.191000+00:00",
+  "session_key": 9590,
+  "interval": 1.062,
+  "meeting_key": 1244,
+  "driver_number": 23,
+  "gap_to_leader": 46.776
+ },
+ {
+  "date": "2024-09-01T13:46:51.866000+00:00",
+  "session_key": 9590,
+  "interval": 4.877,
+  "meeting_key": 1244,
+  "driver_number": 31,
+  "gap_to_leader": 45.748
+ },
+ {
+  "date": "2024-09-01T13:46:51.899000+00:00",
+  "session_key": 9590,
+  "interval": 6.052,
+  "meeting_key": 1244,
+  "driver_number": 24,
+  "gap_to_leader": 71.715
+ },
+ {
+  "date": "2024-09-01T13:46:52.236000+00:00",
+  "session_key": 9590,
+  "interval": 7.449,
+  "meeting_key": 1244,
+  "driver_number": 1,
+  "gap_to_leader": 26.049
+ },
+ {
+  "date": "2024-09-01T13:46:52.340000+00:00",
+  "session_key": 9590,
+  "interval": 12.385,
+  "meeting_key": 1244,
+  "driver_number": 55,
+  "gap_to_leader": 17.257
+ },
+ {
+  "date": "2024-09-01T13:46:52.474000+00:00",
+  "session_key": 9590,
+  "interval": 1.273,
+  "meeting_key": 1244,
+  "driver_number": 20,
+  "gap_to_leader": 48.049
+ },
+ {
+  "date": "2024-09-01T13:46:52.755000+00:00",
+  "session_key": 9590,
+  "interval": 10.913,
+  "meeting_key": 1244,
+  "driver_number": 14,
+  "gap_to_leader": 40.918
+ },
+ {
+  "date": "2024-09-01T13:46:52.914000+00:00",
+  "session_key": 9590,
+  "interval": 1.048,
+  "meeting_key": 1244,
+  "driver_number": 23,
+  "gap_to_leader": 46.796
+ },
+ {
+  "date": "2024-09-01T13:46:53.300000+00:00",
+  "session_key": 9590,
+  "interval": 2.694,
+  "meeting_key": 1244,
+  "driver_number": 77,
+  "gap_to_leader": 55.527
+ },
+ {
+  "date": "2024-09-01T13:46:53.581000+00:00",
+  "session_key": 9590,
+  "interval": 1.292,
+  "meeting_key": 1244,
+  "driver_number": 44,
+  "gap_to_leader": 18.549
+ },
+ {
+  "date": "2024-09-01T13:46:53.717000+00:00",
+  "session_key": 9590,
+  "interval": 4.88,
+  "meeting_key": 1244,
+  "driver_number": 31,
+  "gap_to_leader": 45.775
+ },
+ {
+  "date": "2024-09-01T13:46:54.107000+00:00",
+  "session_key": 9590,
+  "interval": 0.788,
+  "meeting_key": 1244,
+  "driver_number": 43,
+  "gap_to_leader": 56.315
+ },
+ {
+  "date": "2024-09-01T13:46:54.198000+00:00",
+  "session_key": 9590,
+  "interval": 1.269,
+  "meeting_key": 1244,
+  "driver_number": 20,
+  "gap_to_leader": 48.065
+ },
+ {
+  "date": "2024-09-01T13:46:54.637000+00:00",
+  "session_key": 9590,
+  "interval": 5.15,
+  "meeting_key": 1244,
+  "driver_number": 3,
+  "gap_to_leader": 53.089
+ },
+ {
+  "date": "2024-09-01T13:46:54.740000+00:00",
+  "session_key": 9590,
+  "interval": 1.034,
+  "meeting_key": 1244,
+  "driver_number": 23,
+  "gap_to_leader": 46.809
+ },
+ {
+  "date": "2024-09-01T13:46:54.876000+00:00",
+  "session_key": 9590,
+  "interval": 8.648,
+  "meeting_key": 1244,
+  "driver_number": 27,
+  "gap_to_leader": 66.121
+ },
+ {
+  "date": "2024-09-01T13:46:55.003000+00:00",
+  "session_key": 9590,
+  "interval": 0.902,
+  "meeting_key": 1244,
+  "driver_number": 10,
+  "gap_to_leader": 57.217
+ },
+ {
+  "date": "2024-09-01T13:46:55.191000+00:00",
+  "session_key": 9590,
+  "interval": 6.074,
+  "meeting_key": 1244,
+  "driver_number": 24,
+  "gap_to_leader": 71.85
+ },
+ {
+  "date": "2024-09-01T13:46:55.391000+00:00",
+  "session_key": 9590,
+  "interval": 0.323,
+  "meeting_key": 1244,
+  "driver_number": 18,
+  "gap_to_leader": 57.54
+ },
+ {
+  "date": "2024-09-01T13:46:55.528000+00:00",
+  "session_key": 9590,
+  "interval": 12.415,
+  "meeting_key": 1244,
+  "driver_number": 55,
+  "gap_to_leader": 17.202
+ },
+ {
+  "date": "2024-09-01T13:46:55.572000+00:00",
+  "session_key": 9590,
+  "interval": 4.93,
+  "meeting_key": 1244,
+  "driver_number": 4,
+  "gap_to_leader": 4.93
+ },
+ {
+  "date": "2024-09-01T13:46:55.845000+00:00",
+  "session_key": 9590,
+  "interval": 0.379,
+  "meeting_key": 1244,
+  "driver_number": 16,
+  "gap_to_leader": 5.309
+ },
+ {
+  "date": "2024-09-01T13:46:56.007000+00:00",
+  "session_key": 9590,
+  "interval": 1.27,
+  "meeting_key": 1244,
+  "driver_number": 20,
+  "gap_to_leader": 48.079
+ },
+ {
+  "date": "2024-09-01T13:46:56.726000+00:00",
+  "session_key": 9590,
+  "interval": 10.836,
+  "meeting_key": 1244,
+  "driver_number": 14,
+  "gap_to_leader": 40.919
+ },
+ {
+  "date": "2024-09-01T13:46:56.747000+00:00",
+  "session_key": 9590,
+  "interval": 1.323,
+  "meeting_key": 1244,
+  "driver_number": 44,
+  "gap_to_leader": 18.525
+ },
+ {
+  "date": "2024-09-01T13:46:56.980000+00:00",
+  "session_key": 9590,
+  "interval": 4.761,
+  "meeting_key": 1244,
+  "driver_number": 63,
+  "gap_to_leader": 30.81
+ },
+ {
+  "date": "2024-09-01T13:46:57.084000+00:00",
+  "session_key": 9590,
+  "interval": 0.065,
+  "meeting_key": 1244,
+  "driver_number": 11,
+  "gap_to_leader": 30.875
+ },
+ {
+  "date": "2024-09-01T13:46:57.379000+00:00",
+  "session_key": 9590,
+  "interval": 2.778,
+  "meeting_key": 1244,
+  "driver_number": 77,
+  "gap_to_leader": 55.867
+ },
+ {
+  "date": "2024-09-01T13:46:57.619000+00:00",
+  "session_key": 9590,
+  "interval": 4.871,
+  "meeting_key": 1244,
+  "driver_number": 31,
+  "gap_to_leader": 45.789
+ },
+ {
+  "date": "2024-09-01T13:46:57.646000+00:00",
+  "session_key": 9590,
+  "interval": 7.44,
+  "meeting_key": 1244,
+  "driver_number": 1,
+  "gap_to_leader": 26.054
+ },
+ {
+  "date": "2024-09-01T13:46:57.657000+00:00",
+  "session_key": 9590,
+  "interval": 5.169,
+  "meeting_key": 1244,
+  "driver_number": 3,
+  "gap_to_leader": 53.218
+ },
+ {
+  "date": "2024-09-01T13:46:58.230000+00:00",
+  "session_key": 9590,
+  "interval": 0.837,
+  "meeting_key": 1244,
+  "driver_number": 43,
+  "gap_to_leader": 56.704
+ },
+ {
+  "date": "2024-09-01T13:46:58.651000+00:00",
+  "session_key": 9590,
+  "interval": 0.994,
+  "meeting_key": 1244,
+  "driver_number": 23,
+  "gap_to_leader": 46.783
+ },
+ {
+  "date": "2024-09-01T13:46:59.279000+00:00",
+  "session_key": 9590,
+  "interval": 0.961,
+  "meeting_key": 1244,
+  "driver_number": 10,
+  "gap_to_leader": 57.665
+ },
+ {
+  "date": "2024-09-01T13:46:59.343000+00:00",
+  "session_key": 9590,
+  "interval": 5.184,
+  "meeting_key": 1244,
+  "driver_number": 3,
+  "gap_to_leader": 53.249
+ },
+ {
+  "date": "2024-09-01T13:46:59.580000+00:00",
+  "session_key": 9590,
+  "interval": 0.357,
+  "meeting_key": 1244,
+  "driver_number": 18,
+  "gap_to_leader": 58.022
+ },
+ {
+  "date": "2024-09-01T13:46:59.853000+00:00",
+  "session_key": 9590,
+  "interval": 8.719,
+  "meeting_key": 1244,
+  "driver_number": 27,
+  "gap_to_leader": 66.165
+ },
+ {
+  "date": "2024-09-01T13:46:59.887000+00:00",
+  "session_key": 9590,
+  "interval": 1.272,
+  "meeting_key": 1244,
+  "driver_number": 20,
+  "gap_to_leader": 48.055
+ },
+ {
+  "date": "2024-09-01T13:47:00.003000+00:00",
+  "session_key": 9590,
+  "interval": 12.44,
+  "meeting_key": 1244,
+  "driver_number": 55,
+  "gap_to_leader": 17.234
+ },
+ {
+  "date": "2024-09-01T13:47:00.239000+00:00",
+  "session_key": 9590,
+  "interval": 10.789,
+  "meeting_key": 1244,
+  "driver_number": 14,
+  "gap_to_leader": 40.971
+ },
+ {
+  "date": "2024-09-01T13:47:00.389000+00:00",
+  "session_key": 9590,
+  "interval": 2.781,
+  "meeting_key": 1244,
+  "driver_number": 77,
+  "gap_to_leader": 55.999
+ },
+ {
+  "date": "2024-09-01T13:47:00.505000+00:00",
+  "session_key": 9590,
+  "interval": 5.03,
+  "meeting_key": 1244,
+  "driver_number": 4,
+  "gap_to_leader": 5.03
+ },
+ {
+  "date": "2024-09-01T13:47:00.879000+00:00",
+  "session_key": 9590,
+  "interval": 6.078,
+  "meeting_key": 1244,
+  "driver_number": 24,
+  "gap_to_leader": 72.199
+ },
+ {
+  "date": "2024-09-01T13:47:01.038000+00:00",
+  "session_key": 9590,
+  "interval": 0.541,
+  "meeting_key": 1244,
+  "driver_number": 16,
+  "gap_to_leader": 5.571
+ },
+ {
+  "date": "2024-09-01T13:47:01.096000+00:00",
+  "session_key": 9590,
+  "interval": 7.512,
+  "meeting_key": 1244,
+  "driver_number": 1,
+  "gap_to_leader": 26.061
+ },
+ {
+  "date": "2024-09-01T13:47:01.181000+00:00",
+  "session_key": 9590,
+  "interval": 5.192,
+  "meeting_key": 1244,
+  "driver_number": 3,
+  "gap_to_leader": 53.271
+ },
+ {
+  "date": "2024-09-01T13:47:01.212000+00:00",
+  "session_key": 9590,
+  "interval": 0.829,
+  "meeting_key": 1244,
+  "driver_number": 43,
+  "gap_to_leader": 56.828
+ },
+ {
+  "date": "2024-09-01T13:47:01.353000+00:00",
+  "session_key": 9590,
+  "interval": 1.354,
+  "meeting_key": 1244,
+  "driver_number": 44,
+  "gap_to_leader": 18.588
+ },
+ {
+  "date": "2024-09-01T13:47:01.651000+00:00",
+  "session_key": 9590,
+  "interval": 4.902,
+  "meeting_key": 1244,
+  "driver_number": 31,
+  "gap_to_leader": 45.821
+ },
+ {
+  "date": "2024-09-01T13:47:02.129000+00:00",
+  "session_key": 9590,
+  "interval": 2.778,
+  "meeting_key": 1244,
+  "driver_number": 77,
+  "gap_to_leader": 56.027
+ },
+ {
+  "date": "2024-09-01T13:47:02.231000+00:00",
+  "session_key": 9590,
+  "interval": 0.984,
+  "meeting_key": 1244,
+  "driver_number": 10,
+  "gap_to_leader": 57.812
+ },
+ {
+  "date": "2024-09-01T13:47:02.483000+00:00",
+  "session_key": 9590,
+  "interval": 4.85,
+  "meeting_key": 1244,
+  "driver_number": 11,
+  "gap_to_leader": 30.904
+ },
+ {
+  "date": "2024-09-01T13:47:02.529000+00:00",
+  "session_key": 9590,
+  "interval": 0.886,
+  "meeting_key": 1244,
+  "driver_number": 23,
+  "gap_to_leader": 46.707
+ },
+ {
+  "date": "2024-09-01T13:47:02.570000+00:00",
+  "session_key": 9590,
+  "interval": 0.071,
+  "meeting_key": 1244,
+  "driver_number": 63,
+  "gap_to_leader": 30.975
+ },
+ {
+  "date": "2024-09-01T13:47:02.602000+00:00",
+  "session_key": 9590,
+  "interval": 0.317,
+  "meeting_key": 1244,
+  "driver_number": 18,
+  "gap_to_leader": 58.129
+ },
+ {
+  "date": "2024-09-01T13:47:03.020000+00:00",
+  "session_key": 9590,
+  "interval": 0.814,
+  "meeting_key": 1244,
+  "driver_number": 43,
+  "gap_to_leader": 56.841
+ },
+ {
+  "date": "2024-09-01T13:47:03.312000+00:00",
+  "session_key": 9590,
+  "interval": 12.336,
+  "meeting_key": 1244,
+  "driver_number": 55,
+  "gap_to_leader": 17.212
+ },
+ {
+  "date": "2024-09-01T13:47:03.763000+00:00",
+  "session_key": 9590,
+  "interval": 5.029,
+  "meeting_key": 1244,
+  "driver_number": 4,
+  "gap_to_leader": 5.029
+ },
+ {
+  "date": "2024-09-01T13:47:03.818000+00:00",
+  "session_key": 9590,
+  "interval": 1.297,
+  "meeting_key": 1244,
+  "driver_number": 20,
+  "gap_to_leader": 48.004
+ },
+ {
+  "date": "2024-09-01T13:47:04.011000+00:00",
+  "session_key": 9590,
+  "interval": 2.784,
+  "meeting_key": 1244,
+  "driver_number": 77,
+  "gap_to_leader": 56.055
+ },
+ {
+  "date": "2024-09-01T13:47:04.031000+00:00",
+  "session_key": 9590,
+  "interval": 8.672,
+  "meeting_key": 1244,
+  "driver_number": 27,
+  "gap_to_leader": 66.212
+ },
+ {
+  "date": "2024-09-01T13:47:04.159000+00:00",
+  "session_key": 9590,
+  "interval": 1.17,
+  "meeting_key": 1244,
+  "driver_number": 10,
+  "gap_to_leader": 58.011
+ },
+ {
+  "date": "2024-09-01T13:47:04.258000+00:00",
+  "session_key": 9590,
+  "interval": 0.128,
+  "meeting_key": 1244,
+  "driver_number": 18,
+  "gap_to_leader": 58.139
+ },
+ {
+  "date": "2024-09-01T13:47:04.321000+00:00",
+  "session_key": 9590,
+  "interval": 0.523,
+  "meeting_key": 1244,
+  "driver_number": 16,
+  "gap_to_leader": 5.552
+ },
+ {
+  "date": "2024-09-01T13:47:04.340000+00:00",
+  "session_key": 9590,
+  "interval": 7.594,
+  "meeting_key": 1244,
+  "driver_number": 1,
+  "gap_to_leader": 26.119
+ },
+ {
+  "date": "2024-09-01T13:47:04.613000+00:00",
+  "session_key": 9590,
+  "interval": 1.373,
+  "meeting_key": 1244,
+  "driver_number": 44,
+  "gap_to_leader": 18.585
+ },
+ {
+  "date": "2024-09-01T13:47:04.770000+00:00",
+  "session_key": 9590,
+  "interval": 0.796,
+  "meeting_key": 1244,
+  "driver_number": 43,
+  "gap_to_leader": 56.851
+ },
+ {
+  "date": "2024-09-01T13:47:05.124000+00:00",
+  "session_key": 9590,
+  "interval": 5.223,
+  "meeting_key": 1244,
+  "driver_number": 3,
+  "gap_to_leader": 53.278
+ },
+ {
+  "date": "2024-09-01T13:47:05.167000+00:00",
+  "session_key": 9590,
+  "interval": 4.935,
+  "meeting_key": 1244,
+  "driver_number": 31,
+  "gap_to_leader": 45.906
+ },
+ {
+  "date": "2024-09-01T13:47:05.918000+00:00",
+  "session_key": 9590,
+  "interval": 6.095,
+  "meeting_key": 1244,
+  "driver_number": 24,
+  "gap_to_leader": 72.26
+ },
+ {
+  "date": "2024-09-01T13:47:06.017000+00:00",
+  "session_key": 9590,
+  "interval": 4.855,
+  "meeting_key": 1244,
+  "driver_number": 11,
+  "gap_to_leader": 30.916
+ },
+ {
+  "date": "2024-09-01T13:47:06.108000+00:00",
+  "session_key": 9590,
+  "interval": 1.298,
+  "meeting_key": 1244,
+  "driver_number": 18,
+  "gap_to_leader": 58.149
+ },
+ {
+  "date": "2024-09-01T13:47:06.124000+00:00",
+  "session_key": 9590,
+  "interval": 0.063,
+  "meeting_key": 1244,
+  "driver_number": 63,
+  "gap_to_leader": 30.979
+ },
+ {
+  "date": "2024-09-01T13:47:06.338000+00:00",
+  "session_key": 9590,
+  "interval": 0.954,
+  "meeting_key": 1244,
+  "driver_number": 23,
+  "gap_to_leader": 46.86
+ },
+ {
+  "date": "2024-09-01T13:47:07.352000+00:00",
+  "session_key": 9590,
+  "interval": 10.372,
+  "meeting_key": 1244,
+  "driver_number": 14,
+  "gap_to_leader": 41.182
+ },
+ {
+  "date": "2024-09-01T13:47:07.363000+00:00",
+  "session_key": 9590,
+  "interval": 1.222,
+  "meeting_key": 1244,
+  "driver_number": 20,
+  "gap_to_leader": 48.082
+ },
+ {
+  "date": "2024-09-01T13:47:07.792000+00:00",
+  "session_key": 9590,
+  "interval": 11.953,
+  "meeting_key": 1244,
+  "driver_number": 55,
+  "gap_to_leader": 17.262
+ },
+ {
+  "date": "2024-09-01T13:47:07.883000+00:00",
+  "session_key": 9590,
+  "interval": 2.795,
+  "meeting_key": 1244,
+  "driver_number": 77,
+  "gap_to_leader": 56.073
+ },
+ {
+  "date": "2024-09-01T13:47:08.162000+00:00",
+  "session_key": 9590,
+  "interval": 8.888,
+  "meeting_key": 1244,
+  "driver_number": 27,
+  "gap_to_leader": 66.553
+ },
+ {
+  "date": "2024-09-01T13:47:08.324000+00:00",
+  "session_key": 9590,
+  "interval": 5.009,
+  "meeting_key": 1244,
+  "driver_number": 4,
+  "gap_to_leader": 5.009
+ },
+ {
+  "date": "2024-09-01T13:47:08.631000+00:00",
+  "session_key": 9590,
+  "interval": 0.691,
+  "meeting_key": 1244,
+  "driver_number": 43,
+  "gap_to_leader": 56.764
+ },
+ {
+  "date": "2024-09-01T13:47:08.718000+00:00",
+  "session_key": 9590,
+  "interval": 0.385,
+  "meeting_key": 1244,
+  "driver_number": 16,
+  "gap_to_leader": 5.394
+ },
+ {
+  "date": "2024-09-01T13:47:08.915000+00:00",
+  "session_key": 9590,
+  "interval": 7.539,
+  "meeting_key": 1244,
+  "driver_number": 1,
+  "gap_to_leader": 26.127
+ },
+ {
+  "date": "2024-09-01T13:47:09.098000+00:00",
+  "session_key": 9590,
+  "interval": 5.273,
+  "meeting_key": 1244,
+  "driver_number": 3,
+  "gap_to_leader": 53.277
+ },
+ {
+  "date": "2024-09-01T13:47:09.225000+00:00",
+  "session_key": 9590,
+  "interval": 1.428,
+  "meeting_key": 1244,
+  "driver_number": 44,
+  "gap_to_leader": 18.69
+ },
+ {
+  "date": "2024-09-01T13:47:09.395000+00:00",
+  "session_key": 9590,
+  "interval": 5.049,
+  "meeting_key": 1244,
+  "driver_number": 11,
+  "gap_to_leader": 31.168
+ },
+ {
+  "date": "2024-09-01T13:47:09.692000+00:00",
+  "session_key": 9590,
+  "interval": 0.247,
+  "meeting_key": 1244,
+  "driver_number": 63,
+  "gap_to_leader": 31.415
+ },
+ {
+  "date": "2024-09-01T13:47:09.882000+00:00",
+  "session_key": 9590,
+  "interval": 1.3,
+  "meeting_key": 1244,
+  "driver_number": 18,
+  "gap_to_leader": 58.064
+ },
+ {
+  "date": "2024-09-01T13:47:10.142000+00:00",
+  "session_key": 9590,
+  "interval": 6.143,
+  "meeting_key": 1244,
+  "driver_number": 24,
+  "gap_to_leader": 72.355
+ },
+ {
+  "date": "2024-09-01T13:47:11.085000+00:00",
+  "session_key": 9590,
+  "interval": 8.868,
+  "meeting_key": 1244,
+  "driver_number": 27,
+  "gap_to_leader": 66.68
+ },
+ {
+  "date": "2024-09-01T13:47:11.419000+00:00",
+  "session_key": 9590,
+  "interval": 4.994,
+  "meeting_key": 1244,
+  "driver_number": 4,
+  "gap_to_leader": 4.994
+ },
+ {
+  "date": "2024-09-01T13:47:11.859000+00:00",
+  "session_key": 9590,
+  "interval": 0.485,
+  "meeting_key": 1244,
+  "driver_number": 16,
+  "gap_to_leader": 5.479
+ },
+ {
+  "date": "2024-09-01T13:47:11.940000+00:00",
+  "session_key": 9590,
+  "interval": 2.85,
+  "meeting_key": 1244,
+  "driver_number": 77,
+  "gap_to_leader": 56.127
+ },
+ {
+  "date": "2024-09-01T13:47:12.209000+00:00",
+  "session_key": 9590,
+  "interval": 7.584,
+  "meeting_key": 1244,
+  "driver_number": 1,
+  "gap_to_leader": 26.169
+ },
+ {
+  "date": "2024-09-01T13:47:12.381000+00:00",
+  "session_key": 9590,
+  "interval": 5.011,
+  "meeting_key": 1244,
+  "driver_number": 31,
+  "gap_to_leader": 46.193
+ },
+ {
+  "date": "2024-09-01T13:47:12.417000+00:00",
+  "session_key": 9590,
+  "interval": 0.466,
+  "meeting_key": 1244,
+  "driver_number": 43,
+  "gap_to_leader": 56.593
+ },
+ {
+  "date": "2024-09-01T13:47:12.653000+00:00",
+  "session_key": 9590,
+  "interval": 5.293,
+  "meeting_key": 1244,
+  "driver_number": 3,
+  "gap_to_leader": 53.375
+ },
+ {
+  "date": "2024-09-01T13:47:12.807000+00:00",
+  "session_key": 9590,
+  "interval": 10.256,
+  "meeting_key": 1244,
+  "driver_number": 14,
+  "gap_to_leader": 41.231
+ },
+ {
+  "date": "2024-09-01T13:47:12.858000+00:00",
+  "session_key": 9590,
+  "interval": 8.692,
+  "meeting_key": 1244,
+  "driver_number": 27,
+  "gap_to_leader": 66.703
+ },
+ {
+  "date": "2024-09-01T13:47:12.876000+00:00",
+  "session_key": 9590,
+  "interval": 11.78,
+  "meeting_key": 1244,
+  "driver_number": 55,
+  "gap_to_leader": 17.351
+ },
+ {
+  "date": "2024-09-01T13:47:13.149000+00:00",
+  "session_key": 9590,
+  "interval": 0.793,
+  "meeting_key": 1244,
+  "driver_number": 23,
+  "gap_to_leader": 46.986
+ },
+ {
+  "date": "2024-09-01T13:47:13.646000+00:00",
+  "session_key": 9590,
+  "interval": 1.27,
+  "meeting_key": 1244,
+  "driver_number": 18,
+  "gap_to_leader": 57.863
+ },
+ {
+  "date": "2024-09-01T13:47:14.099000+00:00",
+  "session_key": 9590,
+  "interval": 5.998,
+  "meeting_key": 1244,
+  "driver_number": 24,
+  "gap_to_leader": 72.551
+ },
+ {
+  "date": "2024-09-01T13:47:14.219000+00:00",
+  "session_key": 9590,
+  "interval": 5.32,
+  "meeting_key": 1244,
+  "driver_number": 11,
+  "gap_to_leader": 31.447
+ },
+ {
+  "date": "2024-09-01T13:47:14.306000+00:00",
+  "session_key": 9590,
+  "interval": 1.466,
+  "meeting_key": 1244,
+  "driver_number": 44,
+  "gap_to_leader": 18.817
+ },
+ {
+  "date": "2024-09-01T13:47:14.416000+00:00",
+  "session_key": 9590,
+  "interval": 1.229,
+  "meeting_key": 1244,
+  "driver_number": 20,
+  "gap_to_leader": 48.215
+ },
+ {
+  "date": "2024-09-01T13:47:14.648000+00:00",
+  "session_key": 9590,
+  "interval": 4.587,
+  "meeting_key": 1244,
+  "driver_number": 27,
+  "gap_to_leader": 66.722
+ },
+ {
+  "date": "2024-09-01T13:47:14.681000+00:00",
+  "session_key": 9590,
+  "interval": 0.476,
+  "meeting_key": 1244,
+  "driver_number": 63,
+  "gap_to_leader": 31.923
+ },
+ {
+  "date": "2024-09-01T13:47:15.650000+00:00",
+  "session_key": 9590,
+  "interval": 2.997,
+  "meeting_key": 1244,
+  "driver_number": 77,
+  "gap_to_leader": 56.372
+ },
+ {
+  "date": "2024-09-01T13:47:16.089000+00:00",
+  "session_key": 9590,
+  "interval": 11.818,
+  "meeting_key": 1244,
+  "driver_number": 55,
+  "gap_to_leader": 17.37
+ },
+ {
+  "date": "2024-09-01T13:47:16.164000+00:00",
+  "session_key": 9590,
+  "interval": 0.457,
+  "meeting_key": 1244,
+  "driver_number": 43,
+  "gap_to_leader": 56.829
+ },
+ {
+  "date": "2024-09-01T13:47:16.272000+00:00",
+  "session_key": 9590,
+  "interval": 10.23,
+  "meeting_key": 1244,
+  "driver_number": 14,
+  "gap_to_leader": 41.209
+ },
+ {
+  "date": "2024-09-01T13:47:16.728000+00:00",
+  "session_key": 9590,
+  "interval": 7.546,
+  "meeting_key": 1244,
+  "driver_number": 1,
+  "gap_to_leader": 26.236
+ },
+ {
+  "date": "2024-09-01T13:47:16.849000+00:00",
+  "session_key": 9590,
+  "interval": 4.951,
+  "meeting_key": 1244,
+  "driver_number": 4,
+  "gap_to_leader": 4.951
+ },
+ {
+  "date": "2024-09-01T13:47:16.965000+00:00",
+  "session_key": 9590,
+  "interval": 5.915,
+  "meeting_key": 1244,
+  "driver_number": 24,
+  "gap_to_leader": 72.595
+ },
+ {
+  "date": "2024-09-01T13:47:17.102000+00:00",
+  "session_key": 9590,
+  "interval": 1.023,
+  "meeting_key": 1244,
+  "driver_number": 18,
+  "gap_to_leader": 57.852
+ },
+ {
+  "date": "2024-09-01T13:47:17.503000+00:00",
+  "session_key": 9590,
+  "interval": 5.311,
+  "meeting_key": 1244,
+  "driver_number": 11,
+  "gap_to_leader": 31.48
+ },
+ {
+  "date": "2024-09-01T13:47:17.541000+00:00",
+  "session_key": 9590,
+  "interval": 1.463,
+  "meeting_key": 1244,
+  "driver_number": 44,
+  "gap_to_leader": 18.833
+ },
+ {
+  "date": "2024-09-01T13:47:17.572000+00:00",
+  "session_key": 9590,
+  "interval": 0.756,
+  "meeting_key": 1244,
+  "driver_number": 16,
+  "gap_to_leader": 5.707
+ },
+ {
+  "date": "2024-09-01T13:47:17.785000+00:00",
+  "session_key": 9590,
+  "interval": 4.985,
+  "meeting_key": 1244,
+  "driver_number": 31,
+  "gap_to_leader": 46.216
+ },
+ {
+  "date": "2024-09-01T13:47:18.041000+00:00",
+  "session_key": 9590,
+  "interval": 0.575,
+  "meeting_key": 1244,
+  "driver_number": 63,
+  "gap_to_leader": 32.055
+ },
+ {
+  "date": "2024-09-01T13:47:18.550000+00:00",
+  "session_key": 9590,
+  "interval": 8.657,
+  "meeting_key": 1244,
+  "driver_number": 27,
+  "gap_to_leader": 66.721
+ },
+ {
+  "date": "2024-09-01T13:47:18.591000+00:00",
+  "session_key": 9590,
+  "interval": 0.802,
+  "meeting_key": 1244,
+  "driver_number": 23,
+  "gap_to_leader": 47.018
+ },
+ {
+  "date": "2024-09-01T13:47:18.700000+00:00",
+  "session_key": 9590,
+  "interval": 14.598,
+  "meeting_key": 1244,
+  "driver_number": 24,
+  "gap_to_leader": 72.609
+ },
+ {
+  "date": "2024-09-01T13:47:19.474000+00:00",
+  "session_key": 9590,
+  "interval": 9.828,
+  "meeting_key": 1244,
+  "driver_number": 14,
+  "gap_to_leader": 41.243
+ },
+ {
+  "date": "2024-09-01T13:47:19.608000+00:00",
+  "session_key": 9590,
+  "interval": 5.238,
+  "meeting_key": 1244,
+  "driver_number": 3,
+  "gap_to_leader": 53.453
+ },
+ {
+  "date": "2024-09-01T13:47:19.796000+00:00",
+  "session_key": 9590,
+  "interval": 1.207,
+  "meeting_key": 1244,
+  "driver_number": 20,
+  "gap_to_leader": 48.225
+ },
+ {
+  "date": "2024-09-01T13:47:20.536000+00:00",
+  "session_key": 9590,
+  "interval": 5.896,
+  "meeting_key": 1244,
+  "driver_number": 24,
+  "gap_to_leader": 72.618
+ },
+ {
+  "date": "2024-09-01T13:47:20.684000+00:00",
+  "session_key": 9590,
+  "interval": 11.957,
+  "meeting_key": 1244,
+  "driver_number": 55,
+  "gap_to_leader": 17.351
+ },
+ {
+  "date": "2024-09-01T13:47:21.266000+00:00",
+  "session_key": 9590,
+  "interval": 4.999,
+  "meeting_key": 1244,
+  "driver_number": 31,
+  "gap_to_leader": 46.208
+ },
+ {
+  "date": "2024-09-01T13:47:21.705000+00:00",
+  "session_key": 9590,
+  "interval": 7.405,
+  "meeting_key": 1244,
+  "driver_number": 1,
+  "gap_to_leader": 26.222
+ },
+ {
+  "date": "2024-09-01T13:47:21.764000+00:00",
+  "session_key": 9590,
+  "interval": 4.921,
+  "meeting_key": 1244,
+  "driver_number": 4,
+  "gap_to_leader": 4.921
+ },
+ {
+  "date": "2024-09-01T13:47:22.051000+00:00",
+  "session_key": 9590,
+  "interval": 0.772,
+  "meeting_key": 1244,
+  "driver_number": 23,
+  "gap_to_leader": 46.98
+ },
+ {
+  "date": "2024-09-01T13:47:22.111000+00:00",
+  "session_key": 9590,
+  "interval": 1.445,
+  "meeting_key": 1244,
+  "driver_number": 44,
+  "gap_to_leader": 18.796
+ },
+ {
+  "date": "2024-09-01T13:47:22.222000+00:00",
+  "session_key": 9590,
+  "interval": 5.455,
+  "meeting_key": 1244,
+  "driver_number": 11,
+  "gap_to_leader": 31.691
+ },
+ {
+  "date": "2024-09-01T13:47:22.504000+00:00",
+  "session_key": 9590,
+  "interval": 8.832,
+  "meeting_key": 1244,
+  "driver_number": 27,
+  "gap_to_leader": 66.695
+ },
+ {
+  "date": "2024-09-01T13:47:22.538000+00:00",
+  "session_key": 9590,
+  "interval": 0.758,
+  "meeting_key": 1244,
+  "driver_number": 16,
+  "gap_to_leader": 5.679
+ },
+ {
+  "date": "2024-09-01T13:47:23.001000+00:00",
+  "session_key": 9590,
+  "interval": 0.673,
+  "meeting_key": 1244,
+  "driver_number": 63,
+  "gap_to_leader": 32.364
+ },
+ {
+  "date": "2024-09-01T13:47:23.039000+00:00",
+  "session_key": 9590,
+  "interval": 3.298,
+  "meeting_key": 1244,
+  "driver_number": 77,
+  "gap_to_leader": 56.751
+ },
+ {
+  "date": "2024-09-01T13:47:23.242000+00:00",
+  "session_key": 9590,
+  "interval": 1.183,
+  "meeting_key": 1244,
+  "driver_number": 20,
+  "gap_to_leader": 48.163
+ },
+ {
+  "date": "2024-09-01T13:47:23.445000+00:00",
+  "session_key": 9590,
+  "interval": 0.519,
+  "meeting_key": 1244,
+  "driver_number": 43,
+  "gap_to_leader": 57.27
+ },
+ {
+  "date": "2024-09-01T13:47:23.687000+00:00",
+  "session_key": 9590,
+  "interval": 11.779,
+  "meeting_key": 1244,
+  "driver_number": 55,
+  "gap_to_leader": 17.258
+ },
+ {
+  "date": "2024-09-01T13:47:24.191000+00:00",
+  "session_key": 9590,
+  "interval": 9.513,
+  "meeting_key": 1244,
+  "driver_number": 14,
+  "gap_to_leader": 41.436
+ },
+ {
+  "date": "2024-09-01T13:47:24.319000+00:00",
+  "session_key": 9590,
+  "interval": 0.867,
+  "meeting_key": 1244,
+  "driver_number": 18,
+  "gap_to_leader": 58.137
+ },
+ {
+  "date": "2024-09-01T13:47:24.446000+00:00",
+  "session_key": 9590,
+  "interval": 5.9,
+  "meeting_key": 1244,
+  "driver_number": 24,
+  "gap_to_leader": 72.621
+ },
+ {
+  "date": "2024-09-01T13:47:24.522000+00:00",
+  "session_key": 9590,
+  "interval": 5.057,
+  "meeting_key": 1244,
+  "driver_number": 31,
+  "gap_to_leader": 46.3
+ },
+ {
+  "date": "2024-09-01T13:47:24.913000+00:00",
+  "session_key": 9590,
+  "interval": 7.384,
+  "meeting_key": 1244,
+  "driver_number": 1,
+  "gap_to_leader": 26.217
+ },
+ {
+  "date": "2024-09-01T13:47:25.028000+00:00",
+  "session_key": 9590,
+  "interval": 5.242,
+  "meeting_key": 1244,
+  "driver_number": 3,
+  "gap_to_leader": 53.467
+ },
+ {
+  "date": "2024-09-01T13:47:25.205000+00:00",
+  "session_key": 9590,
+  "interval": 1.505,
+  "meeting_key": 1244,
+  "driver_number": 44,
+  "gap_to_leader": 18.763
+ },
+ {
+  "date": "2024-09-01T13:47:25.326000+00:00",
+  "session_key": 9590,
+  "interval": 0.815,
+  "meeting_key": 1244,
+  "driver_number": 23,
+  "gap_to_leader": 47.115
+ },
+ {
+  "date": "2024-09-01T13:47:25.845000+00:00",
+  "session_key": 9590,
+  "interval": 4.85,
+  "meeting_key": 1244,
+  "driver_number": 4,
+  "gap_to_leader": 4.85
+ },
+ {
+  "date": "2024-09-01T13:47:25.974000+00:00",
+  "session_key": 9590,
+  "interval": 8.857,
+  "meeting_key": 1244,
+  "driver_number": 27,
+  "gap_to_leader": 66.709
+ },
+ {
+  "date": "2024-09-01T13:47:26.369000+00:00",
+  "session_key": 9590,
+  "interval": 1.021,
+  "meeting_key": 1244,
+  "driver_number": 20,
+  "gap_to_leader": 48.136
+ },
+ {
+  "date": "2024-09-01T13:47:26.577000+00:00",
+  "session_key": 9590,
+  "interval": 0.748,
+  "meeting_key": 1244,
+  "driver_number": 16,
+  "gap_to_leader": 5.598
+ },
+ {
+  "date": "2024-09-01T13:47:27.230000+00:00",
+  "session_key": 9590,
+  "interval": 5.562,
+  "meeting_key": 1244,
+  "driver_number": 11,
+  "gap_to_leader": 31.784
+ },
+ {
+  "date": "2024-09-01T13:47:27.541000+00:00",
+  "session_key": 9590,
+  "interval": 9.413,
+  "meeting_key": 1244,
+  "driver_number": 14,
+  "gap_to_leader": 41.468
+ },
+ {
+  "date": "2024-09-01T13:47:28.124000+00:00",
+  "session_key": 9590,
+  "interval": 0.831,
+  "meeting_key": 1244,
+  "driver_number": 63,
+  "gap_to_leader": 32.615
+ },
+ {
+  "date": "2024-09-01T13:47:28.294000+00:00",
+  "session_key": 9590,
+  "interval": 3.288,
+  "meeting_key": 1244,
+  "driver_number": 77,
+  "gap_to_leader": 56.755
+ },
+ {
+  "date": "2024-09-01T13:47:28.466000+00:00",
+  "session_key": 9590,
+  "interval": 5.943,
+  "meeting_key": 1244,
+  "driver_number": 24,
+  "gap_to_leader": 72.638
+ },
+ {
+  "date": "2024-09-01T13:47:28.515000+00:00",
+  "session_key": 9590,
+  "interval": 5.26,
+  "meeting_key": 1244,
+  "driver_number": 3,
+  "gap_to_leader": 53.423
+ },
+ {
+  "date": "2024-09-01T13:47:28.887000+00:00",
+  "session_key": 9590,
+  "interval": 0.545,
+  "meeting_key": 1244,
+  "driver_number": 43,
+  "gap_to_leader": 57.3
+ },
+ {
+  "date": "2024-09-01T13:47:29.257000+00:00",
+  "session_key": 9590,
+  "interval": 11.646,
+  "meeting_key": 1244,
+  "driver_number": 55,
+  "gap_to_leader": 17.353
+ },
+ {
+  "date": "2024-09-01T13:47:29.290000+00:00",
+  "session_key": 9590,
+  "interval": 5.136,
+  "meeting_key": 1244,
+  "driver_number": 31,
+  "gap_to_leader": 46.572
+ },
+ {
+  "date": "2024-09-01T13:47:29.530000+00:00",
+  "session_key": 9590,
+  "interval": 7.427,
+  "meeting_key": 1244,
+  "driver_number": 1,
+  "gap_to_leader": 26.223
+ },
+ {
+  "date": "2024-09-01T13:47:29.655000+00:00",
+  "session_key": 9590,
+  "interval": 4.871,
+  "meeting_key": 1244,
+  "driver_number": 4,
+  "gap_to_leader": 4.871
+ },
+ {
+  "date": "2024-09-01T13:47:29.713000+00:00",
+  "session_key": 9590,
+  "interval": 0.842,
+  "meeting_key": 1244,
+  "driver_number": 18,
+  "gap_to_leader": 58.142
+ },
+ {
+  "date": "2024-09-01T13:47:29.975000+00:00",
+  "session_key": 9590,
+  "interval": 0.691,
+  "meeting_key": 1244,
+  "driver_number": 23,
+  "gap_to_leader": 47.263
+ },
+ {
+  "date": "2024-09-01T13:47:30.487000+00:00",
+  "session_key": 9590,
+  "interval": 5.575,
+  "meeting_key": 1244,
+  "driver_number": 11,
+  "gap_to_leader": 31.792
+ },
+ {
+  "date": "2024-09-01T13:47:30.497000+00:00",
+  "session_key": 9590,
+  "interval": 0.852,
+  "meeting_key": 1244,
+  "driver_number": 16,
+  "gap_to_leader": 5.723
+ },
+ {
+  "date": "2024-09-01T13:47:30.599000+00:00",
+  "session_key": 9590,
+  "interval": 1.395,
+  "meeting_key": 1244,
+  "driver_number": 44,
+  "gap_to_leader": 18.748
+ },
+ {
+  "date": "2024-09-01T13:47:31.125000+00:00",
+  "session_key": 9590,
+  "interval": 1.084,
+  "meeting_key": 1244,
+  "driver_number": 20,
+  "gap_to_leader": 48.347
+ },
+ {
+  "date": "2024-09-01T13:47:31.152000+00:00",
+  "session_key": 9590,
+  "interval": 0.0,
+  "meeting_key": 1244,
+  "driver_number": 81,
+  "gap_to_leader": 0.0
+ },
+ {
+  "date": "2024-09-01T13:47:31.311000+00:00",
+  "session_key": 9590,
+  "interval": 0.834,
+  "meeting_key": 1244,
+  "driver_number": 63,
+  "gap_to_leader": 32.626
+ },
+ {
+  "date": "2024-09-01T13:47:31.708000+00:00",
+  "session_key": 9590,
+  "interval": 5.33,
+  "meeting_key": 1244,
+  "driver_number": 3,
+  "gap_to_leader": 53.466
+ },
+ {
+  "date": "2024-09-01T13:47:31.806000+00:00",
+  "session_key": 9590,
+  "interval": 3.335,
+  "meeting_key": 1244,
+  "driver_number": 77,
+  "gap_to_leader": 56.758
+ },
+ {
+  "date": "2024-09-01T13:47:32.029000+00:00",
+  "session_key": 9590,
+  "interval": 6.035,
+  "meeting_key": 1244,
+  "driver_number": 24,
+  "gap_to_leader": 72.744
+ },
+ {
+  "date": "2024-09-01T13:47:32.168000+00:00",
+  "session_key": 9590,
+  "interval": 9.272,
+  "meeting_key": 1244,
+  "driver_number": 14,
+  "gap_to_leader": 41.636
+ },
+ {
+  "date": "2024-09-01T13:47:32.341000+00:00",
+  "session_key": 9590,
+  "interval": 0.511,
+  "meeting_key": 1244,
+  "driver_number": 43,
+  "gap_to_leader": 57.269
+ },
+ {
+  "date": "2024-09-01T13:47:32.539000+00:00",
+  "session_key": 9590,
+  "interval": 4.901,
+  "meeting_key": 1244,
+  "driver_number": 4,
+  "gap_to_leader": 4.901
+ },
+ {
+  "date": "2024-09-01T13:47:32.642000+00:00",
+  "session_key": 9590,
+  "interval": 7.431,
+  "meeting_key": 1244,
+  "driver_number": 1,
+  "gap_to_leader": 26.194
+ },
+ {
+  "date": "2024-09-01T13:47:32.686000+00:00",
+  "session_key": 9590,
+  "interval": 5.194,
+  "meeting_key": 1244,
+  "driver_number": 31,
+  "gap_to_leader": 46.662
+ },
+ {
+  "date": "2024-09-01T13:47:33.174000+00:00",
+  "session_key": 9590,
+  "interval": 0.83,
+  "meeting_key": 1244,
+  "driver_number": 18,
+  "gap_to_leader": 58.099
+ },
+ {
+  "date": "2024-09-01T13:47:33.174000+00:00",
+  "session_key": 9590,
+  "interval": 8.819,
+  "meeting_key": 1244,
+  "driver_number": 27,
+  "gap_to_leader": 66.956
+ },
+ {
+  "date": "2024-09-01T13:47:33.336000+00:00",
+  "session_key": 9590,
+  "interval": 0.621,
+  "meeting_key": 1244,
+  "driver_number": 23,
+  "gap_to_leader": 47.283
+ },
+ {
+  "date": "2024-09-01T13:47:33.397000+00:00",
+  "session_key": 9590,
+  "interval": 0.856,
+  "meeting_key": 1244,
+  "driver_number": 16,
+  "gap_to_leader": 5.757
+ },
+ {
+  "date": "2024-09-01T13:47:34.172000+00:00",
+  "session_key": 9590,
+  "interval": 11.685,
+  "meeting_key": 1244,
+  "driver_number": 55,
+  "gap_to_leader": 17.364
+ },
+ {
+  "date": "2024-09-01T13:47:34.251000+00:00",
+  "session_key": 9590,
+  "interval": 4.906,
+  "meeting_key": 1244,
+  "driver_number": 4,
+  "gap_to_leader": 4.906
+ },
+ {
+  "date": "2024-09-01T13:47:34.511000+00:00",
+  "session_key": 9590,
+  "interval": 1.178,
+  "meeting_key": 1244,
+  "driver_number": 20,
+  "gap_to_leader": 48.461
+ },
+ {
+  "date": "2024-09-01T13:47:35.082000+00:00",
+  "session_key": 9590,
+  "interval": 0.848,
+  "meeting_key": 1244,
+  "driver_number": 16,
+  "gap_to_leader": 5.754
+ },
+ {
+  "date": "2024-09-01T13:47:35.129000+00:00",
+  "session_key": 9590,
+  "interval": 5.613,
+  "meeting_key": 1244,
+  "driver_number": 11,
+  "gap_to_leader": 31.836
+ },
+ {
+  "date": "2024-09-01T13:47:35.172000+00:00",
+  "session_key": 9590,
+  "interval": 3.465,
+  "meeting_key": 1244,
+  "driver_number": 77,
+  "gap_to_leader": 56.931
+ },
+ {
+  "date": "2024-09-01T13:47:35.531000+00:00",
+  "session_key": 9590,
+  "interval": 1.327,
+  "meeting_key": 1244,
+  "driver_number": 44,
+  "gap_to_leader": 18.691
+ },
+ {
+  "date": "2024-09-01T13:47:35.787000+00:00",
+  "session_key": 9590,
+  "interval": 0.583,
+  "meeting_key": 1244,
+  "driver_number": 43,
+  "gap_to_leader": 57.514
+ },
+ {
+  "date": "2024-09-01T13:47:35.821000+00:00",
+  "session_key": 9590,
+  "interval": 0.682,
+  "meeting_key": 1244,
+  "driver_number": 63,
+  "gap_to_leader": 32.518
+ },
+ {
+  "date": "2024-09-01T13:47:36.071000+00:00",
+  "session_key": 9590,
+  "interval": 4.905,
+  "meeting_key": 1244,
+  "driver_number": 4,
+  "gap_to_leader": 4.905
+ }
+]
