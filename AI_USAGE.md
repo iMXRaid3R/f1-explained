@@ -15,6 +15,7 @@ This is a backward-looking, honest log. Update it as you go, not at the end.
 - 2026-11-29, Claude Code: asked to handle bad input. It first ran the CLI on deliberately broken data files: a `null` field and a JSON object instead of a list crashed with Python tracebacks, and other cases gave vague errors like `error: lap_start`. It fixed `models.py`, `api.py` and `gaps.py` and added 11 tests, then checked that 9 of them fail on the old code. The other 2 test parsing that already worked.
 - 2026-11-29, Claude Code: asked to make the tool easier for newcomers. It added an interactive numbered menu (`menu.py`; plain `f1` opens it) that lists the season's races, the drivers and the pit stops. It first moved shared loading code into `race.py`. The menu takes `ask`/`say` functions, so 10 tests drive it with scripted answers.
 - 2026-11-29, Claude Code: asked to handle upcoming races and mark races with no data. It tags races as upcoming or live from OpenF1's `date_start`/`date_end` (with an injectable `now` so tests are fixed in time). Past races with no data are only marked `[no data]` after you try one, because checking every race up front would mean ~24 extra requests. 5 tests added.
+- 2026-11-29, Claude Code: asked to save real OpenF1 data as fixtures. It wrote `scripts/capture_monza_2024.py`, which saves the 2024 Italian GP responses into `tests/fixtures/monza_2024/` and trims `intervals` from ~20,000 rows to the 514 in the minute before each Norris stop (what `gaps.py` reads), and added 5 tests with the real numbers. It kept the synthetic fixtures for edge cases rather than replacing them, since the menu tests need a cancelled race and a race with no data.
 
 ## Where AI was wrong or needed fixing
 *(Fill this in honestly. Examples to look for: invented API fields, wrong pit-lap matching, over-confident strategy claims.)*
@@ -25,7 +26,7 @@ This is a backward-looking, honest log. Update it as you go, not at the end.
 - The menu first used `ask=input` as a default argument. Python binds that when the module loads, so tests that replaced `input` still read real stdin and failed ("reading from stdin while output is captured"). The failing tests caught it, and the fix was to look up `input`/`print` when the function runs.
 - When switching CI to uv, Claude Code wrote `astral-sh/setup-uv@v10`, but that action only publishes full version tags, so the first CI run failed with "unable to find version `v10`". Fixed by pinning `@v10.4.0`.
 - Known to verify: the tyre-life numbers in `strategy.py` are teaching heuristics, not real team data.
-- Known to verify: the fixture data is synthetic and OpenF1 field names should be checked against real responses.
+- Checked: OpenF1 field names now match real responses (2024 Italian GP fixtures). Real `pit` rows also carry `lane_duration` and `stop_duration` (often `null`), which the code doesn't use yet.
 
 ## What I would change
 *(Fill in at the end.)*

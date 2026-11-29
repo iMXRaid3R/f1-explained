@@ -31,8 +31,8 @@ First real run: 2026-11-29 evening, 2024 Italian GP (session 9590) and the 2026 
 - [x] Speed: whole-race `intervals` is 20,444 rows / 2.9 MB / ~2s; `explain` takes ~2.3s. Fine. How long does `why-pit` take? (`intervals` is fetched for the whole race, maybe tens of thousands of rows)
 - [ ] Edge cases still to try: a wet race (`INTERMEDIATE`/`WET`), a driver who retired early. Sprint sessions are named `Sprint`, so the menu lists only Grands Prix (fine)
 - [x] Fix anything that doesn't match, with a test for each fix (names, a/an, cancelled)
-- [ ] Save that race's real responses into `tests/fixtures/`, replacing the synthetic samples, and update tests/README numbers
-- [ ] Record what was wrong in `AI_USAGE.md` (the field names came from OpenF1's docs, not real responses)
+- [x] Save that race's real responses: `tests/fixtures/monza_2024/` (via `scripts/capture_monza_2024.py`, `intervals` trimmed to the minute before NOR's stops, ~150 KB). Kept the synthetic files for edge cases instead of replacing them. 5 tests in `test_real_monza.py`; README examples now real; 72 tests
+- [x] Record what was wrong in `AI_USAGE.md` (the field names came from OpenF1's docs, not real responses)
 
 ## Then (ordered by rubric risk)
 - [x] Bad input: clear errors for missing/null/bad fields, invalid or non-list data files, and OpenF1 refusals (shows OpenF1's reason); bad `intervals` rows are skipped; 46 tests

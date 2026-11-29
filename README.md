@@ -89,28 +89,24 @@ f1 glossary            # list all terms
 `why-pit` reads the gaps to the cars ahead and behind from OpenF1's `intervals` data at the start of the stop lap. Pass `--gap-ahead` / `--gap-behind` (seconds) to use your own numbers instead. If no gap data is available, it prints a note and explains the stop from tyre wear only.
 
 ## Examples
-These outputs come from the sample fixture data in `tests/fixtures/` (synthetic values, not real results). Against the real 2024 Italian GP, `f1 explain --year 2024 --race Monza --driver NOR` gives:
+These outputs use real OpenF1 data for the 2024 Italian GP, saved in `tests/fixtures/monza_2024/` (so they work offline; drop `--data-dir` to fetch the same data live):
 
 ```
+$ f1 explain --year 2024 --race Monza --driver NOR --data-dir tests/fixtures/monza_2024
 Lando Norris started the race on medium tyres.
 On lap 14, Lando Norris pitted and switched to hard tyres (about 24.1s in the pit lane), ending a 14-lap stint on mediums.
 On lap 32, Lando Norris pitted and switched to hard tyres (about 24.8s in the pit lane), ending an 18-lap stint on hards.
 Overall that was a two-stop strategy.
-```
 
-With the sample data:
+$ f1 why-pit --year 2024 --race Monza --driver NOR --lap 14 --data-dir tests/fixtures/monza_2024
+Lando Norris came in from medium tyres that were 14 laps old and fitted fresh hards.
+The tyres were not close to worn out (14 of roughly 28 laps), so this stop was a strategic choice, not forced by wear.
+Undercut: the car ahead was only 1.0s away. ...
 
-```
-$ f1 explain --year 2024 --race Monza --driver NOR --data-dir tests/fixtures
-Lando Norris started the race on soft tyres.
-On lap 14, Lando Norris pitted and switched to medium tyres (about 23.1s in the pit lane), ending a 14-lap stint on softs.
-On lap 35, Lando Norris pitted and switched to hard tyres (about 22.8s in the pit lane), ending a 21-lap stint on mediums.
-Overall that was a two-stop strategy.
-
-$ f1 why-pit --year 2024 --race Monza --driver NOR --lap 14 --data-dir tests/fixtures
-Lando Norris came in from soft tyres that were 14 laps old and fitted fresh mediums.
-Tyre wear: softs usually last about 18 laps, so at 14 laps the grip was fading and lap times would have started to drop.
-Undercut: the car ahead was only 1.6s away. ...
+$ f1 why-pit --year 2024 --race Monza --driver NOR --lap 32 --data-dir tests/fixtures/monza_2024
+Lando Norris came in from hard tyres that were 18 laps old and fitted fresh hards.
+The tyres were not close to worn out (18 of roughly 38 laps), so this stop was a strategic choice, not forced by wear.
+Defence: the car behind was 0.8s back. Pitting covers the risk of being undercut.
 
 $ f1 glossary undercut
 undercut: Pitting before a rival so fresh tyres give faster laps, letting you jump ahead when they stop.
@@ -120,7 +116,7 @@ undercut: Pitting before a rival so fresh tyres give faster laps, letting you ju
 ```bash
 uv run pytest -v
 ```
-Tests run fully offline using fixtures.
+Tests run fully offline using fixtures: real OpenF1 responses for the 2024 Italian GP in `tests/fixtures/monza_2024/` (saved with `uv run python scripts/capture_monza_2024.py`), plus small hand-written samples in `tests/fixtures/` for edge cases such as cancelled races and missing data.
 
 ## Known limitations
 - Tyre-life figures are rough teaching heuristics, not real team models.
