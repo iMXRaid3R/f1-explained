@@ -5,7 +5,7 @@ A command-line tool that explains Formula 1 races and pit strategy in plain Engl
 ## What it does
 - `f1` on its own: an interactive menu. Pick a season, race and driver from numbered lists, then choose what you want explained. You don't need to know race names, driver codes or lap numbers.
 - `f1 explain`: tells the story of one driver's race (starting tyres, each pit stop, overall strategy).
-- `f1 why-pit`: explains why a driver pitted on a particular lap (tyre wear, undercut, defence).
+- `f1 why-pit`: explains why a driver pitted on a particular lap (tyre wear, undercut, defence, rain, safety car or red flag).
 - `f1 glossary`: defines common F1 terms like *undercut*, *DRS*, and *stint*.
 
 ## Installation
@@ -26,10 +26,11 @@ You need [git](https://git-scm.com/) and [uv](https://docs.astral.sh/uv/). You d
    uv sync
    ```
    `uv sync` creates `.venv` and installs the project and its dependencies from `uv.lock`.
-3. Check it works. This runs offline on the bundled sample data:
+3. Check it works. This runs offline on saved real data for the 2024 Italian GP:
    ```bash
-   uv run f1 explain --year 2024 --race Monza --driver NOR --data-dir tests/fixtures
+   uv run f1 explain --year 2024 --race Monza --driver NOR --data-dir tests/fixtures/monza_2024
    ```
+   If `uv sync` fails with "failed to hardlink" (this can happen when the folder is synced by OneDrive), run `uv sync --link-mode=copy` instead.
 
 Run the commands below with `uv run` in front (`uv run f1 glossary`), or activate `.venv` first (`source .venv/Scripts/activate` in Git Bash, `.venv\Scripts\Activate.ps1` in PowerShell, `source .venv/bin/activate` on macOS/Linux) and use `f1` directly.
 
@@ -37,7 +38,7 @@ Run the commands below with `uv run` in front (`uv run f1 glossary`), or activat
 ### Interactive menu (easiest)
 ```bash
 f1                                 # live OpenF1 data
-f1 menu --data-dir tests/fixtures  # same menu, using the bundled sample data
+f1 menu --data-dir tests/fixtures  # same menu, offline, on small hand-written sample data
 ```
 Type the number of an option and press Enter; `q` (or Ctrl+C) quits:
 ```
@@ -84,7 +85,7 @@ f1 why-pit --year 2024 --race Monza --driver NOR --lap 14
 f1 glossary undercut
 f1 glossary            # list all terms
 ```
-`--race` accepts a country, circuit, or location, with or without accents (`Sao Paulo` works). If nothing matches, the error lists the locations you can use. This helps when a race is filed somewhere unexpected: OpenF1 lists the 2026 race in Malaysia as the Bahrain Grand Prix, so use `--race "Kuala Lumpur"`. `--driver` accepts a 3-letter code (`VER`) or car number. Add `--data-dir <folder>` to read saved JSON files instead of the network.
+`--race` accepts a country, circuit, or location, with or without accents (`Sao Paulo` works). If a country had more than one race that season (Italy in 2024: Imola and Monza), the error lists them so you can pick one. If nothing matches, the error lists the locations you can use. This helps when a race is filed somewhere unexpected: OpenF1 lists the 2026 race in Malaysia as the Bahrain Grand Prix, so use `--race "Kuala Lumpur"`. `--driver` accepts a 3-letter code (`VER`) or car number. Add `--session Sprint` to explain a sprint race instead of the Grand Prix, and `--data-dir <folder>` to read saved JSON files instead of the network.
 
 `why-pit` reads the gaps to the cars ahead and behind from OpenF1's `intervals` data at the start of the stop lap. Pass `--gap-ahead` / `--gap-behind` (seconds) to use your own numbers instead. If no gap data is available, it prints a note and explains the stop without it.
 
@@ -150,7 +151,7 @@ Tests run fully offline using fixtures: real OpenF1 responses for three races in
 ## Known limitations
 - Tyre-life figures are rough teaching heuristics, not real team models.
 - Gaps are read at the moment the stop lap began; OpenF1 `intervals` exists only for races from 2023 onwards.
-- Only race sessions with stint and pit data are supported; live data is not.
-- OpenF1 allows about 30 requests a minute for free (each command makes about 6). Going over gives `error: OpenF1 refused ...: 429 ...`; wait a minute and try again.
+- Grands Prix and sprint races (`--session Sprint`) are supported; the menu lists Grands Prix only. Practice and qualifying aren't explained, and live data isn't available.
+- OpenF1 allows about 30 requests a minute for free. `explain` makes 6 requests and `why-pit` makes 8, so a few commands in quick succession can hit the limit. Going over gives `error: OpenF1 refused ...: 429 ...`; wait a minute and try again.
 - OpenF1's tyre data is incomplete for some races, so a stop can show up with no tyre change (the story says so).
 - OpenF1 treats a session (practice, qualifying, sprint or race) as live from 30 minutes before it starts until 30 minutes after it ends. During that time it limits all data to paying users, past races included. Network commands, including the menu, then stop with `error: OpenF1 refused 'sessions': 401 ...` followed by an explanation of this rule. Try again after the window, or use `--data-dir` with saved files (e.g. `f1 menu --data-dir tests/fixtures`).

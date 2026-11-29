@@ -37,7 +37,7 @@ First real run: 2026-11-29 evening, 2024 Italian GP (session 9590) and the 2026 
 ## Then (ordered by rubric risk)
 - [x] Bad input: clear errors for missing/null/bad fields, invalid or non-list data files, and OpenF1 refusals (shows OpenF1's reason); bad `intervals` rows are skipped; 46 tests
 - [x] README: real clone URL, how to install uv, note on OpenF1 blocking past data during live sessions
-- [ ] README: review every claim against actual behavior (after the real-data check)
+- [x] README: reviewed every claim against actual behavior (fresh clone + `uv sync`, menu transcript, every command and flag, live and offline). Fixed: `--race Italy` silently picked Imola over Monza (now asks which), request count (6/8, not 'about 6'), undocumented `--session`, outdated why-pit summary and limitation line, install check now uses real data, OneDrive hardlink tip for `uv sync`
 - [x] AGENTS.md: add naming and commit-message conventions
 - [x] Code quality: `why-pit` says "He came in"; use neutral wording
 - [x] Code quality: `cli._load_driver_data` (six-value tuple) replaced by `_load_driver_race` returning a `_DriverRace` dataclass
