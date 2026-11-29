@@ -23,6 +23,7 @@ Tests must never hit the network. They use JSON fixtures in `tests/fixtures/` th
 - `src/f1explained/models.py`: `Stint` and `Pit` dataclasses parsed from API JSON
 - `src/f1explained/explain.py`: builds the race story (`f1 explain`)
 - `src/f1explained/strategy.py`: explains why a stop happened (`f1 why-pit`)
+- `src/f1explained/gaps.py`: gaps to the cars ahead/behind at a lap, from OpenF1 `intervals` + `laps`
 - `src/f1explained/glossary.py`: term definitions (`f1 glossary`)
 - `src/f1explained/cli.py`: argparse entry point; the only module that prints or exits
 - `tests/`: pytest suite; `tests/fixtures/`: sample OpenF1-shaped JSON

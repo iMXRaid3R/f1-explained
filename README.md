@@ -20,11 +20,13 @@ uv sync
 ## Usage
 ```bash
 f1 explain --year 2024 --race Monza --driver NOR
-f1 why-pit --year 2024 --race Monza --driver NOR --lap 14 --gap-ahead 1.8
+f1 why-pit --year 2024 --race Monza --driver NOR --lap 14
 f1 glossary undercut
 f1 glossary            # list all terms
 ```
 `--race` accepts a country, circuit, or location. `--driver` accepts a 3-letter code (`VER`) or car number. Add `--data-dir <folder>` to read saved JSON files instead of the network.
+
+`why-pit` reads the gaps to the cars ahead and behind from OpenF1's `intervals` data at the start of the stop lap. Pass `--gap-ahead` / `--gap-behind` (seconds) to use your own numbers instead. If no gap data is available, it prints a note and explains the stop from tyre wear only.
 
 ## Examples
 These outputs come from the sample fixture data in `tests/fixtures/` (synthetic values, not real results):
@@ -36,10 +38,10 @@ On lap 14, Lando Norris pitted and switched to medium tyres (about 23.1s in the 
 On lap 35, Lando Norris pitted and switched to hard tyres (about 22.8s in the pit lane), ending a 21-lap stint on mediums.
 Overall that was a two-stop strategy.
 
-$ f1 why-pit --year 2024 --race Monza --driver NOR --lap 14 --gap-ahead 1.8 --data-dir tests/fixtures
+$ f1 why-pit --year 2024 --race Monza --driver NOR --lap 14 --data-dir tests/fixtures
 He came in from soft tyres that were 14 laps old and fitted fresh mediums.
 Tyre wear: softs usually last about 18 laps, so at 14 laps the grip was fading and lap times would have started to drop.
-Undercut: the car ahead was only 1.8s away. ...
+Undercut: the car ahead was only 1.6s away. ...
 
 $ f1 glossary undercut
 undercut: Pitting before a rival so fresh tyres give faster laps, letting you jump ahead when they stop.
@@ -53,5 +55,5 @@ Tests run fully offline using fixtures.
 
 ## Known limitations
 - Tyre-life figures are rough teaching heuristics, not real team models.
-- Gaps to cars ahead/behind are passed in manually for now.
+- Gaps are read at the moment the stop lap began; OpenF1 `intervals` exists only for races from 2023 onwards.
 - Only race sessions with stint and pit data are supported; live data is not.

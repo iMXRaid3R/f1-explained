@@ -3,13 +3,13 @@
 ## Done
 - [x] Repo scaffold, packaging, CI workflow
 - [x] `f1 explain`, `f1 why-pit`, `f1 glossary` working against fixtures
-- [x] 27 offline tests
+- [x] `why-pit` reads gaps from OpenF1 `intervals` (flags still override); 35 tests
 - [x] Switched setup, tests and CI to uv (`uv sync`, `uv run pytest`, committed `uv.lock`)
 - [x] Test `http_fetch` error handling (fake `requests.get` via `monkeypatch`); non-list responses now raise `OpenF1Error`
 
 ## Next
 - [ ] Capture real OpenF1 responses for one real race and replace the synthetic fixtures
-- [ ] Use real gap data (OpenF1 `intervals` endpoint) so `why-pit` doesn't need manual `--gap-ahead`
+- [ ] Check `intervals`/`laps` field names and the leader's `gap_to_leader` value against a real captured race
 - [ ] Add `--session` demo and more glossary terms
 - [ ] Review README claims against actual behavior
 - [ ] Finish `AI_USAGE.md` honestly
