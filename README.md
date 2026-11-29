@@ -46,7 +46,8 @@ Which season? 2023-2026 [Enter for 2026, q to quit]: 2024
 Races in 2024:
   1. 2024-03-02  Bahrain (Sakhir)
   2. 2024-09-01  Italy (Monza)
-Pick 1-2 (q to quit): 2
+  3. 2024-12-08  United Arab Emirates (Yas Marina Circuit)
+Pick 1-3 (q to quit): 2
 
 Drivers:
   1. Lando Norris (NOR, McLaren)
@@ -67,6 +68,11 @@ Lando Norris came in from medium tyres that were 21 laps old and fitted fresh ha
 ...
 Defence: the car behind was 1.2s back. Pitting covers the risk of being undercut.
 ```
+
+Races that can't be explained are marked in the list. Picking one tells you why and takes you back to the list:
+- `[upcoming, no data yet]`: the race hasn't started.
+- `[live now, data after the race]`: it's running right now, and OpenF1 only shares the data with free users once it's over.
+- `[no data]`: you already tried it this time and OpenF1 had nothing. Past races are only checked when you pick them, since checking all of them up front would mean one extra request per race.
 
 ### Direct commands
 If you already know what you want, skip the menu:
