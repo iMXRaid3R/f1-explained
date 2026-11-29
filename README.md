@@ -71,7 +71,7 @@ Defence: the car behind was 1.2s back. Pitting covers the risk of being undercut
 
 Races that can't be explained are marked in the list. Picking one tells you why and takes you back to the list:
 - `[upcoming, no data yet]`: the race hasn't started.
-- `[live now, data after the race]`: it's running right now, and OpenF1 only shares the data with free users once it's over.
+- `[live now, data after the race]`: it's within OpenF1's live window (30 minutes before the start to 30 minutes after the end), and OpenF1 only shares the data with free users once that's over. While any session is live, OpenF1 won't send even the race list, so in practice you'll mostly see this tag with saved data.
 - `[no data]`: you already tried it this time and OpenF1 had nothing. Past races are only checked when you pick them, since checking all of them up front would mean one extra request per race.
 
 ### Direct commands
@@ -115,4 +115,4 @@ Tests run fully offline using fixtures.
 - Tyre-life figures are rough teaching heuristics, not real team models.
 - Gaps are read at the moment the stop lap began; OpenF1 `intervals` exists only for races from 2023 onwards.
 - Only race sessions with stint and pit data are supported; live data is not.
-- While an F1 session is running live, OpenF1 limits all data, including past races, to paying users. During that time network commands fail with `error: OpenF1 refused 'sessions': 401 Client Error: Unauthorized ... (Live F1 session in progress. ...)`. Try again after the session, or use `--data-dir` with saved files.
+- OpenF1 treats a session (practice, qualifying, sprint or race) as live from 30 minutes before it starts until 30 minutes after it ends. During that time it limits all data to paying users, past races included. Network commands, including the menu, then stop with `error: OpenF1 refused 'sessions': 401 ...` followed by an explanation of this rule. Try again after the window, or use `--data-dir` with saved files (e.g. `f1 menu --data-dir tests/fixtures`).

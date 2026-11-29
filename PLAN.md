@@ -12,7 +12,8 @@ Due: the Sunday before exam week, 11:59 PM. Submit the public repo link on Canva
 - [x] Test `http_fetch` error handling (fake `requests.get` via `monkeypatch`); non-list responses now raise `OpenF1Error`
 
 - [x] Interactive menu: plain `f1` (or `f1 menu`) picks season, race, driver and stop from numbered lists
-- [x] Menu marks races `[upcoming, no data yet]` / `[live now, ...]` from their dates, and `[no data]` once tried; picking one explains why; 61 tests
+- [x] Menu marks races `[upcoming, no data yet]` / `[live now, ...]` from their dates, and `[no data]` once tried; picking one explains why
+- [x] Live window matches OpenF1 (30 min before start to 30 min after end); a 401 now explains the live lock; 63 tests
 
 ## Next (ordered by rubric risk)
 - [ ] Functionality: try the menu against the real API (check real `date_start`/`date_end` for upcoming races, long driver lists, sprint weekends)
