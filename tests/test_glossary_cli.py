@@ -77,3 +77,10 @@ def test_cli_unknown_driver_returns_error(capsys, data_dir):
 def test_cli_glossary_listing(capsys):
     assert main(["glossary"]) == 0
     assert "undercut" in capsys.readouterr().out
+
+
+def test_glossary_has_terms_the_race_story_uses():
+    from f1explained.glossary import lookup
+    assert lookup("red flag")[0] == "red flag"
+    assert lookup("inters")[0] == "intermediate"
+    assert lookup("DNS")[0] == "dnf"

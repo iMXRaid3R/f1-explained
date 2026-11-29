@@ -16,10 +16,13 @@ GLOSSARY = {
     "vsc": "Virtual Safety Car: all drivers must slow to a set delta time without a physical car on track.",
     "box": "Radio call meaning 'come into the pits'.",
     "slipstream": "Following closely behind another car to use its wake for less drag and more speed.",
+    "red flag": "The race is stopped, usually after a crash or heavy rain. Cars wait in the pit lane and may change tyres for free before the restart.",
+    "intermediate": "A wet-weather tyre (green) with shallow grooves, for a damp track or light rain. Full wets (blue) have deeper grooves for heavy rain.",
+    "dnf": "Did Not Finish: the driver retired from the race, for example after a crash or a car failure. DNS means Did Not Start, DSQ means disqualified.",
     "parc ferme": "Rules that lock a car's setup from qualifying onwards so teams can't make big changes before the race.",
 }
 
-ALIASES = {"tire": "compound", "tyre": "compound", "deg": "degradation", "pit": "pit stop", "virtual safety car": "vsc", "pitstop": "pit stop"}
+ALIASES = {"tire": "compound", "tyre": "compound", "deg": "degradation", "pit": "pit stop", "virtual safety car": "vsc", "pitstop": "pit stop", "inter": "intermediate", "inters": "intermediate", "wet": "intermediate", "dns": "dnf", "dsq": "dnf"}
 
 
 def lookup(term: str) -> tuple[str, str]:
