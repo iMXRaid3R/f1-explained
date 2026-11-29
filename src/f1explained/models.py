@@ -5,6 +5,23 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 
+def _number(d: dict, field: str, kind=int):
+    """Read a required number from an API row, with a clear error if it's missing or bad."""
+    if d.get(field) is None:
+        raise ValueError(f"Data row is missing '{field}': {d}")
+    try:
+        return kind(d[field])
+    except (TypeError, ValueError):
+        raise ValueError(f"Data row has a bad '{field}' value {d[field]!r}") from None
+
+
+def _optional_number(d: dict, field: str, kind=int, default=None):
+    """Like _number, but returns `default` when the field is missing or null."""
+    if d.get(field) is None:
+        return default
+    return _number(d, field, kind)
+
+
 @dataclass(frozen=True)
 class Stint:
     driver_number: int
@@ -24,12 +41,12 @@ class Stint:
     @classmethod
     def from_api(cls, d: dict) -> "Stint":
         return cls(
-            driver_number=int(d["driver_number"]),
-            number=int(d["stint_number"]),
-            lap_start=int(d["lap_start"]),
-            lap_end=int(d["lap_end"]) if d.get("lap_end") is not None else None,
+            driver_number=_number(d, "driver_number"),
+            number=_number(d, "stint_number"),
+            lap_start=_number(d, "lap_start"),
+            lap_end=_optional_number(d, "lap_end"),
             compound=str(d.get("compound") or "UNKNOWN").upper(),
-            tyre_age_at_start=int(d.get("tyre_age_at_start") or 0),
+            tyre_age_at_start=_optional_number(d, "tyre_age_at_start", default=0),
         )
 
 
@@ -41,9 +58,8 @@ class Pit:
 
     @classmethod
     def from_api(cls, d: dict) -> "Pit":
-        dur = d.get("pit_duration")
         return cls(
-            driver_number=int(d["driver_number"]),
-            lap=int(d["lap_number"]),
-            duration=float(dur) if dur is not None else None,
+            driver_number=_number(d, "driver_number"),
+            lap=_number(d, "lap_number"),
+            duration=_optional_number(d, "pit_duration", kind=float),
         )

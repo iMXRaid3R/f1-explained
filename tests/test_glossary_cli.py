@@ -57,6 +57,17 @@ def test_cli_why_pit_without_intervals_still_works(capsys, data_dir, tmp_path):
     assert "note: no gap data" in captured.err
 
 
+def test_cli_bad_data_row_gives_clean_error(capsys, data_dir, tmp_path):
+    for name in ("sessions", "drivers", "pit"):
+        (tmp_path / f"{name}.json").write_text((data_dir / f"{name}.json").read_text())
+    (tmp_path / "stints.json").write_text(
+        '[{"session_key": 1001, "driver_number": 4, "stint_number": 1, "lap_start": null}]'
+    )
+    code = main(["explain", "--year", "2024", "--race", "Monza", "--driver", "NOR", "--data-dir", str(tmp_path)])
+    assert code == 1
+    assert "error: Data row is missing 'lap_start'" in capsys.readouterr().err
+
+
 def test_cli_unknown_driver_returns_error(capsys, data_dir):
     code = main(["explain", "--year", "2024", "--race", "Monza", "--driver", "ZZZ", "--data-dir", str(data_dir)])
     assert code == 1
