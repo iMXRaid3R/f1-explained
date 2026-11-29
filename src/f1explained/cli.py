@@ -4,13 +4,11 @@ from __future__ import annotations
 
 import argparse
 import sys
-from dataclasses import dataclass
 
 from . import api
 from .explain import explain_race
 from .glossary import GLOSSARY, lookup
-from .gaps import gaps_at_lap
-from .models import Pit, Stint
+from .race import DriverRace, auto_gaps, load_driver_race
 from .strategy import find_pit_transition, why_pit
 
 
@@ -39,35 +37,18 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-@dataclass
-class _DriverRace:
-    """Everything the `explain` and `why-pit` commands need about one driver in one session."""
-
-    fetch: api.Fetch  # kept so why-pit can fetch extra data (laps, intervals) from the same source
-    session_key: int
-    driver_number: int
-    name: str
-    stints: list[Stint]
-    pits: list[Pit]
+def _fetcher(args: argparse.Namespace) -> api.Fetch:
+    return api.file_fetch(args.data_dir) if args.data_dir else api.http_fetch
 
 
-def _load_driver_race(args: argparse.Namespace) -> _DriverRace:
-    fetch = api.file_fetch(args.data_dir) if args.data_dir else api.http_fetch
+def _load_driver_race(args: argparse.Namespace) -> DriverRace:
+    fetch = _fetcher(args)
     session = api.find_session(args.year, args.race, args.session, fetch=fetch)
-    key = session["session_key"]
-    driver = api.find_driver(fetch("drivers", session_key=key), args.driver)
-    number = driver["driver_number"]
-    return _DriverRace(
-        fetch=fetch,
-        session_key=key,
-        driver_number=number,
-        name=driver.get("full_name") or driver.get("name_acronym") or str(number),
-        stints=[Stint.from_api(s) for s in fetch("stints", session_key=key, driver_number=number)],
-        pits=[Pit.from_api(p) for p in fetch("pit", session_key=key, driver_number=number)],
-    )
+    driver = api.find_driver(fetch("drivers", session_key=session["session_key"]), args.driver)
+    return load_driver_race(fetch, session, driver)
 
 
-def _gaps(args: argparse.Namespace, race: _DriverRace) -> tuple[float | None, float | None]:
+def _gaps(args: argparse.Namespace, race: DriverRace) -> tuple[float | None, float | None]:
     """Gaps from the flags, filling any that are missing from OpenF1 `intervals`."""
     gap_ahead, gap_behind = args.gap_ahead, args.gap_behind
     if gap_ahead is not None and gap_behind is not None:
@@ -75,9 +56,7 @@ def _gaps(args: argparse.Namespace, race: _DriverRace) -> tuple[float | None, fl
     # Measure at the start of the in-lap of the matched stop, not the typed lap (which may be off by one).
     stop_lap = find_pit_transition(race.stints, args.lap)[0].lap_end
     try:
-        laps = race.fetch("laps", session_key=race.session_key, driver_number=race.driver_number)
-        intervals = race.fetch("intervals", session_key=race.session_key)
-        auto_ahead, auto_behind = gaps_at_lap(intervals, laps, race.driver_number, stop_lap)
+        auto_ahead, auto_behind = auto_gaps(race, stop_lap)
     except (api.OpenF1Error, ValueError) as exc:
         print(f"note: no gap data, so undercut/defence can't be judged ({exc})", file=sys.stderr)
         return gap_ahead, gap_behind
