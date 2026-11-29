@@ -8,8 +8,9 @@ import sys
 from . import api
 from .explain import explain_race
 from .glossary import GLOSSARY, lookup
+from .gaps import gaps_at_lap
 from .models import Pit, Stint
-from .strategy import why_pit
+from .strategy import find_pit_transition, why_pit
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -29,8 +30,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_pit = sub.add_parser("why-pit", help="explain why a driver pitted on a lap")
     add_race_args(p_pit)
     p_pit.add_argument("--lap", type=int, required=True)
-    p_pit.add_argument("--gap-ahead", type=float, help="seconds to the car ahead")
-    p_pit.add_argument("--gap-behind", type=float, help="seconds to the car behind")
+    p_pit.add_argument("--gap-ahead", type=float, help="seconds to the car ahead (default: from OpenF1)")
+    p_pit.add_argument("--gap-behind", type=float, help="seconds to the car behind (default: from OpenF1)")
 
     p_gloss = sub.add_parser("glossary", help="define an F1 term")
     p_gloss.add_argument("term", nargs="?", help="omit to list all terms")
@@ -46,7 +47,26 @@ def _load_driver_data(args: argparse.Namespace):
     stints = [Stint.from_api(s) for s in fetch("stints", session_key=key, driver_number=number)]
     pits = [Pit.from_api(p) for p in fetch("pit", session_key=key, driver_number=number)]
     name = driver.get("full_name") or driver.get("name_acronym") or str(number)
-    return name, stints, pits
+    return fetch, key, number, name, stints, pits
+
+
+def _gaps(args: argparse.Namespace, fetch, key: int, number: int, stints: list[Stint]):
+    """Gaps from the flags, filling any that are missing from OpenF1 `intervals`."""
+    gap_ahead, gap_behind = args.gap_ahead, args.gap_behind
+    if gap_ahead is not None and gap_behind is not None:
+        return gap_ahead, gap_behind
+    # Measure at the start of the in-lap of the matched stop, not the typed lap (which may be off by one).
+    stop_lap = find_pit_transition(stints, args.lap)[0].lap_end
+    try:
+        laps = fetch("laps", session_key=key, driver_number=number)
+        auto_ahead, auto_behind = gaps_at_lap(fetch("intervals", session_key=key), laps, number, stop_lap)
+    except (api.OpenF1Error, ValueError) as exc:
+        print(f"note: no gap data, so undercut/defence can't be judged ({exc})", file=sys.stderr)
+        return gap_ahead, gap_behind
+    return (
+        gap_ahead if gap_ahead is not None else auto_ahead,
+        gap_behind if gap_behind is not None else auto_behind,
+    )
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -61,11 +81,12 @@ def main(argv: list[str] | None = None) -> int:
                     print(term)
             return 0
 
-        name, stints, pits = _load_driver_data(args)
+        fetch, key, number, name, stints, pits = _load_driver_data(args)
         if args.command == "explain":
             lines = explain_race(name, stints, pits)
         else:
-            lines = why_pit(stints, args.lap, args.gap_ahead, args.gap_behind)
+            gap_ahead, gap_behind = _gaps(args, fetch, key, number, stints)
+            lines = why_pit(stints, args.lap, gap_ahead, gap_behind)
         print("\n".join(lines))
         return 0
     except (api.OpenF1Error, ValueError, KeyError) as exc:

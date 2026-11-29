@@ -1,0 +1,10 @@
+[
+  {"session_key": 1001, "date": "2024-09-01T13:23:40+00:00", "driver_number": 4, "gap_to_leader": 1.9, "interval": 1.9},
+  {"session_key": 1001, "date": "2024-09-01T13:23:50+00:00", "driver_number": 1, "gap_to_leader": 0.0, "interval": 0.0},
+  {"session_key": 1001, "date": "2024-09-01T13:23:50+00:00", "driver_number": 4, "gap_to_leader": 1.6, "interval": 1.6},
+  {"session_key": 1001, "date": "2024-09-01T13:24:10+00:00", "driver_number": 4, "gap_to_leader": 2.4, "interval": 2.4},
+  {"session_key": 1001, "date": "2024-09-01T13:31:50+00:00", "driver_number": 1, "gap_to_leader": 0.0, "interval": 0.0},
+  {"session_key": 1001, "date": "2024-09-01T13:31:50+00:00", "driver_number": 4, "gap_to_leader": 4.2, "interval": 4.2},
+  {"session_key": 1001, "date": "2024-09-01T13:53:50+00:00", "driver_number": 4, "gap_to_leader": 0.0, "interval": 0.0},
+  {"session_key": 1001, "date": "2024-09-01T13:53:50+00:00", "driver_number": 1, "gap_to_leader": 1.2, "interval": 1.2}
+]

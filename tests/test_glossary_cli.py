@@ -29,6 +29,34 @@ def test_cli_why_pit(capsys, data_dir):
     assert "Undercut" in capsys.readouterr().out
 
 
+def test_cli_why_pit_reads_gaps_from_intervals(capsys, data_dir):
+    # NOR led at the start of lap 35 with VER 1.2s behind (fixture data), so no flags needed.
+    args = ["why-pit", "--year", "2024", "--race", "Monza", "--driver", "NOR", "--lap", "35",
+            "--data-dir", str(data_dir)]
+    assert main(args) == 0
+    out = capsys.readouterr().out
+    assert "Defence: the car behind was 1.2s back" in out
+    assert "Undercut" not in out
+
+
+def test_cli_gap_flag_overrides_intervals(capsys, data_dir):
+    args = ["why-pit", "--year", "2024", "--race", "Monza", "--driver", "NOR", "--lap", "35",
+            "--gap-behind", "9", "--data-dir", str(data_dir)]
+    assert main(args) == 0
+    assert "Defence" not in capsys.readouterr().out
+
+
+def test_cli_why_pit_without_intervals_still_works(capsys, data_dir, tmp_path):
+    for name in ("sessions", "drivers", "stints", "pit"):  # everything except laps/intervals
+        (tmp_path / f"{name}.json").write_text((data_dir / f"{name}.json").read_text())
+    args = ["why-pit", "--year", "2024", "--race", "Monza", "--driver", "NOR", "--lap", "14",
+            "--data-dir", str(tmp_path)]
+    assert main(args) == 0
+    captured = capsys.readouterr()
+    assert "Tyre wear" in captured.out
+    assert "note: no gap data" in captured.err
+
+
 def test_cli_unknown_driver_returns_error(capsys, data_dir):
     code = main(["explain", "--year", "2024", "--race", "Monza", "--driver", "ZZZ", "--data-dir", str(data_dir)])
     assert code == 1
