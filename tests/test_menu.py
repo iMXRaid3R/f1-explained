@@ -91,16 +91,20 @@ def test_upcoming_race_is_marked_and_explained(fetch):
 def test_live_race_is_marked_and_explained(fetch):
     code, out = run(fetch, "2024", "3", "q", now=datetime(2024, 12, 8, 14, 0, tzinfo=timezone.utc))
     assert "[live now, data after the race]" in out
-    assert "That race is happening right now." in out
+    assert "That race is live right now" in out
 
 
 def test_race_status_from_dates():
     race = {"date_start": "2024-12-08T13:00:00+00:00", "date_end": "2024-12-08T15:00:00+00:00"}
-    assert race_status(race, datetime(2024, 12, 8, 12, 59, tzinfo=timezone.utc)) == "upcoming"
-    assert race_status(race, datetime(2024, 12, 8, 13, 0, tzinfo=timezone.utc)) == "live"
-    assert race_status(race, datetime(2024, 12, 8, 15, 0, tzinfo=timezone.utc)) is None
+    at = lambda hour, minute: datetime(2024, 12, 8, hour, minute, tzinfo=timezone.utc)
+    assert race_status(race, at(12, 29)) == "upcoming"
+    assert race_status(race, at(12, 30)) == "live"  # OpenF1 locks data 30 min before the start
+    assert race_status(race, at(15, 29)) == "live"  # ...and until 30 min after the end
+    assert race_status(race, at(15, 30)) is None
     assert race_status({}, NOW) is None  # no dates: treat as a normal past race
     assert race_status({"date_start": "soon"}, NOW) is None  # unreadable date
+    no_end = {"date_start": "2024-12-08T13:00:00+00:00"}
+    assert race_status(no_end, at(13, 29)) == "live" and race_status(no_end, at(13, 30)) is None
 
 
 def test_cli_menu_command_quits_on_ctrl_d(monkeypatch, capsys, data_dir):

@@ -7,10 +7,10 @@ that talks to the user, and only through those two functions."""
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Callable
 
-from .api import Fetch, OpenF1Error
+from .api import LIVE_MARGIN_MIN, Fetch, OpenF1Error
 from .explain import explain_race
 from .glossary import GLOSSARY, lookup
 from .race import DriverRace, auto_gaps, load_driver_race, stop_laps
@@ -46,11 +46,15 @@ def _when(value: str | None) -> datetime | None:
 
 
 def race_status(session: dict, now: datetime) -> str | None:
-    """'upcoming' if the race hasn't started, 'live' if it's running now, else None (finished)."""
+    """'upcoming', 'live' or None (finished), using OpenF1's idea of live: from
+    LIVE_MARGIN_MIN minutes before the start until LIVE_MARGIN_MIN minutes after the end."""
     start, end = _when(session.get("date_start")), _when(session.get("date_end"))
-    if start and now < start:
+    if start is None:
+        return None
+    margin = timedelta(minutes=LIVE_MARGIN_MIN)
+    if now < start - margin:
         return "upcoming"
-    if start and end and now < end:
+    if now < (end or start) + margin:  # no end time: assume at least the margin after the start
         return "live"
     return None
 
@@ -108,8 +112,8 @@ def pick_race(fetch: Fetch, ask: Ask, say: Say, now: datetime) -> tuple[dict, di
                 "so there's no data to explain. Pick another race.")
             continue
         if status == "live":
-            say("That race is happening right now. OpenF1 only shares its data with free users "
-                "once it has finished. Pick another race.")
+            say(f"That race is live right now (OpenF1 counts {LIVE_MARGIN_MIN} minutes before and after a "
+                "session as live). Free users get its data once that's over. Pick another race.")
             continue
         drivers = sorted(fetch("drivers", session_key=session["session_key"]), key=driver_label)
         if drivers:
