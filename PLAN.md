@@ -16,10 +16,10 @@ Due: the Sunday before exam week, 11:59 PM. Submit the public repo link on Canva
 - [ ] Functionality: capture that race's responses and replace the synthetic fixtures
 - [ ] Functionality: check the `intervals`/`laps` field names and the leader's `gap_to_leader` value in the real data
 - [ ] Bad input: friendlier errors when a data row is missing a field (today: `error: 'lap_start'`)
-- [ ] README: real clone URL, how to install uv, note on OpenF1 blocking past data during live sessions
+- [x] README: real clone URL, how to install uv, note on OpenF1 blocking past data during live sessions
 - [ ] README: review every claim against actual behavior (after the real-data check)
-- [ ] AGENTS.md: add naming and commit-message conventions
-- [ ] Code quality: `why-pit` says "He came in"; use neutral wording
+- [x] AGENTS.md: add naming and commit-message conventions
+- [x] Code quality: `why-pit` says "He came in"; use neutral wording
 - [ ] Code quality: tidy `cli._load_driver_data` (returns six values)
 - [ ] AI_USAGE.md: rewrite in my own words; remove placeholders; add how each mistake was caught; fill in "What I would change"
 - [ ] Understanding check: be able to explain every line in `src/` and `tests/`
