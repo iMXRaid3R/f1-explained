@@ -1,0 +1,90 @@
+import builtins
+
+from f1explained.cli import main
+from f1explained.menu import choose, run_menu
+
+
+def scripted(*answers):
+    """Fake `ask` that gives the answers in order, and a `say` that records the output."""
+    remaining = list(answers)
+    printed = []
+
+    def ask(prompt):
+        printed.append(prompt)
+        return remaining.pop(0)
+
+    return ask, printed.append, printed
+
+
+def run(fetch, *answers):
+    ask, say, printed = scripted(*answers)
+    code = run_menu(fetch, ask=ask, say=say, this_year=2024)
+    return code, "\n".join(printed)
+
+
+def test_races_are_listed_by_date_and_drivers_by_name(fetch):
+    # Season Enter (2024), Monza is race 2, then quit at the driver list.
+    code, out = run(fetch, "", "2", "q")
+    assert code == 0
+    assert out.index("Bahrain") < out.index("Italy (Monza)")
+    assert "1. Lando Norris (NOR, McLaren)" in out
+    assert "2. Max Verstappen (VER, Red Bull Racing)" in out
+
+
+def test_race_story_from_menu(fetch):
+    code, out = run(fetch, "2024", "2", "1", "1", "q")
+    assert code == 0
+    assert "Why did they pit? (stops on laps 14, 35)" in out
+    assert "Overall that was a two-stop strategy." in out
+
+
+def test_why_pit_asks_which_stop_and_uses_gap_data(fetch):
+    # Lando Norris -> "Why did they pit?" -> second stop (lap 35)
+    code, out = run(fetch, "2024", "2", "1", "2", "2", "q")
+    assert "Which stop?" in out
+    assert "Defence: the car behind was 1.2s back" in out
+
+
+def test_single_stop_skips_the_stop_question(fetch):
+    code, out = run(fetch, "2024", "2", "2", "2", "q")
+    assert "Why did they pit? (stop on lap 20)" in out
+    assert "Which stop?" not in out
+    assert "Max Verstappen came in from medium tyres" in out
+
+
+def test_glossary_from_menu_suggests_close_terms(fetch):
+    code, out = run(fetch, "2024", "2", "1", "3", "undercu", "q")
+    assert "Did you mean: undercut?" in out
+
+
+def test_bad_answers_are_asked_again():
+    ask, say, printed = scripted("0", "abc", "", "3", "2")
+    assert choose(ask, say, "Pick one:", ["a", "b", "c"]) == 2
+    assert sum("Please type a number from 1 to 3" in line for line in printed) == 3
+
+
+def test_bad_year_and_empty_season_are_asked_again(fetch):
+    code, out = run(fetch, "1999", "2023", "q")  # 1999 is out of range; fixtures have no 2023 races
+    assert code == 0
+    assert "Please type a year from 2023 to 2024." in out
+    assert "No races found for 2023." in out
+
+
+def test_race_without_driver_data_returns_to_race_list(fetch):
+    code, out = run(fetch, "2024", "1", "q")  # Bahrain has no driver data in the fixtures
+    assert "No driver data for that race yet." in out
+    assert out.count("Races in 2024:") == 2
+
+
+def test_cli_menu_command_quits_on_ctrl_d(monkeypatch, capsys, data_dir):
+    def end_of_input(prompt):
+        raise EOFError
+
+    monkeypatch.setattr(builtins, "input", end_of_input)
+    assert main(["menu", "--data-dir", str(data_dir)]) == 0
+
+
+def test_plain_f1_opens_the_menu(monkeypatch, capsys):
+    monkeypatch.setattr(builtins, "input", lambda prompt: "q")
+    assert main([]) == 0  # quits at the season question, before any network call
+    assert "F1 explained" in capsys.readouterr().out

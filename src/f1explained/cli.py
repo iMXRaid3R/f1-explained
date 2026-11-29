@@ -8,13 +8,20 @@ import sys
 from . import api
 from .explain import explain_race
 from .glossary import GLOSSARY, lookup
+from .menu import run_menu
 from .race import DriverRace, auto_gaps, load_driver_race
 from .strategy import find_pit_transition, why_pit
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="f1", description="Understand F1 races in plain English.")
-    sub = parser.add_subparsers(dest="command", required=True)
+    parser = argparse.ArgumentParser(
+        prog="f1",
+        description="Understand F1 races in plain English. Run `f1` with no command for a menu.",
+    )
+    sub = parser.add_subparsers(dest="command")  # no command -> interactive menu
+
+    p_menu = sub.add_parser("menu", help="pick a race and driver from numbered lists (same as plain `f1`)")
+    p_menu.add_argument("--data-dir", help="read JSON files from this folder instead of the network")
 
     def add_race_args(p: argparse.ArgumentParser) -> None:
         p.add_argument("--year", type=int, required=True)
@@ -38,7 +45,8 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def _fetcher(args: argparse.Namespace) -> api.Fetch:
-    return api.file_fetch(args.data_dir) if args.data_dir else api.http_fetch
+    data_dir = getattr(args, "data_dir", None)  # plain `f1` has no --data-dir option
+    return api.file_fetch(data_dir) if data_dir else api.http_fetch
 
 
 def _load_driver_race(args: argparse.Namespace) -> DriverRace:
@@ -69,6 +77,9 @@ def _gaps(args: argparse.Namespace, race: DriverRace) -> tuple[float | None, flo
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
+        if args.command in (None, "menu"):
+            return run_menu(_fetcher(args))
+
         if args.command == "glossary":
             if args.term:
                 term, definition = lookup(args.term)
@@ -89,6 +100,9 @@ def main(argv: list[str] | None = None) -> int:
     except (api.OpenF1Error, ValueError, KeyError) as exc:
         print(f"error: {exc.args[0] if exc.args else exc}", file=sys.stderr)
         return 1
+    except (EOFError, KeyboardInterrupt):  # Ctrl+D / Ctrl+C in the menu: leave quietly
+        print()
+        return 0
 
 
 if __name__ == "__main__":
