@@ -20,17 +20,17 @@ Do this when no F1 session is live: OpenF1 locks free access from 30 min before 
 starts until 30 min after it ends. Quick check (a JSON list means it's open, `{"detail": ...}` means locked):
 `curl "https://api.openf1.org/v1/sessions?year=2024&session_name=Race&circuit_short_name=Monza"`
 
-Nothing below has been run against real data yet; every result so far comes from the synthetic fixtures.
-- [ ] Menu: `uv run f1`, pick 2024 → check the race list (about 24 races, in date order, sensible names)
-- [ ] Menu: pick the current season → past races untagged, next race `[upcoming, no data yet]`; confirm real sessions have `date_end`
-- [ ] Menu: pick a real race and driver → story, then "Why did they pit?" for each stop; check the stop laps look right
-- [ ] Direct commands: `uv run f1 explain --year 2024 --race Monza --driver NOR`, and `why-pit` on one of his real stop laps (no gap flags)
-- [ ] Field names: confirm `stints` (`stint_number`, `lap_start`, `lap_end`, `compound`, `tyre_age_at_start`), `pit` (`lap_number`, `pit_duration`), `laps` (`date_start`), `intervals` (`date`, `gap_to_leader`, `interval`)
-- [ ] Gaps: does the race leader have `gap_to_leader` 0 or `null`? (`gaps.py` assumes 0; if `null`, the leader never gets a gap behind)
-- [ ] Gaps: lapped cars give text like `"+1 LAP"`? Gap numbers look believable against the race?
-- [ ] Speed: how long does `why-pit` take? (`intervals` is fetched for the whole race, maybe tens of thousands of rows)
-- [ ] Edge cases: a sprint weekend (only `Race` sessions are listed), a wet race (`INTERMEDIATE`/`WET`), a driver who retired early
-- [ ] Fix anything that doesn't match, with a test for each fix
+First real run: 2026-11-29 evening, 2024 Italian GP (session 9590) and the 2026 season. Results noted per item.
+- [x] Menu: `uv run f1`, pick 2024 → check the race list (about 24 races, in date order, sensible names)
+- [x] Menu: pick the current season → 25 races in date order, Abu Dhabi `[upcoming, no data yet]`, real sessions have `date_end`. Found 2 `is_cancelled` races (Bahrain, Saudi Arabia 2026) → now tagged `[cancelled]`
+- [x] Menu: pick a real race and driver → story, then "Why did they pit?" for each stop; check the stop laps look right
+- [x] Direct commands: `explain` and `why-pit` (laps 14 and 32, no gap flags) work on Monza 2024. Fixed: names came out as 'Lando NORRIS' (real `full_name` capitalises the surname) and 'a 18-lap stint'
+- [x] Field names: all match. Confirm `stints` (`stint_number`, `lap_start`, `lap_end`, `compound`, `tyre_age_at_start`), `pit` (`lap_number`, `pit_duration`), `laps` (`date_start`), `intervals` (`date`, `gap_to_leader`, `interval`)
+- [x] Gaps: the leader has `gap_to_leader` 0.0 and `interval` 0.0, as `gaps.py` assumes. Some rows have `null` (99 gaps, 185 intervals in the race), treated as no gap
+- [x] Gaps: lapped cars give `"+1 LAP"` (2,138 rows), handled. Readings arrive about every 4s per car; NOR at lap 14 was 0.86-1.0s behind the car ahead and 3.7s off the leader, which looks right
+- [x] Speed: whole-race `intervals` is 20,444 rows / 2.9 MB / ~2s; `explain` takes ~2.3s. Fine. How long does `why-pit` take? (`intervals` is fetched for the whole race, maybe tens of thousands of rows)
+- [ ] Edge cases still to try: a wet race (`INTERMEDIATE`/`WET`), a driver who retired early. Sprint sessions are named `Sprint`, so the menu lists only Grands Prix (fine)
+- [x] Fix anything that doesn't match, with a test for each fix (names, a/an, cancelled)
 - [ ] Save that race's real responses into `tests/fixtures/`, replacing the synthetic samples, and update tests/README numbers
 - [ ] Record what was wrong in `AI_USAGE.md` (the field names came from OpenF1's docs, not real responses)
 

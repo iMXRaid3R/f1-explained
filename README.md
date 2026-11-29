@@ -45,9 +45,10 @@ Which season? 2023-2026 [Enter for 2026, q to quit]: 2024
 
 Races in 2024:
   1. 2024-03-02  Bahrain (Sakhir)
-  2. 2024-09-01  Italy (Monza)
-  3. 2024-12-08  United Arab Emirates (Yas Marina Circuit)
-Pick 1-3 (q to quit): 2
+  2. 2024-04-07  Japan (Suzuka)  [cancelled]
+  3. 2024-09-01  Italy (Monza)
+  4. 2024-12-08  United Arab Emirates (Yas Marina Circuit)
+Pick 1-4 (q to quit): 3
 
 Drivers:
   1. Lando Norris (NOR, McLaren)
@@ -70,6 +71,7 @@ Defence: the car behind was 1.2s back. Pitting covers the risk of being undercut
 ```
 
 Races that can't be explained are marked in the list. Picking one tells you why and takes you back to the list:
+- `[cancelled]`: OpenF1 lists the race but marks it cancelled (e.g. Bahrain and Saudi Arabia 2026).
 - `[upcoming, no data yet]`: the race hasn't started.
 - `[live now, data after the race]`: it's within OpenF1's live window (30 minutes before the start to 30 minutes after the end), and OpenF1 only shares the data with free users once that's over. While any session is live, OpenF1 won't send even the race list, so in practice you'll mostly see this tag with saved data.
 - `[no data]`: you already tried it this time and OpenF1 had nothing. Past races are only checked when you pick them, since checking all of them up front would mean one extra request per race.
@@ -87,7 +89,16 @@ f1 glossary            # list all terms
 `why-pit` reads the gaps to the cars ahead and behind from OpenF1's `intervals` data at the start of the stop lap. Pass `--gap-ahead` / `--gap-behind` (seconds) to use your own numbers instead. If no gap data is available, it prints a note and explains the stop from tyre wear only.
 
 ## Examples
-These outputs come from the sample fixture data in `tests/fixtures/` (synthetic values, not real results):
+These outputs come from the sample fixture data in `tests/fixtures/` (synthetic values, not real results). Against the real 2024 Italian GP, `f1 explain --year 2024 --race Monza --driver NOR` gives:
+
+```
+Lando Norris started the race on medium tyres.
+On lap 14, Lando Norris pitted and switched to hard tyres (about 24.1s in the pit lane), ending a 14-lap stint on mediums.
+On lap 32, Lando Norris pitted and switched to hard tyres (about 24.8s in the pit lane), ending an 18-lap stint on hards.
+Overall that was a two-stop strategy.
+```
+
+With the sample data:
 
 ```
 $ f1 explain --year 2024 --race Monza --driver NOR --data-dir tests/fixtures
