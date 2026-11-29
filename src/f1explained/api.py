@@ -22,9 +22,13 @@ def http_fetch(endpoint: str, **params) -> list:
     try:
         resp = requests.get(f"{BASE_URL}/{endpoint}", params=params, timeout=15)
         resp.raise_for_status()
-        return resp.json()
+        data = resp.json()
     except (requests.RequestException, ValueError) as exc:
         raise OpenF1Error(f"Could not get '{endpoint}' from OpenF1: {exc}") from exc
+    # OpenF1 normally returns a list; an error comes back as a dict like {"detail": "..."}.
+    if not isinstance(data, list):
+        raise OpenF1Error(f"Unexpected response for '{endpoint}' from OpenF1: {data}")
+    return data
 
 
 def file_fetch(data_dir: str | Path) -> Fetch:

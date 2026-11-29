@@ -91,3 +91,10 @@ def test_http_fetch_bad_json_raises(monkeypatch):
     monkeypatch.setattr(api.requests, "get", fake_get)
     with pytest.raises(api.OpenF1Error):
         api.http_fetch("stints")
+
+
+def test_http_fetch_non_list_response_raises(monkeypatch):
+    fake_get, _ = fake_get_returning(FakeResponse(data={"detail": "Not found"}))
+    monkeypatch.setattr(api.requests, "get", fake_get)
+    with pytest.raises(api.OpenF1Error, match="Unexpected response"):
+        api.http_fetch("stints")
