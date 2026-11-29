@@ -72,3 +72,8 @@ def test_safety_car_stop_is_cheap_and_ignores_gaps():
     reasons = why_pit("Max Verstappen", stints(("SOFT", 9), ("SOFT", 55)), 9, gap_ahead=1.0, gap_behind=0.5, neutral=SAFETY_CAR)
     assert reasons[1].startswith("Cheap stop: the safety car was out")
     assert not any("Undercut" in r or "Defence" in r for r in reasons)
+
+
+def test_one_lap_old_tyres_is_singular():
+    reasons = why_pit("Max Verstappen", stints(("INTERMEDIATE", 1), ("SOFT", 55)), 1)
+    assert "tyres that were 1 lap old" in reasons[0]

@@ -6,11 +6,10 @@ import argparse
 import sys
 
 from . import api
-from .explain import explain_race
 from .glossary import GLOSSARY, lookup
 from .menu import run_menu
-from .race import DriverRace, auto_gaps, load_driver_race
-from .strategy import find_pit_transition, why_pit
+from .race import DriverRace, auto_gaps, load_driver_race, race_story, stop_reasons
+from .strategy import find_pit_transition
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -91,10 +90,10 @@ def main(argv: list[str] | None = None) -> int:
 
         race = _load_driver_race(args)
         if args.command == "explain":
-            lines = explain_race(race.name, race.stints, race.pits)
+            lines = race_story(race)
         else:
             gap_ahead, gap_behind = _gaps(args, race)
-            lines = why_pit(race.name, race.stints, args.lap, gap_ahead, gap_behind)
+            lines = stop_reasons(race, args.lap, gap_ahead, gap_behind)
         print("\n".join(lines))
         return 0
     except (api.OpenF1Error, ValueError, KeyError) as exc:

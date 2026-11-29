@@ -52,7 +52,7 @@ def why_pit(
     life = TYPICAL_LIFE.get(prev.compound)
 
     reasons = [
-        f"{driver_name} came in from {prev.compound.lower()} tyres that were {tyre_age} laps old "
+        f"{driver_name} came in from {prev.compound.lower()} tyres that were {tyre_age} lap{'' if tyre_age == 1 else 's'} old "
         f"and fitted fresh {cur.compound.lower()}s."
     ]
     weather = weather_reason(prev.compound, cur.compound)

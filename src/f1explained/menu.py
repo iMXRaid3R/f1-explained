@@ -11,10 +11,8 @@ from datetime import datetime, timedelta, timezone
 from typing import Callable
 
 from .api import LIVE_MARGIN_MIN, Fetch, OpenF1Error
-from .explain import explain_race
 from .glossary import GLOSSARY, lookup
-from .race import DriverRace, auto_gaps, driver_name, load_driver_race, stop_laps
-from .strategy import why_pit
+from .race import DriverRace, auto_gaps, driver_name, load_driver_race, race_story, stop_laps, stop_reasons
 
 Ask = Callable[[str], str]
 Say = Callable[[str], None]
@@ -145,7 +143,7 @@ def explain_stop(race: DriverRace, ask: Ask, say: Say) -> None:
     except (OpenF1Error, ValueError):
         say("(No gap data for this race, so undercut/defence can't be judged.)")
         gap_ahead = gap_behind = None
-    for line in why_pit(race.name, race.stints, lap, gap_ahead, gap_behind):
+    for line in stop_reasons(race, lap, gap_ahead, gap_behind):
         say(line)
 
 
@@ -192,7 +190,7 @@ def run_menu(fetch: Fetch, ask: Ask | None = None, say: Say | None = None, now: 
         say("")
         try:
             if action == 0:
-                for line in explain_race(race.name, race.stints, race.pits):
+                for line in race_story(race):
                     say(line)
             elif action == 1:
                 explain_stop(race, ask, say)

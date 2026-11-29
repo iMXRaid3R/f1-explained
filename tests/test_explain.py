@@ -36,3 +36,46 @@ def test_story_says_an_18_lap_stint():
 def test_no_stints_raises():
     with pytest.raises(ValueError, match="No stint data"):
         explain_race("Nobody", [], [])
+
+
+RED_FLAG_LAP_32 = [{"date": "2024-11-03T16:37:22+00:00", "lap_number": 32, "category": "Flag", "flag": "RED", "message": "RED FLAG"}]
+
+
+def test_red_flag_tyre_change_is_not_a_pit_stop():
+    # Verstappen, Sao Paulo 2024: the only tyre change was under the red flag, so no real pit stops.
+    stints = [Stint(1, 1, 1, 32, "INTERMEDIATE"), Stint(1, 2, 33, 69, "INTERMEDIATE")]
+    lines = explain_race("Max Verstappen", stints, [Pit(1, 32, 1409.3)], RED_FLAG_LAP_32)
+    assert lines[1].startswith("On lap 32, the race was stopped with a red flag and Max Verstappen changed to intermediate tyres")
+    assert "1409.3s" not in lines[1]
+    assert lines[-1] == "Overall that was a no-stop strategy (not counting the tyre change during the red flag)."
+
+
+def test_tyre_change_without_a_pit_stop_and_pit_stop_without_a_tyre_change():
+    # Verstappen, Malaysia 2026: tyres changed on the grid on lap 2; OpenF1 has a stop on lap 33 but no new stint.
+    stints = [Stint(3, 1, 1, 1, "INTERMEDIATE"), Stint(3, 2, 2, 9, "SOFT"), Stint(3, 3, 10, 55, "SOFT")]
+    pits = [Pit(3, 9, 27.6), Pit(3, 33, 27.8)]
+    lines = explain_race("Max Verstappen", stints, pits)
+    assert "On lap 2, Max Verstappen changed to soft tyres (OpenF1 has no pit stop for this" in lines[1]
+    assert lines[2].startswith("On lap 9, Max Verstappen pitted and switched to soft tyres (about 27.6s")
+    assert lines[3] == "On lap 33, Max Verstappen made a pit stop (about 27.8s in the pit lane), but OpenF1 has no record of which tyres were fitted."
+    assert lines[-1] == "Overall that was a two-stop strategy."
+
+
+def test_retired_driver_story_says_dnf():
+    stints = [Stint(55, 1, 1, 27, "INTERMEDIATE"), Stint(55, 2, 28, 38, "INTERMEDIATE")]
+    result = {"driver_number": 55, "number_of_laps": 38, "dnf": True, "dns": False, "dsq": False}
+    lines = explain_race("Carlos Sainz", stints, [Pit(55, 27, 25.9)], result=result)
+    assert lines[-1] == "Carlos Sainz retired from the race after 38 laps (DNF: did not finish)."
+
+
+def test_driver_who_did_not_start_gets_one_line_even_without_stints():
+    result = {"driver_number": 23, "number_of_laps": 0, "dnf": False, "dns": True, "dsq": False}
+    assert explain_race("Alexander Albon", [], [], result=result) == [
+        "Alexander Albon did not start the race (DNS), so there is no race to explain."
+    ]
+
+
+def test_disqualified_driver_story_says_dsq():
+    result = {"driver_number": 27, "dnf": False, "dns": False, "dsq": True}
+    lines = explain_race("Nico Hulkenberg", [Stint(27, 1, 1, 69, "HARD")], [], result=result)
+    assert lines[-1] == "Nico Hulkenberg was disqualified after the race (DSQ)."
