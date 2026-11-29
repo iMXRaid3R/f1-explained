@@ -49,6 +49,18 @@ def test_find_session_unknown_race_raises_and_lists_races(fetch):
     assert "Try one of: Monza, Sakhir, Suzuka, Yas Island." in str(exc.value)
 
 
+def test_find_session_country_with_two_races_asks_which():
+    # Real 2024 calendar: Italy hosted Imola and Monza. Picking the first one silently was a bug.
+    sessions = [
+        {"session_key": 9515, "country_name": "Italy", "circuit_short_name": "Imola", "location": "Imola"},
+        {"session_key": 9590, "country_name": "Italy", "circuit_short_name": "Monza", "location": "Monza"},
+    ]
+    fetch = lambda endpoint, **params: sessions
+    with pytest.raises(api.OpenF1Error, match="'Italy' matches more than one Race in 2024: Imola, Monza"):
+        api.find_session(2024, "Italy", fetch=fetch)
+    assert api.find_session(2024, "Monza", fetch=fetch)["session_key"] == 9590
+
+
 def test_find_session_ignores_accents():
     sessions = [{"session_key": 9636, "country_name": "Brazil", "circuit_short_name": "Interlagos", "location": "São Paulo"}]
     fetch = lambda endpoint, **params: sessions

@@ -95,10 +95,15 @@ def find_session(year: int, race: str, session_name: str = "Race", fetch: Fetch 
     """Find one session by year and a race name (country, circuit or location)."""
     sessions = fetch("sessions", year=year, session_name=session_name)
     wanted = _plain(race)
-    for s in sessions:
-        names = (s.get("country_name"), s.get("circuit_short_name"), s.get("location"))
-        if any(n and _plain(n) == wanted for n in names):
-            return s
+    matches = [
+        s for s in sessions
+        if any(n and _plain(n) == wanted for n in (s.get("country_name"), s.get("circuit_short_name"), s.get("location")))
+    ]
+    if len(matches) == 1:
+        return matches[0]
+    if matches:  # a country with more than one race, e.g. Italy 2024 (Imola and Monza)
+        options = ", ".join(sorted(s.get("location") or "?" for s in matches))
+        raise OpenF1Error(f"'{race}' matches more than one {session_name} in {year}: {options}. Use one of those instead.")
     # Race names can surprise you (the 2026 race in Malaysia is filed under Bahrain), so list them.
     places = sorted({s["location"] for s in sessions if s.get("location")})
     hint = f" Try one of: {', '.join(places)}." if places else ""
