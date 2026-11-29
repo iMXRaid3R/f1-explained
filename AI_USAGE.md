@@ -15,6 +15,7 @@ This is a backward-looking, honest log. Update it as you go, not at the end.
 ## Where AI was wrong or needed fixing
 *(Fill this in honestly. Examples to look for: invented API fields, wrong pit-lap matching, over-confident strategy claims.)*
 - The original `http_fetch` passed any JSON on unchecked, so an OpenF1 error object (a dict such as `{"detail": ...}`) was treated as data. Claude Code found this while writing the tests, and it now raises `OpenF1Error`.
+- When switching CI to uv, Claude Code wrote `astral-sh/setup-uv@v10`, but that action only publishes full version tags, so the first CI run failed with "unable to find version `v10`". Fixed by pinning `@v10.4.0`.
 - Known to verify: the tyre-life numbers in `strategy.py` are teaching heuristics, not real team data.
 - Known to verify: the fixture data is synthetic and OpenF1 field names should be checked against real responses.
 
