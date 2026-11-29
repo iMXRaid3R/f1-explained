@@ -84,12 +84,20 @@ f1 why-pit --year 2024 --race Monza --driver NOR --lap 14
 f1 glossary undercut
 f1 glossary            # list all terms
 ```
-`--race` accepts a country, circuit, or location. `--driver` accepts a 3-letter code (`VER`) or car number. Add `--data-dir <folder>` to read saved JSON files instead of the network.
+`--race` accepts a country, circuit, or location, with or without accents (`Sao Paulo` works). If nothing matches, the error lists the locations you can use. This helps when a race is filed somewhere unexpected: OpenF1 lists the 2026 race in Malaysia as the Bahrain Grand Prix, so use `--race "Kuala Lumpur"`. `--driver` accepts a 3-letter code (`VER`) or car number. Add `--data-dir <folder>` to read saved JSON files instead of the network.
 
-`why-pit` reads the gaps to the cars ahead and behind from OpenF1's `intervals` data at the start of the stop lap. Pass `--gap-ahead` / `--gap-behind` (seconds) to use your own numbers instead. If no gap data is available, it prints a note and explains the stop from tyre wear only.
+`why-pit` reads the gaps to the cars ahead and behind from OpenF1's `intervals` data at the start of the stop lap. Pass `--gap-ahead` / `--gap-behind` (seconds) to use your own numbers instead. If no gap data is available, it prints a note and explains the stop without it.
+
+Both commands also read OpenF1's race control messages and race results, so they can tell you about:
+- a tyre change during a **red flag** (the race was stopped, so it isn't counted as a pit stop),
+- a **cheap stop** under the safety car or virtual safety car (gaps are ignored then),
+- a switch between dry and **wet-weather tyres**, explained by the rain rather than by wear,
+- a driver who **retired (DNF)**, **didn't start (DNS)** or was **disqualified (DSQ)**.
+
+Stops are counted from OpenF1's pit-lane records. Its tyre data sometimes misses a stint or records a tyre change made on the grid, and the story says so when that happens.
 
 ## Examples
-These outputs use real OpenF1 data for the 2024 Italian GP, saved in `tests/fixtures/monza_2024/` (so they work offline; drop `--data-dir` to fetch the same data live):
+These outputs use real OpenF1 data saved in `tests/fixtures/` (so they work offline; drop `--data-dir` to fetch the same data live). First the dry 2024 Italian GP:
 
 ```
 $ f1 explain --year 2024 --race Monza --driver NOR --data-dir tests/fixtures/monza_2024
@@ -107,7 +115,28 @@ $ f1 why-pit --year 2024 --race Monza --driver NOR --lap 32 --data-dir tests/fix
 Lando Norris came in from hard tyres that were 18 laps old and fitted fresh hards.
 The tyres were not close to worn out (18 of roughly 38 laps), so this stop was a strategic choice, not forced by wear.
 Defence: the car behind was 0.8s back. Pitting covers the risk of being undercut.
+```
 
+The wet 2024 Sao Paulo GP, with a red flag on lap 32:
+
+```
+$ f1 explain --year 2024 --race "Sao Paulo" --driver PER --data-dir tests/fixtures/sao_paulo_2024
+Sergio Perez started the race on intermediate tyres.
+On lap 27, Sergio Perez pitted and switched to wet tyres (about 26.6s in the pit lane), ending a 27-lap stint on intermediates.
+On lap 32, the race was stopped with a red flag and Sergio Perez changed to intermediate tyres while waiting, ending a 5-lap stint on wets.
+Overall that was a one-stop strategy (not counting the tyre change during the red flag).
+
+$ f1 why-pit --year 2024 --race "Sao Paulo" --driver PER --lap 27 --data-dir tests/fixtures/sao_paulo_2024
+note: no gap data, so undercut/defence can't be judged (No data file for 'laps' in tests/fixtures/sao_paulo_2024)
+Sergio Perez came in from intermediate tyres that were 27 laps old and fitted fresh wets.
+Heavy rain: full wet tyres clear the most water, so drivers fit them when the track is very wet.
+
+$ f1 explain --year 2024 --race "Sao Paulo" --driver SAI --data-dir tests/fixtures/sao_paulo_2024
+...
+Carlos Sainz retired from the race after 38 laps (DNF: did not finish).
+```
+
+```
 $ f1 glossary undercut
 undercut: Pitting before a rival so fresh tyres give faster laps, letting you jump ahead when they stop.
 ```
@@ -116,10 +145,12 @@ undercut: Pitting before a rival so fresh tyres give faster laps, letting you ju
 ```bash
 uv run pytest -v
 ```
-Tests run fully offline using fixtures: real OpenF1 responses for the 2024 Italian GP in `tests/fixtures/monza_2024/` (saved with `uv run python scripts/capture_monza_2024.py`), plus small hand-written samples in `tests/fixtures/` for edge cases such as cancelled races and missing data.
+Tests run fully offline using fixtures: real OpenF1 responses for three races in `tests/fixtures/monza_2024/`, `sao_paulo_2024/` and `kuala_lumpur_2026/` (saved with `uv run python scripts/capture_fixtures.py`), plus small hand-written samples in `tests/fixtures/` for edge cases such as cancelled races and missing data.
 
 ## Known limitations
 - Tyre-life figures are rough teaching heuristics, not real team models.
 - Gaps are read at the moment the stop lap began; OpenF1 `intervals` exists only for races from 2023 onwards.
 - Only race sessions with stint and pit data are supported; live data is not.
+- OpenF1 allows about 30 requests a minute for free (each command makes about 6). Going over gives `error: OpenF1 refused ...: 429 ...`; wait a minute and try again.
+- OpenF1's tyre data is incomplete for some races, so a stop can show up with no tyre change (the story says so).
 - OpenF1 treats a session (practice, qualifying, sprint or race) as live from 30 minutes before it starts until 30 minutes after it ends. During that time it limits all data to paying users, past races included. Network commands, including the menu, then stop with `error: OpenF1 refused 'sessions': 401 ...` followed by an explanation of this rule. Try again after the window, or use `--data-dir` with saved files (e.g. `f1 menu --data-dir tests/fixtures`).

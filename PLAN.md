@@ -29,9 +29,9 @@ First real run: 2026-11-29 evening, 2024 Italian GP (session 9590) and the 2026 
 - [x] Gaps: the leader has `gap_to_leader` 0.0 and `interval` 0.0, as `gaps.py` assumes. Some rows have `null` (99 gaps, 185 intervals in the race), treated as no gap
 - [x] Gaps: lapped cars give `"+1 LAP"` (2,138 rows), handled. Readings arrive about every 4s per car; NOR at lap 14 was 0.86-1.0s behind the car ahead and 3.7s off the leader, which looks right
 - [x] Speed: whole-race `intervals` is 20,444 rows / 2.9 MB / ~2s; `explain` takes ~2.3s. Fine. How long does `why-pit` take? (`intervals` is fetched for the whole race, maybe tens of thousands of rows)
-- [ ] Edge cases still to try: a wet race (`INTERMEDIATE`/`WET`), a driver who retired early. Sprint sessions are named `Sprint`, so the menu lists only Grands Prix (fine)
+- [x] Edge cases: tried the wet 2024 Sao Paulo GP (session 9636) and the 2026 race in Malaysia (11731). Found and fixed: a 404 'No results found' for empty answers (crashed on Stroll/Albon), red-flag tyre changes told as 23-minute stops, rain stops explained by wear, no DNF/DNS/DSQ, accents ('Sao Paulo'), Malaysia filed as 'Bahrain', stints missing from OpenF1's tyre data, raw 429 rate-limit errors. Real fixtures for both races; 99 tests. Sprint sessions are named `Sprint`, so the menu lists only Grands Prix (fine)
 - [x] Fix anything that doesn't match, with a test for each fix (names, a/an, cancelled)
-- [x] Save that race's real responses: `tests/fixtures/monza_2024/` (via `scripts/capture_monza_2024.py`, `intervals` trimmed to the minute before NOR's stops, ~150 KB). Kept the synthetic files for edge cases instead of replacing them. 5 tests in `test_real_monza.py`; README examples now real; 72 tests
+- [x] Save that race's real responses: `tests/fixtures/monza_2024/` (via `scripts/capture_fixtures.py`, first called `capture_monza_2024.py`; `intervals` trimmed to the minute before NOR's stops, ~150 KB). Kept the synthetic files for edge cases instead of replacing them. 5 tests in `test_real_races.py`; README examples now real; 72 tests
 - [x] Record what was wrong in `AI_USAGE.md` (the field names came from OpenF1's docs, not real responses)
 
 ## Then (ordered by rubric risk)
@@ -46,6 +46,6 @@ First real run: 2026-11-29 evening, 2024 Italian GP (session 9590) and the 2026 
 - [ ] Final: tests pass locally, Actions green on `main`, submit repo link on Canvas
 
 ## Stretch
-- [ ] Add `--session` demo and more glossary terms
-- [ ] Safety car / VSC detection from race control messages
+- [ ] Add `--session` demo and more glossary terms (added red flag, intermediate, DNF)
+- [x] Safety car / VSC / red flag detection from race control messages (`conditions.py`)
 - [ ] Live mode (requires paid OpenF1 access)

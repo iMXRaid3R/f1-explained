@@ -16,6 +16,7 @@ This is a backward-looking, honest log. Update it as you go, not at the end.
 - 2026-11-29, Claude Code: asked to make the tool easier for newcomers. It added an interactive numbered menu (`menu.py`; plain `f1` opens it) that lists the season's races, the drivers and the pit stops. It first moved shared loading code into `race.py`. The menu takes `ask`/`say` functions, so 10 tests drive it with scripted answers.
 - 2026-11-29, Claude Code: asked to handle upcoming races and mark races with no data. It tags races as upcoming or live from OpenF1's `date_start`/`date_end` (with an injectable `now` so tests are fixed in time). Past races with no data are only marked `[no data]` after you try one, because checking every race up front would mean ~24 extra requests. 5 tests added.
 - 2026-11-29, Claude Code: asked to save real OpenF1 data as fixtures. It wrote `scripts/capture_monza_2024.py`, which saves the 2024 Italian GP responses into `tests/fixtures/monza_2024/` and trims `intervals` from ~20,000 rows to the 514 in the minute before each Norris stop (what `gaps.py` reads), and added 5 tests with the real numbers. It kept the synthetic fixtures for edge cases rather than replacing them, since the menu tests need a cancelled race and a race with no data.
+- 2026-11-29, Claude Code: asked to try a wet race (2024 Sao Paulo GP) and the 2026 race in Malaysia. It ran the commands on real OpenF1 data and found the problems listed below. It fixed them: `conditions.py` reads red flags, safety cars and VSCs from `race_control`; the story reads `session_result` for DNF/DNS/DSQ and counts stops from pit-lane records; why-pit explains rain and cheap safety-car stops. It also saved both races as real fixtures and added 27 tests.
 
 ## Where AI was wrong or needed fixing
 *(Fill this in honestly. Examples to look for: invented API fields, wrong pit-lap matching, over-confident strategy claims.)*
@@ -25,6 +26,15 @@ This is a backward-looking, honest log. Update it as you go, not at the end.
 - Claude Code's first `[live now]` label used only the race's exact start and end times. I checked OpenF1's docs and found it counts 30 minutes before and after as live, so a race that had just ended would have been offered, and then failed with a raw 401. Claude Code also hadn't realised that during the lock OpenF1 won't send even the race list, so the label is mostly seen with saved data. Fixed by using the 30-minute margin and adding a plain-English explanation to 401 errors.
 - The menu first used `ask=input` as a default argument. Python binds that when the module loads, so tests that replaced `input` still read real stdin and failed ("reading from stdin while output is captured"). The failing tests caught it, and the fix was to look up `input`/`print` when the function runs.
 - When switching CI to uv, Claude Code wrote `astral-sh/setup-uv@v10`, but that action only publishes full version tags, so the first CI run failed with "unable to find version `v10`". Fixed by pinning `@v10.4.0`.
+- Real data from a wet, chaotic race broke assumptions that held at dry Monza, none of which the hand-written fixtures could show:
+  - OpenF1 answers an empty query with a 404, not `[]`, so drivers with no pit stops crashed `explain`.
+  - The 23-minute red-flag stoppage at Sao Paulo was told as "1409.3s in the pit lane".
+  - Switching to full wets was explained as tyre wear and an undercut, when it was rain.
+  - Sainz's story read as if he finished; Stroll and Albon never started.
+  - In Malaysia, OpenF1's `stints` missed two of Verstappen's three stops and showed tyre changes on the grid as stops, so the story gave the wrong laps.
+  - `--race Malaysia` found nothing because OpenF1 files that race as the Bahrain Grand Prix, and `Sao Paulo` didn't match 'São Paulo'.
+  - Running all those commands hit OpenF1's 30-requests-a-minute limit, which showed as a raw 429 error.
+  - Claude Code first queried driver #1 for Verstappen in 2026, but Verstappen races as #3 that year, so the raw data looked like it contradicted the tool. Checking the `drivers` list sorted it out.
 - Known to verify: the tyre-life numbers in `strategy.py` are teaching heuristics, not real team data.
 - Checked: OpenF1 field names now match real responses (2024 Italian GP fixtures). Real `pit` rows also carry `lane_duration` and `stop_duration` (often `null`), which the code doesn't use yet.
 
