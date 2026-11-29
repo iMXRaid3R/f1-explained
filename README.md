@@ -3,6 +3,7 @@
 A command-line tool that explains Formula 1 races and pit strategy in plain English, for people who are new to the sport. It pulls race data from the free [OpenF1 API](https://openf1.org) and turns it into short, readable stories.
 
 ## What it does
+- `f1` on its own: an interactive menu. Pick a season, race and driver from numbered lists, then choose what you want explained. You don't need to know race names, driver codes or lap numbers.
 - `f1 explain`: tells the story of one driver's race (starting tyres, each pit stop, overall strategy).
 - `f1 why-pit`: explains why a driver pitted on a particular lap (tyre wear, undercut, defence).
 - `f1 glossary`: defines common F1 terms like *undercut*, *DRS*, and *stint*.
@@ -33,6 +34,42 @@ You need [git](https://git-scm.com/) and [uv](https://docs.astral.sh/uv/). You d
 Run the commands below with `uv run` in front (`uv run f1 glossary`), or activate `.venv` first (`source .venv/Scripts/activate` in Git Bash, `.venv\Scripts\Activate.ps1` in PowerShell, `source .venv/bin/activate` on macOS/Linux) and use `f1` directly.
 
 ## Usage
+### Interactive menu (easiest)
+```bash
+f1                                 # live OpenF1 data
+f1 menu --data-dir tests/fixtures  # same menu, using the bundled sample data
+```
+Type the number of an option and press Enter; `q` (or Ctrl+C) quits:
+```
+Which season? 2023-2026 [Enter for 2026, q to quit]: 2024
+
+Races in 2024:
+  1. 2024-03-02  Bahrain (Sakhir)
+  2. 2024-09-01  Italy (Monza)
+Pick 1-2 (q to quit): 2
+
+Drivers:
+  1. Lando Norris (NOR, McLaren)
+  2. Max Verstappen (VER, Red Bull Racing)
+Pick 1-2 (q to quit): 1
+
+What would you like to know about Lando Norris?
+  1. Tell me the story of their race
+  2. Why did they pit? (stops on laps 14, 35)
+  3. Explain an F1 term
+Pick 1-3 (q to quit): 2
+
+Which stop?
+  1. Lap 14
+  2. Lap 35
+Pick 1-2 (q to quit): 2
+Lando Norris came in from medium tyres that were 21 laps old and fitted fresh hards.
+...
+Defence: the car behind was 1.2s back. Pitting covers the risk of being undercut.
+```
+
+### Direct commands
+If you already know what you want, skip the menu:
 ```bash
 f1 explain --year 2024 --race Monza --driver NOR
 f1 why-pit --year 2024 --race Monza --driver NOR --lap 14

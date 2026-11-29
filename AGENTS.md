@@ -3,7 +3,7 @@
 Instructions for AI agents and new contributors. For the history of how AI was used, see `AI_USAGE.md`.
 
 ## Purpose
-`f1-explained` is a Python command-line tool that explains Formula 1 races and pit strategy in plain English for newcomers, using data from the OpenF1 API (https://openf1.org). Commands: `f1 explain`, `f1 why-pit`, `f1 glossary`.
+`f1-explained` is a Python command-line tool that explains Formula 1 races and pit strategy in plain English for newcomers, using data from the OpenF1 API (https://openf1.org). Commands: `f1` (interactive menu, also `f1 menu`), `f1 explain`, `f1 why-pit`, `f1 glossary`.
 
 ## Setup
 Uses [uv](https://docs.astral.sh/uv/); Python 3.12 is pinned in `.python-version`.
@@ -23,9 +23,11 @@ Tests must never hit the network. They use JSON fixtures in `tests/fixtures/` th
 - `src/f1explained/models.py`: `Stint` and `Pit` dataclasses parsed from API JSON
 - `src/f1explained/explain.py`: builds the race story (`f1 explain`)
 - `src/f1explained/strategy.py`: explains why a stop happened (`f1 why-pit`)
+- `src/f1explained/race.py`: `DriverRace` and `load_driver_race` (one driver's stints and pits), `stop_laps`, `auto_gaps`; shared by the CLI commands and the menu
+- `src/f1explained/menu.py`: the interactive menu (`f1` with no command); talks to the user only through injected `ask`/`say` functions
 - `src/f1explained/gaps.py`: gaps to the cars ahead/behind at a lap, from OpenF1 `intervals` + `laps`
 - `src/f1explained/glossary.py`: term definitions (`f1 glossary`)
-- `src/f1explained/cli.py`: argparse entry point; the only module that prints or exits
+- `src/f1explained/cli.py`: argparse entry point; the only module that prints or exits (apart from `menu.py`, which prints only through its `say` function)
 - `tests/`: pytest suite; `tests/fixtures/`: sample OpenF1-shaped JSON
 
 ## Conventions
@@ -52,7 +54,7 @@ Tests must never hit the network. They use JSON fixtures in `tests/fixtures/` th
 
 ## Do not change
 - The `fetch(endpoint, **params) -> list[dict]` signature shared by `http_fetch` and `file_fetch`.
-- The CLI command names (`explain`, `why-pit`, `glossary`) and flags documented in `README.md`.
+- The CLI command names (`explain`, `why-pit`, `glossary`, `menu`), plain `f1` opening the menu, and the flags documented in `README.md`.
 - Tests must stay offline, and CI (`.github/workflows/ci.yml`) must keep running `pytest` on every push to `main`.
 - Do not commit secrets or API keys.
 

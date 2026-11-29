@@ -11,7 +11,10 @@ Due: the Sunday before exam week, 11:59 PM. Submit the public repo link on Canva
 - [x] Switched setup, tests and CI to uv (`uv sync`, `uv run pytest`, committed `uv.lock`)
 - [x] Test `http_fetch` error handling (fake `requests.get` via `monkeypatch`); non-list responses now raise `OpenF1Error`
 
+- [x] Interactive menu: plain `f1` (or `f1 menu`) picks season, race, driver and stop from numbered lists; 58 tests
+
 ## Next (ordered by rubric risk)
+- [ ] Functionality: try the menu against the real API (future races with no data, long driver lists, sprint weekends)
 - [ ] Functionality: run every command against the real API for one real race; fix any field-name mismatches
 - [ ] Functionality: capture that race's responses and replace the synthetic fixtures
 - [ ] Functionality: check the `intervals`/`laps` field names and the leader's `gap_to_leader` value in the real data
