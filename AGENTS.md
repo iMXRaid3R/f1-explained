@@ -35,6 +35,21 @@ Tests must never hit the network. They use JSON fixtures in `tests/fixtures/` th
 - Errors: raise `OpenF1Error` / `ValueError` / `KeyError` in library code; `cli.main` turns them into `error: ...` on stderr and exit code 1.
 - Every new behavior gets a test, including at least one failure case.
 
+### Naming and style
+- PEP 8: `snake_case` functions and variables, `PascalCase` classes, `UPPER_CASE` module constants (e.g. `TYPICAL_LIFE`, `FRESH_S`).
+- Private helpers start with `_` (e.g. `cli._gaps`). Keep functions short and readable over clever.
+- Each module starts with a one-line docstring saying what it does; public functions get a docstring too.
+- Test files are `tests/test_<module>.py`, and test names describe the behavior: `test_<what>_<expected>` (e.g. `test_lapped_car_gap_is_none`).
+- Fixture files are named after the OpenF1 endpoint they stand in for (`tests/fixtures/<endpoint>.json`).
+- User-facing text is plain English for F1 newcomers, and uses the driver's name or neutral wording, not "he"/"she".
+
+### Commits
+- Small commits, one logical change each; the commit history is graded.
+- Subject line: imperative mood, about 50-72 characters, no trailing period (e.g. `Read why-pit gaps from OpenF1 intervals`). An area prefix is fine for docs-only commits (`README: ...`).
+- Add a body when the *why* isn't obvious from the subject.
+- Run `uv run pytest` before committing; never commit with failing tests.
+- After significant AI help, add an entry to `AI_USAGE.md` and tick off the item in `PLAN.md`.
+
 ## Do not change
 - The `fetch(endpoint, **params) -> list[dict]` signature shared by `http_fetch` and `file_fetch`.
 - The CLI command names (`explain`, `why-pit`, `glossary`) and flags documented in `README.md`.
