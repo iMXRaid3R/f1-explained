@@ -1,4 +1,10 @@
-from f1explained.race import load_driver_race, stop_laps
+from f1explained.race import driver_name, load_driver_race, stop_laps
+
+
+def test_driver_name_fixes_openf1_capital_surname():
+    assert driver_name({"full_name": "Lando NORRIS", "first_name": "Lando", "last_name": "Norris"}) == "Lando Norris"
+    assert driver_name({"full_name": "Lando NORRIS"}) == "Lando NORRIS"  # no first/last: use what we have
+    assert driver_name({"name_acronym": "NOR", "driver_number": 4}) == "NOR"
 
 
 def test_load_driver_race_collects_name_stints_and_pits(fetch):

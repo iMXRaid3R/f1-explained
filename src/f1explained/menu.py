@@ -13,7 +13,7 @@ from typing import Callable
 from .api import LIVE_MARGIN_MIN, Fetch, OpenF1Error
 from .explain import explain_race
 from .glossary import GLOSSARY, lookup
-from .race import DriverRace, auto_gaps, load_driver_race, stop_laps
+from .race import DriverRace, auto_gaps, driver_name, load_driver_race, stop_laps
 from .strategy import why_pit
 
 Ask = Callable[[str], str]
@@ -46,8 +46,10 @@ def _when(value: str | None) -> datetime | None:
 
 
 def race_status(session: dict, now: datetime) -> str | None:
-    """'upcoming', 'live' or None (finished), using OpenF1's idea of live: from
+    """'cancelled', 'upcoming', 'live' or None (finished), using OpenF1's idea of live: from
     LIVE_MARGIN_MIN minutes before the start until LIVE_MARGIN_MIN minutes after the end."""
+    if session.get("is_cancelled"):
+        return "cancelled"
     start, end = _when(session.get("date_start")), _when(session.get("date_end"))
     if start is None:
         return None
@@ -60,7 +62,7 @@ def race_status(session: dict, now: datetime) -> str | None:
 
 
 # Shown after a race in the list, and explained if the user picks it anyway.
-TAGS = {"upcoming": "[upcoming, no data yet]", "live": "[live now, data after the race]", "no data": "[no data]"}
+TAGS = {"cancelled": "[cancelled]", "upcoming": "[upcoming, no data yet]", "live": "[live now, data after the race]", "no data": "[no data]"}
 
 
 def race_label(session: dict, status: str | None = None) -> str:
@@ -71,8 +73,7 @@ def race_label(session: dict, status: str | None = None) -> str:
 
 
 def driver_label(driver: dict) -> str:
-    name = driver.get("full_name") or driver.get("name_acronym")
-    return f"{name} ({driver.get('name_acronym')}, {driver.get('team_name')})"
+    return f"{driver_name(driver)} ({driver.get('name_acronym')}, {driver.get('team_name')})"
 
 
 def ask_year(ask: Ask, say: Say, this_year: int) -> int | None:
@@ -107,6 +108,9 @@ def pick_race(fetch: Fetch, ask: Ask, say: Say, now: datetime) -> tuple[dict, di
         if picked is None:
             return None
         session, status = races[picked], statuses[picked]
+        if status == "cancelled":
+            say("That race was cancelled, so there's nothing to explain. Pick another race.")
+            continue
         if status == "upcoming":
             say(f"That race hasn't happened yet (it starts {session['date_start'][:10]}), "
                 "so there's no data to explain. Pick another race.")

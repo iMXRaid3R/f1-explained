@@ -21,6 +21,14 @@ class DriverRace:
     pits: list[Pit]
 
 
+def driver_name(driver: dict) -> str:
+    """'Lando Norris' from first/last name. OpenF1's full_name is 'Lando NORRIS' (surname in capitals)."""
+    first, last = driver.get("first_name"), driver.get("last_name")
+    if first and last:
+        return f"{first} {last}"
+    return driver.get("full_name") or driver.get("name_acronym") or str(driver.get("driver_number"))
+
+
 def load_driver_race(fetch: Fetch, session: dict, driver: dict) -> DriverRace:
     key = session["session_key"]
     number = driver["driver_number"]
@@ -28,7 +36,7 @@ def load_driver_race(fetch: Fetch, session: dict, driver: dict) -> DriverRace:
         fetch=fetch,
         session_key=key,
         driver_number=number,
-        name=driver.get("full_name") or driver.get("name_acronym") or str(number),
+        name=driver_name(driver),
         stints=[Stint.from_api(s) for s in fetch("stints", session_key=key, driver_number=number)],
         pits=[Pit.from_api(p) for p in fetch("pit", session_key=key, driver_number=number)],
     )
