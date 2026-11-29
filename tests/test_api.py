@@ -1,6 +1,36 @@
 import pytest
+import requests
 
 from f1explained import api
+
+
+class FakeResponse:
+    """Stands in for requests.Response so http_fetch tests never touch the network."""
+
+    def __init__(self, data=None, status_error=None, json_error=None):
+        self.data = data
+        self.status_error = status_error
+        self.json_error = json_error
+
+    def raise_for_status(self):
+        if self.status_error:
+            raise self.status_error
+
+    def json(self):
+        if self.json_error:
+            raise self.json_error
+        return self.data
+
+
+def fake_get_returning(response):
+    """Build a replacement for requests.get that records its call and returns `response`."""
+    calls = []
+
+    def fake_get(url, params=None, timeout=None):
+        calls.append((url, params))
+        return response
+
+    return fake_get, calls
 
 
 def test_find_session_matches_circuit_case_insensitively(fetch):
@@ -31,3 +61,33 @@ def test_find_driver_unknown_raises(fetch):
 def test_file_fetch_missing_endpoint_raises(tmp_path):
     with pytest.raises(api.OpenF1Error):
         api.file_fetch(tmp_path)("stints")
+
+
+def test_http_fetch_returns_list_and_sends_params(monkeypatch):
+    fake_get, calls = fake_get_returning(FakeResponse(data=[{"stint_number": 1}]))
+    monkeypatch.setattr(api.requests, "get", fake_get)
+    assert api.http_fetch("stints", session_key=1001) == [{"stint_number": 1}]
+    assert calls == [(f"{api.BASE_URL}/stints", {"session_key": 1001})]
+
+
+def test_http_fetch_connection_error_raises(monkeypatch):
+    def broken_get(url, params=None, timeout=None):
+        raise requests.ConnectionError("no internet")
+
+    monkeypatch.setattr(api.requests, "get", broken_get)
+    with pytest.raises(api.OpenF1Error, match="Could not get 'stints'"):
+        api.http_fetch("stints")
+
+
+def test_http_fetch_http_error_raises(monkeypatch):
+    fake_get, _ = fake_get_returning(FakeResponse(status_error=requests.HTTPError("404 Not Found")))
+    monkeypatch.setattr(api.requests, "get", fake_get)
+    with pytest.raises(api.OpenF1Error, match="404"):
+        api.http_fetch("stints")
+
+
+def test_http_fetch_bad_json_raises(monkeypatch):
+    fake_get, _ = fake_get_returning(FakeResponse(json_error=ValueError("not JSON")))
+    monkeypatch.setattr(api.requests, "get", fake_get)
+    with pytest.raises(api.OpenF1Error):
+        api.http_fetch("stints")
