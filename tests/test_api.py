@@ -43,9 +43,16 @@ def test_find_session_matches_country(fetch):
     assert api.find_session(2024, "Italy", fetch=fetch)["session_key"] == 1001
 
 
-def test_find_session_unknown_race_raises(fetch):
-    with pytest.raises(api.OpenF1Error, match="No Race session"):
+def test_find_session_unknown_race_raises_and_lists_races(fetch):
+    with pytest.raises(api.OpenF1Error, match="No Race session") as exc:
         api.find_session(2024, "Atlantis", fetch=fetch)
+    assert "Try one of: Monza, Sakhir, Suzuka, Yas Island." in str(exc.value)
+
+
+def test_find_session_ignores_accents():
+    sessions = [{"session_key": 9636, "country_name": "Brazil", "circuit_short_name": "Interlagos", "location": "São Paulo"}]
+    fetch = lambda endpoint, **params: sessions
+    assert api.find_session(2024, "sao paulo", fetch=fetch)["session_key"] == 9636
 
 
 def test_find_driver_by_acronym_and_number(fetch):

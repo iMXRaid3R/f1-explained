@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import unicodedata
 from pathlib import Path
 from typing import Callable
 
@@ -84,15 +85,24 @@ def file_fetch(data_dir: str | Path) -> Fetch:
     return fetch
 
 
+def _plain(text: str) -> str:
+    """Lower case without accents, so 'Sao Paulo' matches OpenF1's 'São Paulo'."""
+    decomposed = unicodedata.normalize("NFKD", text)  # 'ã' becomes 'a' plus a separate accent mark
+    return "".join(c for c in decomposed if not unicodedata.combining(c)).strip().lower()
+
+
 def find_session(year: int, race: str, session_name: str = "Race", fetch: Fetch = http_fetch) -> dict:
     """Find one session by year and a race name (country, circuit or location)."""
     sessions = fetch("sessions", year=year, session_name=session_name)
-    wanted = race.strip().lower()
+    wanted = _plain(race)
     for s in sessions:
         names = (s.get("country_name"), s.get("circuit_short_name"), s.get("location"))
-        if any(n and n.lower() == wanted for n in names):
+        if any(n and _plain(n) == wanted for n in names):
             return s
-    raise OpenF1Error(f"No {session_name} session found for '{race}' in {year}")
+    # Race names can surprise you (the 2026 race in Malaysia is filed under Bahrain), so list them.
+    places = sorted({s["location"] for s in sessions if s.get("location")})
+    hint = f" Try one of: {', '.join(places)}." if places else ""
+    raise OpenF1Error(f"No {session_name} session found for '{race}' in {year}.{hint}")
 
 
 def find_driver(drivers: list, ident: str) -> dict:
