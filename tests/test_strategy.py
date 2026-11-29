@@ -1,6 +1,8 @@
 import pytest
 
-from f1explained.strategy import why_pit
+from f1explained.conditions import RED_FLAG, SAFETY_CAR
+from f1explained.models import Stint
+from f1explained.strategy import weather_reason, why_pit
 
 
 def test_worn_soft_tyres_are_flagged(nor_stints):
@@ -34,3 +36,39 @@ def test_lap_within_one_still_matches(nor_stints):
 def test_lap_with_no_stop_raises(nor_stints):
     with pytest.raises(ValueError, match="No pit stop found"):
         why_pit("Lando Norris", nor_stints, 25)
+
+
+def stints(*compounds_and_ends):
+    """Build stints from (compound, last lap) pairs, each starting the lap after the one before."""
+    result, start = [], 1
+    for number, (compound, end) in enumerate(compounds_and_ends, start=1):
+        result.append(Stint(driver_number=11, number=number, lap_start=start, lap_end=end, compound=compound))
+        start = end + 1
+    return result
+
+
+def test_switch_to_full_wets_is_explained_by_rain_not_wear():
+    # Perez, Sao Paulo 2024: 27 laps on intermediates, then full wets as the rain got heavier.
+    reasons = why_pit("Sergio Perez", stints(("INTERMEDIATE", 27), ("WET", 32)), 27, gap_ahead=1.0)
+    assert reasons[1].startswith("Heavy rain")
+    assert not any("Tyre wear" in r or "Undercut" in r or "trades speed" in r for r in reasons)
+
+
+def test_weather_reasons_for_each_kind_of_change():
+    assert weather_reason("WET", "INTERMEDIATE").startswith("The rain was easing")
+    assert weather_reason("SOFT", "INTERMEDIATE").startswith("Rain:")
+    assert weather_reason("INTERMEDIATE", "SOFT").startswith("The track was drying")
+    assert weather_reason("SOFT", "HARD") is None
+    assert weather_reason("INTERMEDIATE", "INTERMEDIATE") is None
+
+
+def test_red_flag_tyre_change_gets_only_the_red_flag_reason():
+    reasons = why_pit("Max Verstappen", stints(("INTERMEDIATE", 32), ("INTERMEDIATE", 69)), 32, gap_ahead=1.0, neutral=RED_FLAG)
+    assert len(reasons) == 2
+    assert reasons[1].startswith("Red flag: the race was stopped")
+
+
+def test_safety_car_stop_is_cheap_and_ignores_gaps():
+    reasons = why_pit("Max Verstappen", stints(("SOFT", 9), ("SOFT", 55)), 9, gap_ahead=1.0, gap_behind=0.5, neutral=SAFETY_CAR)
+    assert reasons[1].startswith("Cheap stop: the safety car was out")
+    assert not any("Undercut" in r or "Defence" in r for r in reasons)
