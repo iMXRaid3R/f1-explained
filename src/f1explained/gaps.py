@@ -28,10 +28,12 @@ def latest_readings(intervals: list[dict], when: datetime) -> dict[int, dict]:
     """Each driver's most recent interval reading in the FRESH_S seconds up to `when`."""
     latest: dict[int, tuple[datetime, dict]] = {}
     for item in intervals:
+        number = item.get("driver_number")
+        if number is None or not item.get("date"):
+            continue  # incomplete row: skip it rather than fail the whole command
         at = datetime.fromisoformat(item["date"])
         age = (when - at).total_seconds()
         if 0 <= age <= FRESH_S:
-            number = item["driver_number"]
             if number not in latest or at > latest[number][0]:
                 latest[number] = (at, item)
     return {number: item for number, (_, item) in latest.items()}

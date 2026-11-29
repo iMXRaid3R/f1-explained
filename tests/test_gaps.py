@@ -35,6 +35,11 @@ def test_stale_readings_are_ignored():
         gaps_at_lap(intervals, laps, 4, 10)
 
 
+def test_incomplete_interval_rows_are_skipped(intervals, laps):
+    broken = [{"driver_number": 4, "gap_to_leader": 9.9}, {"date": "2024-09-01T13:23:55+00:00", "interval": 9.9}]
+    assert gaps_at_lap(intervals + broken, laps, 4, 14) == (1.6, None)
+
+
 def test_missing_lap_start_raises(intervals, laps):
     with pytest.raises(ValueError, match="No start time for lap 99"):
         gaps_at_lap(intervals, laps, 4, 99)
