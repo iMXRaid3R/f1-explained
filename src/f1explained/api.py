@@ -11,6 +11,10 @@ import requests
 
 BASE_URL = "https://api.openf1.org/v1"
 
+# OpenF1 treats a session as live from this many minutes before it starts until this many
+# after it ends. During that time free users get no data at all, not even past races.
+LIVE_MARGIN_MIN = 30
+
 Fetch = Callable[..., list]
 
 
@@ -32,8 +36,15 @@ def http_fetch(endpoint: str, **params) -> list:
         resp = requests.get(f"{BASE_URL}/{endpoint}", params=params, timeout=15)
         resp.raise_for_status()
         data = resp.json()
-    except requests.HTTPError as exc:  # e.g. 401 while a live session is on
-        raise OpenF1Error(f"OpenF1 refused '{endpoint}': {exc}{_detail(exc.response)}") from exc
+    except requests.HTTPError as exc:
+        message = f"OpenF1 refused '{endpoint}': {exc}{_detail(exc.response)}"
+        if getattr(exc.response, "status_code", None) == 401:  # the free API has no logins, so 401 = live lock
+            message += (
+                f"\nThis usually means an F1 session is live: OpenF1 pauses free access from {LIVE_MARGIN_MIN} "
+                f"minutes before a session starts until {LIVE_MARGIN_MIN} minutes after it ends, even for past races. "
+                "Try again later, or use saved files, e.g. `f1 menu --data-dir tests/fixtures`."
+            )
+        raise OpenF1Error(message) from exc
     except (requests.RequestException, ValueError) as exc:
         raise OpenF1Error(f"Could not get '{endpoint}' from OpenF1: {exc}") from exc
     # OpenF1 normally returns a list; an error comes back as a dict like {"detail": "..."}.

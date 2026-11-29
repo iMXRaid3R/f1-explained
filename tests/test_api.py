@@ -7,8 +7,9 @@ from f1explained import api
 class FakeResponse:
     """Stands in for requests.Response so http_fetch tests never touch the network."""
 
-    def __init__(self, data=None, status_error=None, json_error=None):
+    def __init__(self, data=None, status_error=None, json_error=None, status_code=200):
         self.data = data
+        self.status_code = status_code
         self.status_error = status_error
         self.json_error = json_error
 
@@ -100,12 +101,31 @@ def test_http_fetch_http_error_raises(monkeypatch):
 
 
 def test_http_fetch_refusal_includes_openf1_detail(monkeypatch):
-    refused = FakeResponse(data={"detail": "Live F1 session in progress"})
+    refused = FakeResponse(data={"detail": "Live F1 session in progress"}, status_code=401)
     refused.status_error = requests.HTTPError("401 Client Error: Unauthorized", response=refused)
     fake_get, _ = fake_get_returning(refused)
     monkeypatch.setattr(api.requests, "get", fake_get)
     with pytest.raises(api.OpenF1Error, match=r"401 .*\(Live F1 session in progress\)"):
         api.http_fetch("sessions")
+
+
+def test_http_401_explains_the_live_session_lock(monkeypatch):
+    refused = FakeResponse(data={}, status_code=401)
+    refused.status_error = requests.HTTPError("401 Client Error: Unauthorized", response=refused)
+    fake_get, _ = fake_get_returning(refused)
+    monkeypatch.setattr(api.requests, "get", fake_get)
+    with pytest.raises(api.OpenF1Error, match="30 minutes before a session starts until 30 minutes after it ends"):
+        api.http_fetch("sessions")
+
+
+def test_other_http_errors_have_no_live_session_hint(monkeypatch):
+    missing = FakeResponse(data={}, status_code=404)
+    missing.status_error = requests.HTTPError("404 Not Found", response=missing)
+    fake_get, _ = fake_get_returning(missing)
+    monkeypatch.setattr(api.requests, "get", fake_get)
+    with pytest.raises(api.OpenF1Error) as exc:
+        api.http_fetch("sessions")
+    assert "session is live" not in str(exc.value)
 
 
 def test_http_fetch_bad_json_raises(monkeypatch):
