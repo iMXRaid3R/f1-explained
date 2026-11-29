@@ -1,5 +1,9 @@
 # Plan
 
+Requirements: https://bgreenwell.github.io/is4010-website/project.html
+(35 pts: functionality 10, code quality 8, tests 7, README 5, CI 5; plus `AGENTS.md`, `AI_USAGE.md`, commit history.)
+Due: the Sunday before exam week, 11:59 PM. Submit the public repo link on Canvas.
+
 ## Done
 - [x] Repo scaffold, packaging, CI workflow
 - [x] `f1 explain`, `f1 why-pit`, `f1 glossary` working against fixtures
@@ -7,14 +11,21 @@
 - [x] Switched setup, tests and CI to uv (`uv sync`, `uv run pytest`, committed `uv.lock`)
 - [x] Test `http_fetch` error handling (fake `requests.get` via `monkeypatch`); non-list responses now raise `OpenF1Error`
 
-## Next
-- [ ] Capture real OpenF1 responses for one real race and replace the synthetic fixtures
-- [ ] Check `intervals`/`laps` field names and the leader's `gap_to_leader` value against a real captured race
-- [ ] Add `--session` demo and more glossary terms
-- [ ] Review README claims against actual behavior
-- [ ] Finish `AI_USAGE.md` honestly
-- [ ] Check GitHub Actions is green on `main`, then submit the repo link on Canvas
+## Next (ordered by rubric risk)
+- [ ] Functionality: run every command against the real API for one real race; fix any field-name mismatches
+- [ ] Functionality: capture that race's responses and replace the synthetic fixtures
+- [ ] Functionality: check the `intervals`/`laps` field names and the leader's `gap_to_leader` value in the real data
+- [ ] Bad input: friendlier errors when a data row is missing a field (today: `error: 'lap_start'`)
+- [ ] README: real clone URL, how to install uv, note on OpenF1 blocking past data during live sessions
+- [ ] README: review every claim against actual behavior (after the real-data check)
+- [ ] AGENTS.md: add naming and commit-message conventions
+- [ ] Code quality: `why-pit` says "He came in"; use neutral wording
+- [ ] Code quality: tidy `cli._load_driver_data` (returns six values)
+- [ ] AI_USAGE.md: rewrite in my own words; remove placeholders; add how each mistake was caught; fill in "What I would change"
+- [ ] Understanding check: be able to explain every line in `src/` and `tests/`
+- [ ] Final: tests pass locally, Actions green on `main`, submit repo link on Canvas
 
 ## Stretch
+- [ ] Add `--session` demo and more glossary terms
 - [ ] Safety car / VSC detection from race control messages
 - [ ] Live mode (requires paid OpenF1 access)
