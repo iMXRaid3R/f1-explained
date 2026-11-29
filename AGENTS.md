@@ -6,15 +6,15 @@ Instructions for AI agents and new contributors. For the history of how AI was u
 `f1-explained` is a Python command-line tool that explains Formula 1 races and pit strategy in plain English for newcomers, using data from the OpenF1 API (https://openf1.org). Commands: `f1 explain`, `f1 why-pit`, `f1 glossary`.
 
 ## Setup
+Uses [uv](https://docs.astral.sh/uv/); Python 3.12 is pinned in `.python-version`.
 ```bash
-python -m venv .venv
-source .venv/Scripts/activate   # Git Bash on Windows; use .venv/bin/activate on macOS/Linux
-pip install -e ".[dev]"
+uv sync          # creates .venv, installs the project + dev group (pytest) from uv.lock
 ```
+Add runtime dependencies with `uv add <pkg>` and dev tools with `uv add --dev <pkg>`; commit the updated `uv.lock`.
 
 ## Testing
 ```bash
-pytest -v
+uv run pytest -v
 ```
 Tests must never hit the network. They use JSON fixtures in `tests/fixtures/` through `api.file_fetch`.
 

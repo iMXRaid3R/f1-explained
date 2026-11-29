@@ -8,15 +8,14 @@ A command-line tool that explains Formula 1 races and pit strategy in plain Engl
 - `f1 glossary`: defines common F1 terms like *undercut*, *DRS*, and *stint*.
 
 ## Installation
-Requires Python 3.10+.
+Requires [uv](https://docs.astral.sh/uv/). uv downloads Python 3.12 (pinned in `.python-version`) if you don't have it.
 
 ```bash
 git clone <your-repo-url>
 cd f1-explained
-python -m venv .venv
-source .venv/Scripts/activate    # Git Bash on Windows (macOS/Linux: source .venv/bin/activate)
-pip install -e .
+uv sync
 ```
+`uv sync` creates `.venv` and installs the project from `uv.lock`. Run the commands below with `uv run` in front (`uv run f1 glossary`), or activate `.venv` first and use `f1` directly.
 
 ## Usage
 ```bash
@@ -48,8 +47,7 @@ undercut: Pitting before a rival so fresh tyres give faster laps, letting you ju
 
 ## Running the tests
 ```bash
-pip install -e ".[dev]"
-pytest -v
+uv run pytest -v
 ```
 Tests run fully offline using fixtures.
 

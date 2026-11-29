@@ -4,12 +4,13 @@ This is a backward-looking, honest log. Update it as you go, not at the end.
 
 ## Tools used
 - Claude (chat): brainstormed the project idea, planned the structure, drafted the first scaffold.
-- Claude Code (CLI): read through the project and added the `http_fetch` error-handling tests.
+- Claude Code (CLI): read through the project, added the `http_fetch` error-handling tests, and switched the tooling to uv.
 
 ## Where AI helped
 - Chose the project scope (`explain` + `why-pit` + `glossary`) and the offline-testable design (injectable `fetch`).
 - Drafted the initial modules, tests, CI workflow, and docs.
 - 2026-11-29, Claude Code: asked for tests of `http_fetch` error handling. It added 5 tests that swap in a fake `requests.get` with pytest's `monkeypatch` (success, connection error, HTTP error, bad JSON, non-list response).
+- 2026-11-29, Claude Code: asked to make the project use uv. It moved the pytest dev dependency to a `[dependency-groups]` table (so plain `uv sync` installs it), pinned Python 3.12 in `.python-version`, committed `uv.lock`, switched CI to `astral-sh/setup-uv`, and updated the README/AGENTS setup steps.
 
 ## Where AI was wrong or needed fixing
 *(Fill this in honestly. Examples to look for: invented API fields, wrong pit-lap matching, over-confident strategy claims.)*

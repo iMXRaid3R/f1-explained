@@ -4,6 +4,7 @@
 - [x] Repo scaffold, packaging, CI workflow
 - [x] `f1 explain`, `f1 why-pit`, `f1 glossary` working against fixtures
 - [x] 27 offline tests
+- [x] Switched setup, tests and CI to uv (`uv sync`, `uv run pytest`, committed `uv.lock`)
 - [x] Test `http_fetch` error handling (fake `requests.get` via `monkeypatch`); non-list responses now raise `OpenF1Error`
 
 ## Next
