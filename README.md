@@ -8,14 +8,29 @@ A command-line tool that explains Formula 1 races and pit strategy in plain Engl
 - `f1 glossary`: defines common F1 terms like *undercut*, *DRS*, and *stint*.
 
 ## Installation
-Requires [uv](https://docs.astral.sh/uv/). uv downloads Python 3.12 (pinned in `.python-version`) if you don't have it.
+You need [git](https://git-scm.com/) and [uv](https://docs.astral.sh/uv/). You don't need to install Python yourself: uv downloads Python 3.12 (pinned in `.python-version`) if it isn't already there.
 
-```bash
-git clone <your-repo-url>
-cd f1-explained
-uv sync
-```
-`uv sync` creates `.venv` and installs the project from `uv.lock`. Run the commands below with `uv run` in front (`uv run f1 glossary`), or activate `.venv` first and use `f1` directly.
+1. Install uv (skip this if `uv --version` already works):
+   ```bash
+   # Windows (PowerShell)
+   powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+   # macOS / Linux
+   curl -LsSf https://astral.sh/uv/install.sh | sh
+   ```
+   Open a new terminal afterwards so `uv` is on your PATH.
+2. Get the code and install it:
+   ```bash
+   git clone https://github.com/iMXRaid3R/f1-explained.git
+   cd f1-explained
+   uv sync
+   ```
+   `uv sync` creates `.venv` and installs the project and its dependencies from `uv.lock`.
+3. Check it works. This runs offline on the bundled sample data:
+   ```bash
+   uv run f1 explain --year 2024 --race Monza --driver NOR --data-dir tests/fixtures
+   ```
+
+Run the commands below with `uv run` in front (`uv run f1 glossary`), or activate `.venv` first (`source .venv/Scripts/activate` in Git Bash, `.venv\Scripts\Activate.ps1` in PowerShell, `source .venv/bin/activate` on macOS/Linux) and use `f1` directly.
 
 ## Usage
 ```bash
@@ -57,3 +72,4 @@ Tests run fully offline using fixtures.
 - Tyre-life figures are rough teaching heuristics, not real team models.
 - Gaps are read at the moment the stop lap began; OpenF1 `intervals` exists only for races from 2023 onwards.
 - Only race sessions with stint and pit data are supported; live data is not.
+- While an F1 session is running live, OpenF1 limits all data, including past races, to paying users. During that time network commands fail with `error: Could not get 'sessions' from OpenF1: 401 Client Error: Unauthorized ...`. Try again after the session, or use `--data-dir` with saved files.
