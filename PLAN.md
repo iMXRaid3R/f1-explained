@@ -3,11 +3,11 @@
 ## Done
 - [x] Repo scaffold, packaging, CI workflow
 - [x] `f1 explain`, `f1 why-pit`, `f1 glossary` working against fixtures
-- [x] 22 offline tests
+- [x] 27 offline tests
+- [x] Test `http_fetch` error handling (fake `requests.get` via `monkeypatch`); non-list responses now raise `OpenF1Error`
 
 ## Next
 - [ ] Capture real OpenF1 responses for one real race and replace the synthetic fixtures
-- [ ] Test `http_fetch` error handling (mock `requests.get`)
 - [ ] Use real gap data (OpenF1 `intervals` endpoint) so `why-pit` doesn't need manual `--gap-ahead`
 - [ ] Add `--session` demo and more glossary terms
 - [ ] Review README claims against actual behavior
