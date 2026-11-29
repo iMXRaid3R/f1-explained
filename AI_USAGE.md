@@ -12,6 +12,7 @@ This is a backward-looking, honest log. Update it as you go, not at the end.
 - 2026-11-29, Claude Code: asked for tests of `http_fetch` error handling. It added 5 tests that swap in a fake `requests.get` with pytest's `monkeypatch` (success, connection error, HTTP error, bad JSON, non-list response).
 - 2026-11-29, Claude Code: asked to make the project use uv. It moved the pytest dev dependency to a `[dependency-groups]` table (so plain `uv sync` installs it), pinned Python 3.12 in `.python-version`, committed `uv.lock`, switched CI to `astral-sh/setup-uv`, and updated the README/AGENTS setup steps.
 - 2026-11-29, Claude Code: asked to use real gap data. It added `gaps.py` (the latest `intervals` reading per driver at the start of the stop lap, from `laps`), synthetic `laps.json`/`intervals.json` fixtures, and 8 tests. `--gap-ahead`/`--gap-behind` still override.
+- 2026-11-29, Claude Code: asked to handle bad input. It first ran the CLI on deliberately broken data files: a `null` field and a JSON object instead of a list crashed with Python tracebacks, and other cases gave vague errors like `error: lap_start`. It fixed `models.py`, `api.py` and `gaps.py` and added 11 tests, then checked that 9 of them fail on the old code. The other 2 test parsing that already worked.
 
 ## Where AI was wrong or needed fixing
 *(Fill this in honestly. Examples to look for: invented API fields, wrong pit-lap matching, over-confident strategy claims.)*

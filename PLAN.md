@@ -15,7 +15,7 @@ Due: the Sunday before exam week, 11:59 PM. Submit the public repo link on Canva
 - [ ] Functionality: run every command against the real API for one real race; fix any field-name mismatches
 - [ ] Functionality: capture that race's responses and replace the synthetic fixtures
 - [ ] Functionality: check the `intervals`/`laps` field names and the leader's `gap_to_leader` value in the real data
-- [ ] Bad input: friendlier errors when a data row is missing a field (today: `error: 'lap_start'`)
+- [x] Bad input: clear errors for missing/null/bad fields, invalid or non-list data files, and OpenF1 refusals (shows OpenF1's reason); bad `intervals` rows are skipped; 46 tests
 - [x] README: real clone URL, how to install uv, note on OpenF1 blocking past data during live sessions
 - [ ] README: review every claim against actual behavior (after the real-data check)
 - [x] AGENTS.md: add naming and commit-message conventions
