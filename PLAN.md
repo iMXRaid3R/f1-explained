@@ -15,11 +15,26 @@ Due: the Sunday before exam week, 11:59 PM. Submit the public repo link on Canva
 - [x] Menu marks races `[upcoming, no data yet]` / `[live now, ...]` from their dates, and `[no data]` once tried; picking one explains why
 - [x] Live window matches OpenF1 (30 min before start to 30 min after end); a 401 now explains the live lock; 63 tests
 
-## Next (ordered by rubric risk)
-- [ ] Functionality: try the menu against the real API (check real `date_start`/`date_end` for upcoming races, long driver lists, sprint weekends)
-- [ ] Functionality: run every command against the real API for one real race; fix any field-name mismatches
-- [ ] Functionality: capture that race's responses and replace the synthetic fixtures
-- [ ] Functionality: check the `intervals`/`laps` field names and the leader's `gap_to_leader` value in the real data
+## Next: test against the real OpenF1 API (top priority, functionality = 10 pts)
+Do this when no F1 session is live: OpenF1 locks free access from 30 min before a session
+starts until 30 min after it ends. Quick check (a JSON list means it's open, `{"detail": ...}` means locked):
+`curl "https://api.openf1.org/v1/sessions?year=2024&session_name=Race&circuit_short_name=Monza"`
+
+Nothing below has been run against real data yet; every result so far comes from the synthetic fixtures.
+- [ ] Menu: `uv run f1`, pick 2024 → check the race list (about 24 races, in date order, sensible names)
+- [ ] Menu: pick the current season → past races untagged, next race `[upcoming, no data yet]`; confirm real sessions have `date_end`
+- [ ] Menu: pick a real race and driver → story, then "Why did they pit?" for each stop; check the stop laps look right
+- [ ] Direct commands: `uv run f1 explain --year 2024 --race Monza --driver NOR`, and `why-pit` on one of his real stop laps (no gap flags)
+- [ ] Field names: confirm `stints` (`stint_number`, `lap_start`, `lap_end`, `compound`, `tyre_age_at_start`), `pit` (`lap_number`, `pit_duration`), `laps` (`date_start`), `intervals` (`date`, `gap_to_leader`, `interval`)
+- [ ] Gaps: does the race leader have `gap_to_leader` 0 or `null`? (`gaps.py` assumes 0; if `null`, the leader never gets a gap behind)
+- [ ] Gaps: lapped cars give text like `"+1 LAP"`? Gap numbers look believable against the race?
+- [ ] Speed: how long does `why-pit` take? (`intervals` is fetched for the whole race, maybe tens of thousands of rows)
+- [ ] Edge cases: a sprint weekend (only `Race` sessions are listed), a wet race (`INTERMEDIATE`/`WET`), a driver who retired early
+- [ ] Fix anything that doesn't match, with a test for each fix
+- [ ] Save that race's real responses into `tests/fixtures/`, replacing the synthetic samples, and update tests/README numbers
+- [ ] Record what was wrong in `AI_USAGE.md` (the field names came from OpenF1's docs, not real responses)
+
+## Then (ordered by rubric risk)
 - [x] Bad input: clear errors for missing/null/bad fields, invalid or non-list data files, and OpenF1 refusals (shows OpenF1's reason); bad `intervals` rows are skipped; 46 tests
 - [x] README: real clone URL, how to install uv, note on OpenF1 blocking past data during live sessions
 - [ ] README: review every claim against actual behavior (after the real-data check)
