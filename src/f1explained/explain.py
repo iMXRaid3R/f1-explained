@@ -11,6 +11,11 @@ def tyre_word(compound: str) -> str:
     return compound.lower() if compound != "UNKNOWN" else "unknown"
 
 
+def a_or_an(number: int) -> str:
+    """'an' before numbers said with a vowel sound (8, 11, 18, 80-89), otherwise 'a'."""
+    return "an" if number in (8, 11, 18) or 80 <= number <= 89 else "a"
+
+
 def explain_race(driver_name: str, stints: list[Stint], pits: list[Pit]) -> list[str]:
     """Return one sentence per race event for a single driver."""
     if not stints:
@@ -27,7 +32,7 @@ def explain_race(driver_name: str, stints: list[Stint], pits: list[Pit]) -> list
             text += f" (about {pit.duration:.1f}s in the pit lane)"
         lap_count = prev.laps
         if lap_count is not None:
-            text += f", ending a {lap_count}-lap stint on {tyre_word(prev.compound)}s"
+            text += f", ending {a_or_an(lap_count)} {lap_count}-lap stint on {tyre_word(prev.compound)}s"
         lines.append(text + ".")
 
     stops = len(stints) - 1

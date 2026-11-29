@@ -1,7 +1,7 @@
 import pytest
 
 from f1explained.explain import explain_race
-from f1explained.models import Pit
+from f1explained.models import Pit, Stint
 
 
 def test_two_stop_race_story(nor_stints, nor_pits):
@@ -21,6 +21,16 @@ def test_one_stop_race_without_pit_data(ver_stints):
 def test_missing_pit_duration_is_skipped(ver_stints):
     lines = explain_race("Max", ver_stints, [Pit(driver_number=1, lap=20, duration=None)])
     assert "pit lane" not in lines[1]
+
+
+def test_stint_length_uses_a_or_an():
+    from f1explained.explain import a_or_an
+    assert [a_or_an(n) for n in (8, 11, 14, 18, 21, 80, 89, 90)] == ["an", "an", "a", "an", "a", "an", "an", "a"]
+
+
+def test_story_says_an_18_lap_stint():
+    stints = [Stint(4, 1, 1, 18, "SOFT"), Stint(4, 2, 19, 53, "HARD")]
+    assert "ending an 18-lap stint on softs" in explain_race("Lando Norris", stints, [])[1]
 
 
 def test_no_stints_raises():
