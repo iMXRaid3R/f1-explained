@@ -1,3 +1,4 @@
+import json
 import pytest
 
 from f1explained.cli import main
@@ -84,3 +85,18 @@ def test_glossary_has_terms_the_race_story_uses():
     assert lookup("red flag")[0] == "red flag"
     assert lookup("inters")[0] == "intermediate"
     assert lookup("DNS")[0] == "dnf"
+
+
+def test_cli_explain_on_a_cancelled_race_says_so(capsys, data_dir):
+    code = main(["explain", "--year", "2024", "--race", "Japan", "--driver", "NOR", "--data-dir", str(data_dir)])
+    assert code == 1
+    assert "That race was cancelled" in capsys.readouterr().err
+
+
+def test_cli_explain_on_an_upcoming_race_says_so(capsys, tmp_path):
+    sessions = [{"session_key": 1, "session_name": "Race", "year": 2099, "country_name": "Qatar",
+                 "location": "Lusail", "date_start": "2099-11-29T16:00:00+00:00", "date_end": "2099-11-29T18:00:00+00:00"}]
+    (tmp_path / "sessions.json").write_text(json.dumps(sessions))
+    code = main(["explain", "--year", "2099", "--race", "Qatar", "--driver", "NOR", "--data-dir", str(tmp_path)])
+    assert code == 1
+    assert "That race hasn't happened yet (it starts 2099-11-29)" in capsys.readouterr().err

@@ -4,10 +4,11 @@ from __future__ import annotations
 
 import argparse
 import sys
+from datetime import datetime, timezone
 
 from . import api
 from .glossary import GLOSSARY, lookup
-from .menu import run_menu
+from .menu import race_status, run_menu
 from .race import DriverRace, auto_gaps, load_driver_race, race_story, stop_reasons
 from .strategy import find_pit_transition
 
@@ -51,6 +52,11 @@ def _fetcher(args: argparse.Namespace) -> api.Fetch:
 def _load_driver_race(args: argparse.Namespace) -> DriverRace:
     fetch = _fetcher(args)
     session = api.find_session(args.year, args.race, args.session, fetch=fetch)
+    status = race_status(session, datetime.now(timezone.utc))
+    if status == "cancelled":
+        raise api.OpenF1Error("That race was cancelled, so there's nothing to explain.")
+    if status == "upcoming":
+        raise api.OpenF1Error(f"That race hasn't happened yet (it starts {session['date_start'][:10]}), so there's no data yet.")
     drivers = fetch("drivers", session_key=session["session_key"])
     return load_driver_race(fetch, session, api.find_driver(drivers, args.driver), drivers)
 
