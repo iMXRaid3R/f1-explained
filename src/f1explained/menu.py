@@ -1,5 +1,6 @@
 """Interactive menu (`f1` with no command): pick a year, race and driver from numbered
-lists instead of having to know race names, driver codes and lap numbers.
+lists instead of having to know race names, driver codes and lap numbers. Typing b goes
+back a step (driver -> race -> season -> start), so you can explore another driver or race.
 
 `ask` and `say` default to input() and print(), and tests pass in fakes, so the whole
 menu can be tested with scripted answers. That makes this the one module besides cli.py
@@ -19,19 +20,27 @@ Say = Callable[[str], None]
 
 FIRST_YEAR = 2023  # OpenF1 has data from the 2023 season onwards
 
+# Returned instead of a choice when the user wants to go back a step, or to another race.
+BACK = "back"
+ANOTHER_RACE = "another race"
 
-def choose(ask: Ask, say: Say, title: str, options: list[str]) -> int | None:
-    """Show a numbered list and return the index picked, or None if the user types q."""
+
+def choose(ask: Ask, say: Say, title: str, options: list[str], back: bool = False) -> int | str | None:
+    """Show a numbered list and return the index picked, None if the user types q, or
+    BACK if they type b (only offered when `back` is True)."""
     say(title)
     for n, label in enumerate(options, start=1):
         say(f"{n:>3}. {label}")
+    keys = "b to go back, q to quit" if back else "q to quit"
     while True:
-        answer = ask(f"Pick 1-{len(options)} (q to quit): ").strip().lower()
+        answer = ask(f"Pick 1-{len(options)} ({keys}): ").strip().lower()
         if answer == "q":
             return None
+        if back and answer == "b":
+            return BACK
         if answer.isdigit() and 1 <= int(answer) <= len(options):
             return int(answer) - 1
-        say(f"Please type a number from 1 to {len(options)}, or q to quit.")
+        say(f"Please type a number from 1 to {len(options)}, or {keys.replace(', ', ' or ')}.")
 
 
 def _when(value: str | None) -> datetime | None:
@@ -74,11 +83,14 @@ def driver_label(driver: dict) -> str:
     return f"{driver_name(driver)} ({driver.get('name_acronym')}, {driver.get('team_name')})"
 
 
-def ask_year(ask: Ask, say: Say, this_year: int) -> int | None:
+def ask_year(ask: Ask, say: Say, this_year: int) -> int | str | None:
+    """The season typed, None to quit, or BACK to return to the first question."""
     while True:
-        answer = ask(f"Which season? {FIRST_YEAR}-{this_year} [Enter for {this_year}, q to quit]: ").strip().lower()
+        answer = ask(f"Which season? {FIRST_YEAR}-{this_year} [Enter for {this_year}, b to go back, q to quit]: ").strip().lower()
         if answer == "q":
             return None
+        if answer == "b":
+            return BACK
         if answer == "":
             return this_year
         if answer.isdigit() and FIRST_YEAR <= int(answer) <= this_year:
@@ -86,25 +98,29 @@ def ask_year(ask: Ask, say: Say, this_year: int) -> int | None:
         say(f"Please type a year from {FIRST_YEAR} to {this_year}.")
 
 
-def pick_race(fetch: Fetch, ask: Ask, say: Say, now: datetime) -> tuple[dict, dict, list[dict]] | None:
-    """Ask for a season, race and driver. Returns (session, driver, all drivers), or None to quit."""
+def pick_season(fetch: Fetch, ask: Ask, say: Say, now: datetime) -> tuple[int, list[dict]] | str | None:
+    """Ask for a season with races in it. Returns (year, its races by date), None to quit, or BACK."""
     while True:
         year = ask_year(ask, say, now.year)
-        if year is None:
-            return None
+        if year is None or year == BACK:
+            return year
         races = sorted(fetch("sessions", year=year, session_name="Race"), key=lambda s: s.get("date_start") or "")
         if races:
-            break
+            return year, races
         say(f"No races found for {year}. Try another season.")
 
-    # Upcoming/live comes from the race dates. "No data" is only known once someone picks the
-    # race (checking every race up front would mean one extra request per race), so remember it.
-    no_data: set[int] = set()
+
+def pick_session(fetch: Fetch, ask: Ask, say: Say, now: datetime, year: int, races: list[dict], no_data: set[int]) -> tuple[dict, list[dict]] | str | None:
+    """Ask for a race that has data. Returns (session, its drivers), None to quit, or BACK.
+
+    Upcoming/live comes from the race dates. "No data" is only known once someone picks the
+    race (checking every race up front would mean one extra request per race), so `no_data`
+    remembers those for as long as this season's list is in use."""
     while True:
         statuses = [race_status(s, now) or ("no data" if s["session_key"] in no_data else None) for s in races]
-        picked = choose(ask, say, f"\nRaces in {year}:", [race_label(s, st) for s, st in zip(races, statuses)])
-        if picked is None:
-            return None
+        picked = choose(ask, say, f"\nRaces in {year}:", [race_label(s, st) for s, st in zip(races, statuses)], back=True)
+        if picked is None or picked == BACK:
+            return picked
         session, status = races[picked], statuses[picked]
         if status == "cancelled":
             say("That race was cancelled, so there's nothing to explain. Pick another race.")
@@ -119,12 +135,9 @@ def pick_race(fetch: Fetch, ask: Ask, say: Say, now: datetime) -> tuple[dict, di
             continue
         drivers = sorted(fetch("drivers", session_key=session["session_key"]), key=driver_label)
         if drivers:
-            break
+            return session, drivers
         no_data.add(session["session_key"])
         say("OpenF1 has no data for that race, so there's nothing to explain. Pick another race.")
-
-    picked = choose(ask, say, "\nDrivers:", [driver_label(d) for d in drivers])
-    return None if picked is None else (session, drivers[picked], drivers)
 
 
 def explain_stop(race: DriverRace, ask: Ask, say: Say) -> None:
@@ -134,8 +147,8 @@ def explain_stop(race: DriverRace, ask: Ask, say: Say) -> None:
         return
     lap = laps[0]
     if len(laps) > 1:
-        picked = choose(ask, say, "\nWhich stop?", [f"Lap {n}" for n in laps])
-        if picked is None:
+        picked = choose(ask, say, "\nWhich stop?", [f"Lap {n}" for n in laps], back=True)
+        if picked is None or picked == BACK:
             return
         lap = laps[picked]
     try:
@@ -159,29 +172,10 @@ def explain_term(ask: Ask, say: Say) -> None:
         say(exc.args[0])
 
 
-def run_menu(fetch: Fetch, ask: Ask | None = None, say: Say | None = None, now: datetime | None = None) -> int:
-    """Run the menu until the user quits. Returns the exit code.
+def ask_about(race: DriverRace, ask: Ask, say: Say) -> str | None:
+    """Answer questions about one driver's race until the user moves on.
 
-    `now` decides which races count as upcoming or live; tests pass a fixed time."""
-    # Look up input/print when called (not as default values), so tests can swap them out.
-    ask = ask or input
-    say = say or print
-    say("F1 explained: pick a race and a driver, and get their race in plain English.")
-    # Terms come first too, so you can look one up without picking a race and driver.
-    while True:
-        start = choose(ask, say, "\nWhat would you like to do?", ["Explore a race", "Explain an F1 term"])
-        if start is None:
-            return 0
-        if start == 0:
-            break
-        say("")
-        explain_term(ask, say)
-
-    picked = pick_race(fetch, ask, say, now or datetime.now(timezone.utc))
-    if picked is None:
-        return 0
-    race = load_driver_race(fetch, *picked)
-
+    Returns BACK for another driver in this race, ANOTHER_RACE, or None to quit."""
     while True:
         stops = stop_laps(race)
         if not stops:
@@ -194,9 +188,15 @@ def run_menu(fetch: Fetch, ask: Ask | None = None, say: Say | None = None, now: 
             "Tell me the story of their race",
             f"Why did they pit? ({stop_text})",
             "Explain an F1 term",
-        ])
-        if action is None:
-            return 0
+            "Pick another driver from this race",
+            "Pick another race",
+        ], back=True)
+        if action is None or action == BACK:
+            return action
+        if action == 3:
+            return BACK
+        if action == 4:
+            return ANOTHER_RACE
         say("")
         try:
             if action == 0:
@@ -208,3 +208,72 @@ def run_menu(fetch: Fetch, ask: Ask | None = None, say: Say | None = None, now: 
                 explain_term(ask, say)
         except ValueError as exc:  # e.g. no stint data for this driver
             say(f"Sorry, can't explain that: {exc}")
+
+
+def explore(fetch: Fetch, ask: Ask, say: Say, now: datetime) -> str | None:
+    """Season -> race -> driver -> questions. Each loop is one step; BACK from a step goes
+    to the loop around it. Returns BACK to go to the first question, or None to quit."""
+    while True:  # season
+        season = pick_season(fetch, ask, say, now)
+        if season is None or season == BACK:
+            return season
+        year, races = season
+        no_data: set[int] = set()
+        while True:  # race
+            picked = pick_session(fetch, ask, say, now, year, races, no_data)
+            if picked is None:
+                return None
+            if picked == BACK:
+                break  # back to the season question
+            session, drivers = picked
+            while True:  # driver
+                choice = choose(ask, say, "\nDrivers:", [driver_label(d) for d in drivers], back=True)
+                if choice is None:
+                    return None
+                if choice == BACK:
+                    break  # back to the race list
+                race = load_driver_race(fetch, session, drivers[choice], drivers)
+                next_step = ask_about(race, ask, say)
+                if next_step is None:
+                    return None
+                if next_step == ANOTHER_RACE:
+                    break  # the race list again
+                # BACK: the driver list again
+
+
+def remember(fetch: Fetch) -> Fetch:
+    """Wrap `fetch` so the same request is only made once. Moving between drivers in one
+    race then reuses the race-wide data (pit stops, positions, race control) instead of
+    asking OpenF1 again, which helps stay under its 30-requests-a-minute limit."""
+    answers: dict[tuple, list] = {}
+
+    def remembering_fetch(endpoint: str, **params) -> list:
+        key = (endpoint, tuple(sorted(params.items())))
+        if key not in answers:
+            answers[key] = fetch(endpoint, **params)  # errors aren't stored, so a retry asks again
+        return answers[key]
+
+    return remembering_fetch
+
+
+def run_menu(fetch: Fetch, ask: Ask | None = None, say: Say | None = None, now: datetime | None = None) -> int:
+    """Run the menu until the user quits. Returns the exit code.
+
+    `now` decides which races count as upcoming or live; tests pass a fixed time."""
+    # Look up input/print when called (not as default values), so tests can swap them out.
+    ask = ask or input
+    say = say or print
+    fetch = remember(fetch)
+    say("F1 explained: pick a race and a driver, and get their race in plain English.")
+    while True:
+        # Terms come first too, so you can look one up without picking a race and driver.
+        start = choose(ask, say, "\nWhat would you like to do?", ["Explore a race", "Explain an F1 term"])
+        if start is None:
+            return 0
+        if start == 1:
+            say("")
+            explain_term(ask, say)
+            continue
+        if explore(fetch, ask, say, now or datetime.now(timezone.utc)) is None:
+            return 0
+        # BACK from the season question: show the first question again

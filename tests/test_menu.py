@@ -1,8 +1,9 @@
 import builtins
 from datetime import datetime, timezone
 
+from f1explained.api import OpenF1Error
 from f1explained.cli import main
-from f1explained.menu import choose, race_status, run_menu
+from f1explained.menu import choose, race_status, remember, run_menu
 
 NOW = datetime(2024, 12, 1, tzinfo=timezone.utc)  # after Monza, a week before Abu Dhabi (fixtures)
 
@@ -137,3 +138,76 @@ def test_plain_f1_opens_the_menu(monkeypatch, capsys):
     monkeypatch.setattr(builtins, "input", lambda prompt: "q")
     assert main([]) == 0  # quits at the season question, before any network call
     assert "F1 explained" in capsys.readouterr().out
+
+
+def test_pick_another_driver_from_the_same_race(fetch):
+    # Norris's story, then "Pick another driver" -> Verstappen's story, without restarting.
+    code, out = run(fetch, "1", "2024", "3", "1", "1", "4", "2", "1", "q")
+    assert code == 0
+    assert "Lando Norris started the race on soft tyres." in out
+    assert "Max Verstappen started the race on" in out
+    assert out.count("Drivers:") == 2
+    assert out.count("Races in 2024:") == 1
+
+
+def test_pick_another_race(fetch):
+    code, out = run(fetch, "1", "2024", "3", "1", "5", "q")
+    assert out.count("Races in 2024:") == 2
+
+
+def test_b_goes_back_one_step_at_a_time(fetch):
+    # driver questions -> drivers -> races -> season -> first question, then quit there.
+    code, out = run(fetch, "1", "2024", "3", "1", "b", "b", "b", "b", "q")
+    assert code == 0
+    assert out.count("Drivers:") == 2  # once to pick Norris, once after going back from Norris
+    assert out.count("Races in 2024:") == 2
+    assert out.count("Which season?") == 2
+    assert out.count("What would you like to do?") == 2
+
+
+def test_b_is_not_offered_on_the_first_question():
+    ask, say, printed = scripted("b", "q")
+    assert choose(ask, say, "Pick one:", ["a", "b"]) is None
+    assert "Please type a number from 1 to 2, or q to quit." in printed
+
+
+def test_remember_makes_each_request_once():
+    calls = []
+
+    def counting(endpoint, **params):
+        calls.append((endpoint, params))
+        return [{"n": len(calls)}]
+
+    fetch = remember(counting)
+    assert fetch("pit", session_key=1) == fetch("pit", session_key=1) == [{"n": 1}]
+    assert fetch("pit", session_key=2) == [{"n": 2}]  # different params: a new request
+    assert len(calls) == 2
+
+
+def test_remember_does_not_keep_errors():
+    attempts = []
+
+    def flaky(endpoint, **params):
+        attempts.append(endpoint)
+        if len(attempts) == 1:
+            raise OpenF1Error("429 Too Many Requests")
+        return []
+
+    fetch = remember(flaky)
+    try:
+        fetch("pit")
+    except OpenF1Error:
+        pass
+    assert fetch("pit") == [] and len(attempts) == 2
+
+
+def test_another_driver_reuses_the_race_wide_data(fetch):
+    calls = []
+
+    def counting(endpoint, **params):
+        calls.append(endpoint)
+        return fetch(endpoint, **params)
+
+    run(counting, "1", "2024", "3", "1", "4", "2", "q")  # Norris, then Verstappen
+    assert calls.count("pit") == 1 and calls.count("race_control") == 1 and calls.count("drivers") == 1
+    assert calls.count("stints") == 2  # stints are per driver, so fetched for each
