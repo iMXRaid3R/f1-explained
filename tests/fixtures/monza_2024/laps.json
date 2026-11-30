@@ -1,2225 +1,6056 @@
 [
  {
-  "meeting_key": 1244,
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 1,
-  "date_start": "2024-09-01T13:03:34.412000+00:00",
-  "duration_sector_1": 29.753,
-  "duration_sector_2": 31.051,
-  "duration_sector_3": 28.624,
-  "i1_speed": 319,
-  "i2_speed": 312,
-  "is_pit_out_lap": false,
-  "lap_duration": 89.428,
-  "segments_sector_1": [
-   2048,
-   2049,
-   2049,
-   2051,
-   2049,
-   2049
-  ],
-  "segments_sector_2": [
-   2049,
-   2049,
-   2049,
-   2049,
-   2049,
-   2049,
-   2049
-  ],
-  "segments_sector_3": [
-   2049,
-   2049,
-   2049,
-   2049,
-   2049,
-   2049,
-   2051,
-   2051
-  ],
-  "st_speed": 285
+  "date_start": "2024-09-01T13:03:34.412000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 1,
+  "date_start": "2024-09-01T13:03:34.412000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 1,
+  "date_start": "2024-09-01T13:03:34.412000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 1,
+  "date_start": "2024-09-01T13:03:34.412000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 1,
+  "date_start": "2024-09-01T13:03:34.412000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 1,
+  "date_start": "2024-09-01T13:03:34.412000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 1,
+  "date_start": "2024-09-01T13:03:34.412000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 1,
+  "date_start": "2024-09-01T13:03:34.412000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 1,
+  "date_start": "2024-09-01T13:03:34.412000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 1,
+  "date_start": "2024-09-01T13:03:34.412000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 1,
+  "date_start": "2024-09-01T13:03:34.412000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 1,
+  "date_start": "2024-09-01T13:03:34.412000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 1,
+  "date_start": "2024-09-01T13:03:34.412000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 1,
+  "date_start": "2024-09-01T13:03:34.412000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 1,
+  "date_start": "2024-09-01T13:03:34.412000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 22,
+  "lap_number": 1,
+  "date_start": "2024-09-01T13:03:34.412000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 1,
+  "date_start": "2024-09-01T13:03:34.412000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 1,
+  "date_start": "2024-09-01T13:03:34.412000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 1,
+  "date_start": "2024-09-01T13:03:34.412000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 1,
+  "date_start": "2024-09-01T13:03:34.412000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 2,
+  "date_start": "2024-09-01T13:05:02.563000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 2,
+  "date_start": "2024-09-01T13:05:03.005000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 2,
-  "date_start": "2024-09-01T13:05:03.839000+00:00",
-  "duration_sector_1": 27.676,
-  "duration_sector_2": 29.408,
-  "duration_sector_3": 28.374,
-  "i1_speed": 309,
-  "i2_speed": 332,
-  "is_pit_out_lap": false,
-  "lap_duration": 85.458,
-  "segments_sector_1": [
-   2049,
-   2049,
-   2048,
-   2049,
-   2049,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2049,
-   2049,
-   2049,
-   2049,
-   2049,
-   2049
-  ],
-  "segments_sector_3": [
-   2049,
-   2049,
-   2049,
-   2049,
-   2048,
-   2049,
-   2049,
-   2049
-  ],
-  "st_speed": 339
+  "date_start": "2024-09-01T13:05:03.839000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 2,
+  "date_start": "2024-09-01T13:05:04.265000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 2,
+  "date_start": "2024-09-01T13:05:04.596000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 2,
+  "date_start": "2024-09-01T13:05:05.139000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 2,
+  "date_start": "2024-09-01T13:05:06.421000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 2,
+  "date_start": "2024-09-01T13:05:06.611000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 2,
+  "date_start": "2024-09-01T13:05:06.884000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 2,
+  "date_start": "2024-09-01T13:05:07.246000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 2,
+  "date_start": "2024-09-01T13:05:07.866000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 2,
+  "date_start": "2024-09-01T13:05:08.648000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 2,
+  "date_start": "2024-09-01T13:05:09.596000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 22,
+  "lap_number": 2,
+  "date_start": "2024-09-01T13:05:10.028000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 2,
+  "date_start": "2024-09-01T13:05:10.218000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 2,
+  "date_start": "2024-09-01T13:05:10.342000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 2,
+  "date_start": "2024-09-01T13:05:10.639000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 2,
+  "date_start": "2024-09-01T13:05:10.724000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 2,
+  "date_start": "2024-09-01T13:05:11.198000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 2,
+  "date_start": "2024-09-01T13:05:11.556000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 3,
+  "date_start": "2024-09-01T13:06:27.722000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 3,
+  "date_start": "2024-09-01T13:06:28.451000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 3,
-  "date_start": "2024-09-01T13:06:29.367000+00:00",
-  "duration_sector_1": 27.513,
-  "duration_sector_2": 29.381,
-  "duration_sector_3": 28.216,
-  "i1_speed": 313,
-  "i2_speed": 323,
-  "is_pit_out_lap": false,
-  "lap_duration": 85.11,
-  "segments_sector_1": [
-   null,
-   2049,
-   2048,
-   2049,
-   2049,
-   2049
-  ],
-  "segments_sector_2": [
-   2048,
-   2049,
-   2049,
-   2049,
-   2049,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2049,
-   2049,
-   2049,
-   2049,
-   2049,
-   2049,
-   2049
-  ],
-  "st_speed": 327
+  "date_start": "2024-09-01T13:06:29.367000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 3,
+  "date_start": "2024-09-01T13:06:30.013000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 3,
+  "date_start": "2024-09-01T13:06:30.630000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 3,
+  "date_start": "2024-09-01T13:06:31.369000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 3,
+  "date_start": "2024-09-01T13:06:32.449000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 3,
+  "date_start": "2024-09-01T13:06:33.019000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 3,
+  "date_start": "2024-09-01T13:06:33.870000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 3,
+  "date_start": "2024-09-01T13:06:34.481000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 3,
+  "date_start": "2024-09-01T13:06:35.078000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 3,
+  "date_start": "2024-09-01T13:06:36.009000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 3,
+  "date_start": "2024-09-01T13:06:36.320000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 3,
+  "date_start": "2024-09-01T13:06:37.104000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 22,
+  "lap_number": 3,
+  "date_start": "2024-09-01T13:06:37.680000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 3,
+  "date_start": "2024-09-01T13:06:37.868000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 3,
+  "date_start": "2024-09-01T13:06:38.604000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 3,
+  "date_start": "2024-09-01T13:06:39.042000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 3,
+  "date_start": "2024-09-01T13:06:39.551000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 3,
+  "date_start": "2024-09-01T13:06:40.324000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 4,
+  "date_start": "2024-09-01T13:07:52.899000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 4,
+  "date_start": "2024-09-01T13:07:53.677000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 4,
-  "date_start": "2024-09-01T13:07:54.358000+00:00",
-  "duration_sector_1": 27.638,
-  "duration_sector_2": 29.468,
-  "duration_sector_3": 28.062,
-  "i1_speed": 312,
-  "i2_speed": 315,
-  "is_pit_out_lap": false,
-  "lap_duration": 85.168,
-  "segments_sector_1": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2049,
-   2048,
-   2049,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2049,
-   2048,
-   2048,
-   2049,
-   2049,
-   2049,
-   2048
-  ],
-  "st_speed": 323
+  "date_start": "2024-09-01T13:07:54.358000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 4,
+  "date_start": "2024-09-01T13:07:55.323000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 4,
+  "date_start": "2024-09-01T13:07:56.235000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 4,
+  "date_start": "2024-09-01T13:07:57.173000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 4,
+  "date_start": "2024-09-01T13:07:58.099000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 4,
+  "date_start": "2024-09-01T13:07:58.776000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 4,
+  "date_start": "2024-09-01T13:08:00.085000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 4,
+  "date_start": "2024-09-01T13:08:00.938000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 4,
+  "date_start": "2024-09-01T13:08:01.737000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 4,
+  "date_start": "2024-09-01T13:08:02.756000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 4,
+  "date_start": "2024-09-01T13:08:02.940000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 4,
+  "date_start": "2024-09-01T13:08:03.598000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 22,
+  "lap_number": 4,
+  "date_start": "2024-09-01T13:08:04.326000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 4,
+  "date_start": "2024-09-01T13:08:04.433000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 4,
+  "date_start": "2024-09-01T13:08:05.198000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 4,
+  "date_start": "2024-09-01T13:08:05.802000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 4,
+  "date_start": "2024-09-01T13:08:06.469000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 4,
+  "date_start": "2024-09-01T13:08:07.281000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 5,
+  "date_start": "2024-09-01T13:09:17.610000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 5,
+  "date_start": "2024-09-01T13:09:18.391000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 5,
-  "date_start": "2024-09-01T13:09:19.595000+00:00",
-  "duration_sector_1": 27.524,
-  "duration_sector_2": 29.143,
-  "duration_sector_3": 28.007,
-  "i1_speed": 314,
-  "i2_speed": 317,
-  "is_pit_out_lap": false,
-  "lap_duration": 84.674,
-  "segments_sector_1": [
-   null,
-   2048,
-   2048,
-   2049,
-   2048,
-   2049
-  ],
-  "segments_sector_2": [
-   2048,
-   2049,
-   2049,
-   2049,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2049,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2049,
-   2048
-  ],
-  "st_speed": 322
+  "date_start": "2024-09-01T13:09:19.595000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 5,
+  "date_start": "2024-09-01T13:09:20.391000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 5,
+  "date_start": "2024-09-01T13:09:21.870000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 5,
+  "date_start": "2024-09-01T13:09:22.864000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 5,
+  "date_start": "2024-09-01T13:09:23.927000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 5,
+  "date_start": "2024-09-01T13:09:24.431000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 5,
+  "date_start": "2024-09-01T13:09:26.682000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 5,
+  "date_start": "2024-09-01T13:09:27.339000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 5,
+  "date_start": "2024-09-01T13:09:28.228000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 5,
+  "date_start": "2024-09-01T13:09:28.886000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 5,
+  "date_start": "2024-09-01T13:09:29.398000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 5,
+  "date_start": "2024-09-01T13:09:29.853000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 22,
+  "lap_number": 5,
+  "date_start": "2024-09-01T13:09:30.488000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 5,
+  "date_start": "2024-09-01T13:09:30.902000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 5,
+  "date_start": "2024-09-01T13:09:31.455000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 5,
+  "date_start": "2024-09-01T13:09:32.041000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 5,
+  "date_start": "2024-09-01T13:09:32.874000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 5,
+  "date_start": "2024-09-01T13:09:33.500000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 6,
+  "date_start": "2024-09-01T13:10:42.222000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 6,
+  "date_start": "2024-09-01T13:10:43.134000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 6,
-  "date_start": "2024-09-01T13:10:44.288000+00:00",
-  "duration_sector_1": 27.75,
-  "duration_sector_2": 29.004,
-  "duration_sector_3": 28.014,
-  "i1_speed": null,
-  "i2_speed": 320,
-  "is_pit_out_lap": false,
-  "lap_duration": 84.768,
-  "segments_sector_1": [
-   null,
-   2048,
-   2048,
-   2048,
-   2048,
-   2049
-  ],
-  "segments_sector_2": [
-   2048,
-   2049,
-   2049,
-   2049,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2048,
-   2049,
-   2049,
-   2048,
-   2048,
-   2049,
-   2048
-  ],
-  "st_speed": 319
+  "date_start": "2024-09-01T13:10:44.288000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 6,
+  "date_start": "2024-09-01T13:10:45.398000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 6,
+  "date_start": "2024-09-01T13:10:46.743000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 6,
+  "date_start": "2024-09-01T13:10:48.098000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 6,
+  "date_start": "2024-09-01T13:10:49.428000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 6,
+  "date_start": "2024-09-01T13:10:49.908000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 6,
+  "date_start": "2024-09-01T13:10:52.775000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 6,
+  "date_start": "2024-09-01T13:10:53.577000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 6,
+  "date_start": "2024-09-01T13:10:54.410000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 6,
+  "date_start": "2024-09-01T13:10:55.056000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 6,
+  "date_start": "2024-09-01T13:10:55.745000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 6,
+  "date_start": "2024-09-01T13:10:56.467000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 6,
+  "date_start": "2024-09-01T13:10:58.509000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 6,
+  "date_start": "2024-09-01T13:10:59.233000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 6,
+  "date_start": "2024-09-01T13:11:01.033000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 6,
+  "date_start": "2024-09-01T13:11:02.495000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 22,
+  "lap_number": 6,
+  "date_start": "2024-09-01T13:11:02.753000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 6,
+  "date_start": "2024-09-01T13:11:03.033000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 7,
+  "date_start": "2024-09-01T13:12:06.862000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 7,
+  "date_start": "2024-09-01T13:12:07.753000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 7,
-  "date_start": "2024-09-01T13:12:09.003000+00:00",
-  "duration_sector_1": 27.587,
-  "duration_sector_2": 28.963,
-  "duration_sector_3": 27.981,
-  "i1_speed": null,
-  "i2_speed": 320,
-  "is_pit_out_lap": false,
-  "lap_duration": 84.531,
-  "segments_sector_1": [
-   null,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2049,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2049,
-   2049,
-   2049,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "st_speed": 323
+  "date_start": "2024-09-01T13:12:09.003000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 7,
+  "date_start": "2024-09-01T13:12:10.077000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 7,
+  "date_start": "2024-09-01T13:12:11.642000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 7,
+  "date_start": "2024-09-01T13:12:13.165000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 7,
+  "date_start": "2024-09-01T13:12:14.498000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 7,
+  "date_start": "2024-09-01T13:12:15.093000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 7,
+  "date_start": "2024-09-01T13:12:18.598000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 7,
+  "date_start": "2024-09-01T13:12:19.378000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 7,
+  "date_start": "2024-09-01T13:12:20.437000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 7,
+  "date_start": "2024-09-01T13:12:21.022000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 7,
+  "date_start": "2024-09-01T13:12:21.875000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 7,
+  "date_start": "2024-09-01T13:12:22.121000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 7,
+  "date_start": "2024-09-01T13:12:24.706000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 7,
+  "date_start": "2024-09-01T13:12:24.765000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 7,
+  "date_start": "2024-09-01T13:12:27.648000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 7,
+  "date_start": "2024-09-01T13:12:28.693000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 22,
+  "lap_number": 7,
+  "date_start": "2024-09-01T13:12:31.185000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 7,
+  "date_start": "2024-09-01T13:13:02.814000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 8,
+  "date_start": "2024-09-01T13:13:31.185000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 8,
+  "date_start": "2024-09-01T13:13:32.169000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 8,
-  "date_start": "2024-09-01T13:13:33.583000+00:00",
-  "duration_sector_1": 27.651,
-  "duration_sector_2": 28.986,
-  "duration_sector_3": 28.037,
-  "i1_speed": 313,
-  "i2_speed": 318,
-  "is_pit_out_lap": false,
-  "lap_duration": 84.674,
-  "segments_sector_1": [
-   null,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2049,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2049,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "st_speed": 322
+  "date_start": "2024-09-01T13:13:33.583000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 8,
+  "date_start": "2024-09-01T13:13:34.681000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 8,
+  "date_start": "2024-09-01T13:13:36.796000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 8,
+  "date_start": "2024-09-01T13:13:38.269000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 8,
+  "date_start": "2024-09-01T13:13:39.543000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 8,
+  "date_start": "2024-09-01T13:13:40.469000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 8,
+  "date_start": "2024-09-01T13:13:44.696000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 8,
+  "date_start": "2024-09-01T13:13:45.449000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 8,
+  "date_start": "2024-09-01T13:13:46.018000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 8,
+  "date_start": "2024-09-01T13:13:46.805000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 8,
+  "date_start": "2024-09-01T13:13:47.607000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 8,
+  "date_start": "2024-09-01T13:13:48.177000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 8,
+  "date_start": "2024-09-01T13:13:50.899000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 8,
+  "date_start": "2024-09-01T13:13:51.912000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 8,
+  "date_start": "2024-09-01T13:13:53.889000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 8,
+  "date_start": "2024-09-01T13:13:55.109000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 22,
+  "lap_number": 8,
+  "date_start": "2024-09-01T13:14:11.489000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 8,
+  "date_start": "2024-09-01T13:14:28.626000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 9,
+  "date_start": "2024-09-01T13:14:55.804000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 9,
+  "date_start": "2024-09-01T13:14:56.660000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 9,
-  "date_start": "2024-09-01T13:14:58.242000+00:00",
-  "duration_sector_1": 27.658,
-  "duration_sector_2": 28.998,
-  "duration_sector_3": 28.008,
-  "i1_speed": 312,
-  "i2_speed": 317,
-  "is_pit_out_lap": false,
-  "lap_duration": 84.664,
-  "segments_sector_1": [
-   null,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2048,
-   2049,
-   2049,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2049,
-   2048,
-   2049,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "st_speed": 327
+  "date_start": "2024-09-01T13:14:58.242000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 9,
+  "date_start": "2024-09-01T13:14:59.588000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 9,
+  "date_start": "2024-09-01T13:15:01.714000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 9,
+  "date_start": "2024-09-01T13:15:03.184000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 9,
+  "date_start": "2024-09-01T13:15:04.689000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 9,
+  "date_start": "2024-09-01T13:15:05.728000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 9,
+  "date_start": "2024-09-01T13:15:10.595000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 9,
+  "date_start": "2024-09-01T13:15:11.051000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 9,
+  "date_start": "2024-09-01T13:15:12.070000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 9,
+  "date_start": "2024-09-01T13:15:12.817000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 9,
+  "date_start": "2024-09-01T13:15:14.202000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 9,
+  "date_start": "2024-09-01T13:15:14.221000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 9,
+  "date_start": "2024-09-01T13:15:16.769000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 9,
+  "date_start": "2024-09-01T13:15:18.213000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 9,
+  "date_start": "2024-09-01T13:15:20.220000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 9,
+  "date_start": "2024-09-01T13:15:21.538000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 9,
+  "date_start": "2024-09-01T13:15:53.949000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 10,
+  "date_start": "2024-09-01T13:16:20.177000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 10,
+  "date_start": "2024-09-01T13:16:21.155000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 10,
-  "date_start": "2024-09-01T13:16:22.886000+00:00",
-  "duration_sector_1": 27.54,
-  "duration_sector_2": 28.898,
-  "duration_sector_3": 27.953,
-  "i1_speed": 311,
-  "i2_speed": 318,
-  "is_pit_out_lap": false,
-  "lap_duration": 84.391,
-  "segments_sector_1": [
-   null,
-   2048,
-   2049,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2048,
-   2049,
-   2049,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2049,
-   2048
-  ],
-  "st_speed": 325
+  "date_start": "2024-09-01T13:16:22.886000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 10,
+  "date_start": "2024-09-01T13:16:24.422000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 10,
+  "date_start": "2024-09-01T13:16:26.672000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 10,
+  "date_start": "2024-09-01T13:16:28.212000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 10,
+  "date_start": "2024-09-01T13:16:29.846000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 10,
+  "date_start": "2024-09-01T13:16:30.693000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 10,
+  "date_start": "2024-09-01T13:16:36.276000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 10,
+  "date_start": "2024-09-01T13:16:37.034000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 10,
+  "date_start": "2024-09-01T13:16:37.822000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 10,
+  "date_start": "2024-09-01T13:16:38.618000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 10,
+  "date_start": "2024-09-01T13:16:39.482000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 10,
+  "date_start": "2024-09-01T13:16:41.201000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 10,
+  "date_start": "2024-09-01T13:16:42.750000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 10,
+  "date_start": "2024-09-01T13:16:44.500000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 10,
+  "date_start": "2024-09-01T13:16:46.285000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 10,
+  "date_start": "2024-09-01T13:16:47.849000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 10,
+  "date_start": "2024-09-01T13:17:19.215000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 11,
+  "date_start": "2024-09-01T13:17:44.358000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 11,
+  "date_start": "2024-09-01T13:17:45.559000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 11,
-  "date_start": "2024-09-01T13:17:47.266000+00:00",
-  "duration_sector_1": 27.574,
-  "duration_sector_2": 28.908,
-  "duration_sector_3": 27.966,
-  "i1_speed": 314,
-  "i2_speed": 317,
-  "is_pit_out_lap": false,
-  "lap_duration": 84.448,
-  "segments_sector_1": [
-   null,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2048,
-   2049,
-   2049,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2049,
-   2049,
-   2049,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "st_speed": 326
+  "date_start": "2024-09-01T13:17:47.266000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 11,
+  "date_start": "2024-09-01T13:17:49.020000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 11,
+  "date_start": "2024-09-01T13:17:51.651000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 11,
+  "date_start": "2024-09-01T13:17:53.172000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 11,
+  "date_start": "2024-09-01T13:17:55.407000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 11,
+  "date_start": "2024-09-01T13:17:55.558000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 11,
+  "date_start": "2024-09-01T13:18:02.029000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 11,
+  "date_start": "2024-09-01T13:18:02.931000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 11,
+  "date_start": "2024-09-01T13:18:04.012000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 11,
+  "date_start": "2024-09-01T13:18:04.430000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 11,
+  "date_start": "2024-09-01T13:18:05.615000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 11,
+  "date_start": "2024-09-01T13:18:08.873000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 11,
+  "date_start": "2024-09-01T13:18:10.698000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 11,
+  "date_start": "2024-09-01T13:18:12.369000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 11,
+  "date_start": "2024-09-01T13:18:12.738000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 11,
+  "date_start": "2024-09-01T13:18:14.010000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 11,
+  "date_start": "2024-09-01T13:18:44.407000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 12,
+  "date_start": "2024-09-01T13:19:08.484000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 12,
+  "date_start": "2024-09-01T13:19:10.276000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 12,
-  "date_start": "2024-09-01T13:19:11.736000+00:00",
-  "duration_sector_1": 27.666,
-  "duration_sector_2": 28.925,
-  "duration_sector_3": 28.064,
-  "i1_speed": null,
-  "i2_speed": 317,
-  "is_pit_out_lap": false,
-  "lap_duration": 84.655,
-  "segments_sector_1": [
-   null,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "st_speed": 325
+  "date_start": "2024-09-01T13:19:11.736000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 12,
+  "date_start": "2024-09-01T13:19:14.198000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 12,
+  "date_start": "2024-09-01T13:19:16.514000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 12,
+  "date_start": "2024-09-01T13:19:18.090000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 12,
+  "date_start": "2024-09-01T13:19:20.257000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 12,
+  "date_start": "2024-09-01T13:19:26.487000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 12,
+  "date_start": "2024-09-01T13:19:27.771000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 12,
+  "date_start": "2024-09-01T13:19:28.663000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 12,
+  "date_start": "2024-09-01T13:19:30.254000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 12,
+  "date_start": "2024-09-01T13:19:31.867000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 12,
+  "date_start": "2024-09-01T13:19:34.609000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 12,
+  "date_start": "2024-09-01T13:19:35.934000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 12,
+  "date_start": "2024-09-01T13:19:37.366000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 12,
+  "date_start": "2024-09-01T13:19:38.895000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 12,
+  "date_start": "2024-09-01T13:19:40.426000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 12,
+  "date_start": "2024-09-01T13:19:58.475000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 12,
+  "date_start": "2024-09-01T13:20:09.768000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 13,
+  "date_start": "2024-09-01T13:20:33.336000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 13,
+  "date_start": "2024-09-01T13:20:35.346000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 13,
-  "date_start": "2024-09-01T13:20:36.315000+00:00",
-  "duration_sector_1": 27.854,
-  "duration_sector_2": 29.182,
-  "duration_sector_3": 28.323,
-  "i1_speed": 315,
-  "i2_speed": 319,
-  "is_pit_out_lap": false,
-  "lap_duration": 85.359,
-  "segments_sector_1": [
-   null,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_2": [
-   2049,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "st_speed": 324
+  "date_start": "2024-09-01T13:20:36.315000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 13,
+  "date_start": "2024-09-01T13:20:39.447000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 13,
+  "date_start": "2024-09-01T13:20:41.562000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 13,
+  "date_start": "2024-09-01T13:20:43.109000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 13,
+  "date_start": "2024-09-01T13:20:45.009000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 13,
+  "date_start": "2024-09-01T13:20:53.144000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 13,
+  "date_start": "2024-09-01T13:20:56.502000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 13,
+  "date_start": "2024-09-01T13:20:57.782000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 13,
+  "date_start": "2024-09-01T13:20:58.259000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 13,
+  "date_start": "2024-09-01T13:21:00.586000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 13,
+  "date_start": "2024-09-01T13:21:03.843000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 13,
+  "date_start": "2024-09-01T13:21:05.022000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 13,
+  "date_start": "2024-09-01T13:21:06.659000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 13,
+  "date_start": "2024-09-01T13:21:20.010000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 13,
+  "date_start": "2024-09-01T13:21:23.475000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 13,
+  "date_start": "2024-09-01T13:21:28.197000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 13,
+  "date_start": "2024-09-01T13:21:34.850000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 14,
+  "date_start": "2024-09-01T13:21:57.856000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 14,
+  "date_start": "2024-09-01T13:22:00.856000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 14,
-  "date_start": "2024-09-01T13:22:01.730000+00:00",
-  "duration_sector_1": 27.752,
-  "duration_sector_2": 29.105,
-  "duration_sector_3": 32.56,
-  "i1_speed": 317,
-  "i2_speed": 328,
-  "is_pit_out_lap": false,
-  "lap_duration": 89.417,
-  "segments_sector_1": [
-   null,
-   2048,
-   2048,
-   2048,
-   2048,
-   2049
-  ],
-  "segments_sector_2": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2064
-  ],
-  "st_speed": 336
+  "date_start": "2024-09-01T13:22:01.730000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 14,
+  "date_start": "2024-09-01T13:22:04.772000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 14,
+  "date_start": "2024-09-01T13:22:06.796000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 14,
+  "date_start": "2024-09-01T13:22:08.143000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 14,
+  "date_start": "2024-09-01T13:22:10.039000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 14,
+  "date_start": "2024-09-01T13:22:18.636000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 14,
+  "date_start": "2024-09-01T13:22:22.808000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 14,
+  "date_start": "2024-09-01T13:22:23.987000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 14,
+  "date_start": "2024-09-01T13:22:26.696000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 14,
+  "date_start": "2024-09-01T13:22:30.250000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 14,
+  "date_start": "2024-09-01T13:22:31.400000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 14,
+  "date_start": "2024-09-01T13:22:33.535000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 14,
+  "date_start": "2024-09-01T13:22:44+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 14,
+  "date_start": "2024-09-01T13:22:44.523000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 14,
+  "date_start": "2024-09-01T13:22:48.394000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 14,
+  "date_start": "2024-09-01T13:22:54.296000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 14,
+  "date_start": "2024-09-01T13:22:59.825000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 15,
+  "date_start": "2024-09-01T13:23:23.031000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 15,
+  "date_start": "2024-09-01T13:23:26.425000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 15,
+  "date_start": "2024-09-01T13:23:29.967000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 15,
-  "date_start": "2024-09-01T13:23:31.096000+00:00",
-  "duration_sector_1": 47.124,
-  "duration_sector_2": 28.866,
-  "duration_sector_3": 27.85,
-  "i1_speed": 321,
-  "i2_speed": 310,
-  "is_pit_out_lap": true,
-  "lap_duration": 103.84,
-  "segments_sector_1": [
-   2064,
-   2064,
-   2048,
-   2049,
-   2049,
-   2049
-  ],
-  "segments_sector_2": [
-   2049,
-   2048,
-   2048,
-   2049,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2049,
-   2048,
-   2048,
-   2051,
-   2049,
-   2048,
-   2048
-  ],
-  "st_speed": 283
+  "date_start": "2024-09-01T13:23:31.096000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 15,
+  "date_start": "2024-09-01T13:23:32.589000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 15,
+  "date_start": "2024-09-01T13:23:33.337000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 15,
+  "date_start": "2024-09-01T13:23:35.266000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 15,
+  "date_start": "2024-09-01T13:23:44.824000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 15,
+  "date_start": "2024-09-01T13:23:50.215000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 15,
+  "date_start": "2024-09-01T13:23:52.509000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 15,
+  "date_start": "2024-09-01T13:23:52.743000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 15,
+  "date_start": "2024-09-01T13:23:57.136000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 15,
+  "date_start": "2024-09-01T13:23:57.946000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 15,
+  "date_start": "2024-09-01T13:24:00.621000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 15,
+  "date_start": "2024-09-01T13:24:08.887000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 15,
+  "date_start": "2024-09-01T13:24:09.770000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 15,
+  "date_start": "2024-09-01T13:24:13.627000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 15,
+  "date_start": "2024-09-01T13:24:20.134000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 15,
+  "date_start": "2024-09-01T13:24:24.879000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 16,
+  "date_start": "2024-09-01T13:24:48.026000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 16,
+  "date_start": "2024-09-01T13:24:55.196000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 16,
+  "date_start": "2024-09-01T13:24:56.510000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 16,
+  "date_start": "2024-09-01T13:24:58.957000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 16,
+  "date_start": "2024-09-01T13:25:00.677000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 16,
+  "date_start": "2024-09-01T13:25:03.080000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 16,
+  "date_start": "2024-09-01T13:25:11.293000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 16,
-  "date_start": "2024-09-01T13:25:14.973000+00:00",
-  "duration_sector_1": 27.403,
-  "duration_sector_2": 28.918,
-  "duration_sector_3": 27.833,
-  "i1_speed": 310,
-  "i2_speed": 313,
-  "is_pit_out_lap": false,
-  "lap_duration": 84.154,
-  "segments_sector_1": [
-   2048,
-   2048,
-   2048,
-   2051,
-   2048,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2048,
-   2049,
-   2048,
-   2048,
-   2049,
-   2048
-  ],
-  "st_speed": 320
+  "date_start": "2024-09-01T13:25:14.973000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 16,
+  "date_start": "2024-09-01T13:25:16.968000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 16,
+  "date_start": "2024-09-01T13:25:19.685000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 16,
+  "date_start": "2024-09-01T13:25:23.780000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 16,
+  "date_start": "2024-09-01T13:25:24.663000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 16,
+  "date_start": "2024-09-01T13:25:32.661000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 16,
+  "date_start": "2024-09-01T13:25:33.567000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 16,
+  "date_start": "2024-09-01T13:25:34.449000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 16,
+  "date_start": "2024-09-01T13:25:39+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 16,
+  "date_start": "2024-09-01T13:25:39.876000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 16,
+  "date_start": "2024-09-01T13:25:45.685000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 16,
+  "date_start": "2024-09-01T13:25:50.764000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 17,
+  "date_start": "2024-09-01T13:26:18.115000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 17,
+  "date_start": "2024-09-01T13:26:20.543000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 17,
+  "date_start": "2024-09-01T13:26:24.271000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 17,
+  "date_start": "2024-09-01T13:26:26.159000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 17,
+  "date_start": "2024-09-01T13:26:37.611000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 17,
-  "date_start": "2024-09-01T13:26:39.070000+00:00",
-  "duration_sector_1": 27.663,
-  "duration_sector_2": 29.214,
-  "duration_sector_3": 28.708,
-  "i1_speed": 313,
-  "i2_speed": 318,
-  "is_pit_out_lap": false,
-  "lap_duration": 85.585,
-  "segments_sector_1": [
-   null,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2051,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2048,
-   2049,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "st_speed": 315
+  "date_start": "2024-09-01T13:26:39.070000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 17,
+  "date_start": "2024-09-01T13:26:41.473000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 17,
+  "date_start": "2024-09-01T13:26:43.659000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 17,
+  "date_start": "2024-09-01T13:26:46.146000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 17,
+  "date_start": "2024-09-01T13:26:48.685000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 17,
+  "date_start": "2024-09-01T13:26:51.290000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 17,
+  "date_start": "2024-09-01T13:26:55.102000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 17,
+  "date_start": "2024-09-01T13:26:58.224000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 17,
+  "date_start": "2024-09-01T13:26:58.999000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 17,
+  "date_start": "2024-09-01T13:27:04.485000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 17,
+  "date_start": "2024-09-01T13:27:05.412000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 17,
+  "date_start": "2024-09-01T13:27:11.041000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 17,
+  "date_start": "2024-09-01T13:27:15.625000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 17,
+  "date_start": "2024-09-01T13:27:21.954000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 18,
+  "date_start": "2024-09-01T13:27:45.879000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 18,
+  "date_start": "2024-09-01T13:27:49.680000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 18,
+  "date_start": "2024-09-01T13:27:51.563000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 18,
+  "date_start": "2024-09-01T13:28:02.325000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 18,
-  "date_start": "2024-09-01T13:28:04.714000+00:00",
-  "duration_sector_1": 27.388,
-  "duration_sector_2": 28.784,
-  "duration_sector_3": 27.748,
-  "i1_speed": 314,
-  "i2_speed": 319,
-  "is_pit_out_lap": false,
-  "lap_duration": 83.92,
-  "segments_sector_1": [
-   null,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2049,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2049,
-   2048,
-   2048,
-   2049,
-   2051,
-   2049,
-   2049
-  ],
-  "st_speed": 323
+  "date_start": "2024-09-01T13:28:04.714000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 18,
+  "date_start": "2024-09-01T13:28:05.665000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 18,
+  "date_start": "2024-09-01T13:28:09.190000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 18,
+  "date_start": "2024-09-01T13:28:09.603000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 18,
+  "date_start": "2024-09-01T13:28:12.845000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 18,
+  "date_start": "2024-09-01T13:28:13.781000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 18,
+  "date_start": "2024-09-01T13:28:17.777000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 18,
+  "date_start": "2024-09-01T13:28:22.906000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 18,
+  "date_start": "2024-09-01T13:28:23.670000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 18,
+  "date_start": "2024-09-01T13:28:29.721000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 18,
+  "date_start": "2024-09-01T13:28:30.195000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 18,
+  "date_start": "2024-09-01T13:28:36.057000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 18,
+  "date_start": "2024-09-01T13:28:41.349000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 18,
+  "date_start": "2024-09-01T13:28:41.899000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 18,
+  "date_start": "2024-09-01T13:28:46.942000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 19,
+  "date_start": "2024-09-01T13:29:11.738000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 19,
+  "date_start": "2024-09-01T13:29:15.265000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 19,
+  "date_start": "2024-09-01T13:29:17.086000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 19,
+  "date_start": "2024-09-01T13:29:26.404000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 19,
-  "date_start": "2024-09-01T13:29:28.501000+00:00",
-  "duration_sector_1": 27.493,
-  "duration_sector_2": 28.937,
-  "duration_sector_3": 27.722,
-  "i1_speed": 313,
-  "i2_speed": 316,
-  "is_pit_out_lap": false,
-  "lap_duration": 84.152,
-  "segments_sector_1": [
-   null,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2049,
-   2048,
-   2048,
-   2048,
-   2049,
-   2049,
-   2049
-  ],
-  "st_speed": 324
+  "date_start": "2024-09-01T13:29:28.501000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 19,
+  "date_start": "2024-09-01T13:29:29.577000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 19,
+  "date_start": "2024-09-01T13:29:35.871000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 19,
+  "date_start": "2024-09-01T13:29:38.256000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 19,
+  "date_start": "2024-09-01T13:29:40.259000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 19,
+  "date_start": "2024-09-01T13:29:44.003000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 19,
+  "date_start": "2024-09-01T13:29:47.267000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 19,
+  "date_start": "2024-09-01T13:29:48.532000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 19,
+  "date_start": "2024-09-01T13:29:55.247000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 19,
+  "date_start": "2024-09-01T13:29:55.890000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 19,
+  "date_start": "2024-09-01T13:29:56.779000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 19,
+  "date_start": "2024-09-01T13:30:01.164000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 19,
+  "date_start": "2024-09-01T13:30:05.954000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 19,
+  "date_start": "2024-09-01T13:30:07.310000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 19,
+  "date_start": "2024-09-01T13:30:12.221000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 20,
+  "date_start": "2024-09-01T13:30:40.703000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 20,
+  "date_start": "2024-09-01T13:30:42.070000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 20,
+  "date_start": "2024-09-01T13:30:42.719000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 20,
+  "date_start": "2024-09-01T13:30:50.941000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 20,
-  "date_start": "2024-09-01T13:30:52.803000+00:00",
-  "duration_sector_1": 27.463,
-  "duration_sector_2": 28.773,
-  "duration_sector_3": 27.646,
-  "i1_speed": 314,
-  "i2_speed": 318,
-  "is_pit_out_lap": false,
-  "lap_duration": 83.882,
-  "segments_sector_1": [
-   null,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2048,
-   2049,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2051,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "st_speed": 322
+  "date_start": "2024-09-01T13:30:52.803000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 20,
+  "date_start": "2024-09-01T13:30:53.769000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 20,
+  "date_start": "2024-09-01T13:31:02.063000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 20,
+  "date_start": "2024-09-01T13:31:02.935000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 20,
+  "date_start": "2024-09-01T13:31:10.442000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 20,
+  "date_start": "2024-09-01T13:31:11.556000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 20,
+  "date_start": "2024-09-01T13:31:12.019000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 20,
+  "date_start": "2024-09-01T13:31:13.809000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 20,
+  "date_start": "2024-09-01T13:31:20.382000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 20,
+  "date_start": "2024-09-01T13:31:21.388000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 20,
+  "date_start": "2024-09-01T13:31:21.787000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 20,
+  "date_start": "2024-09-01T13:31:25.976000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 20,
+  "date_start": "2024-09-01T13:31:30.754000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 20,
+  "date_start": "2024-09-01T13:31:32.760000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 20,
+  "date_start": "2024-09-01T13:31:37.925000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 21,
+  "date_start": "2024-09-01T13:32:06.313000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 21,
+  "date_start": "2024-09-01T13:32:08.813000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 21,
+  "date_start": "2024-09-01T13:32:14.902000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 21,
-  "date_start": "2024-09-01T13:32:16.670000+00:00",
-  "duration_sector_1": 27.42,
-  "duration_sector_2": 28.634,
-  "duration_sector_3": 27.699,
-  "i1_speed": 315,
-  "i2_speed": 318,
-  "is_pit_out_lap": false,
-  "lap_duration": 83.753,
-  "segments_sector_1": [
-   null,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2048,
-   2048,
-   2049,
-   2049,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2051,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "st_speed": 320
+  "date_start": "2024-09-01T13:32:16.670000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 21,
+  "date_start": "2024-09-01T13:32:17.596000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 21,
+  "date_start": "2024-09-01T13:32:26.874000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 21,
+  "date_start": "2024-09-01T13:32:27.571000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 21,
+  "date_start": "2024-09-01T13:32:29.399000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 21,
+  "date_start": "2024-09-01T13:32:37.303000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 21,
+  "date_start": "2024-09-01T13:32:37.510000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 21,
+  "date_start": "2024-09-01T13:32:39.452000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 21,
+  "date_start": "2024-09-01T13:32:45.832000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 21,
+  "date_start": "2024-09-01T13:32:46.631000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 21,
+  "date_start": "2024-09-01T13:32:46.920000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 21,
+  "date_start": "2024-09-01T13:32:50.700000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 21,
+  "date_start": "2024-09-01T13:32:55.889000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 21,
+  "date_start": "2024-09-01T13:32:57.282000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 21,
+  "date_start": "2024-09-01T13:32:58.817000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 21,
+  "date_start": "2024-09-01T13:33:03.534000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 22,
+  "date_start": "2024-09-01T13:33:31.606000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 22,
+  "date_start": "2024-09-01T13:33:34.769000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 22,
+  "date_start": "2024-09-01T13:33:38.898000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 22,
-  "date_start": "2024-09-01T13:33:40.507000+00:00",
-  "duration_sector_1": 27.332,
-  "duration_sector_2": 28.669,
-  "duration_sector_3": 27.651,
-  "i1_speed": null,
-  "i2_speed": 319,
-  "is_pit_out_lap": false,
-  "lap_duration": 83.652,
-  "segments_sector_1": [
-   null,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2048,
-   2048,
-   2049,
-   2049,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2048,
-   2048,
-   2049,
-   2048,
-   2048,
-   2048,
-   2049
-  ],
-  "st_speed": 326
+  "date_start": "2024-09-01T13:33:40.507000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 22,
+  "date_start": "2024-09-01T13:33:41.593000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 22,
+  "date_start": "2024-09-01T13:33:51.375000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 22,
+  "date_start": "2024-09-01T13:33:52.576000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 22,
+  "date_start": "2024-09-01T13:33:55.903000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 22,
+  "date_start": "2024-09-01T13:34:02.176000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 22,
+  "date_start": "2024-09-01T13:34:04.692000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 22,
+  "date_start": "2024-09-01T13:34:04.786000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 22,
+  "date_start": "2024-09-01T13:34:10.403000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 22,
+  "date_start": "2024-09-01T13:34:11.293000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 22,
+  "date_start": "2024-09-01T13:34:11.839000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 22,
+  "date_start": "2024-09-01T13:34:15.776000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 22,
+  "date_start": "2024-09-01T13:34:20.734000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 22,
+  "date_start": "2024-09-01T13:34:22.085000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 22,
+  "date_start": "2024-09-01T13:34:24.536000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 22,
+  "date_start": "2024-09-01T13:34:29.337000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 23,
+  "date_start": "2024-09-01T13:35:00.437000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 23,
+  "date_start": "2024-09-01T13:35:01.307000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 23,
+  "date_start": "2024-09-01T13:35:02.588000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 23,
-  "date_start": "2024-09-01T13:35:04.031000+00:00",
-  "duration_sector_1": 27.324,
-  "duration_sector_2": 28.537,
-  "duration_sector_3": 27.72,
-  "i1_speed": 318,
-  "i2_speed": 318,
-  "is_pit_out_lap": false,
-  "lap_duration": 83.581,
-  "segments_sector_1": [
-   null,
-   2048,
-   2048,
-   2048,
-   2049,
-   2049
-  ],
-  "segments_sector_2": [
-   2048,
-   2049,
-   2049,
-   2049,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2051,
-   2049,
-   2048,
-   2048,
-   2048,
-   2049,
-   2048
-  ],
-  "st_speed": 328
+  "date_start": "2024-09-01T13:35:04.031000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 23,
+  "date_start": "2024-09-01T13:35:05.273000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 23,
+  "date_start": "2024-09-01T13:35:15.560000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 23,
+  "date_start": "2024-09-01T13:35:17.145000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 23,
+  "date_start": "2024-09-01T13:35:22.092000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 23,
+  "date_start": "2024-09-01T13:35:26.939000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 23,
+  "date_start": "2024-09-01T13:35:30.195000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 23,
+  "date_start": "2024-09-01T13:35:31.966000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 23,
+  "date_start": "2024-09-01T13:35:35.562000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 23,
+  "date_start": "2024-09-01T13:35:36.369000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 23,
+  "date_start": "2024-09-01T13:35:36.871000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 23,
+  "date_start": "2024-09-01T13:35:40.908000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 23,
+  "date_start": "2024-09-01T13:35:45.578000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 23,
+  "date_start": "2024-09-01T13:35:46.819000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 23,
+  "date_start": "2024-09-01T13:35:50.131000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 23,
+  "date_start": "2024-09-01T13:35:55.154000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 24,
+  "date_start": "2024-09-01T13:36:26.138000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 24,
-  "date_start": "2024-09-01T13:36:27.693000+00:00",
-  "duration_sector_1": 27.359,
-  "duration_sector_2": 28.596,
-  "duration_sector_3": 27.646,
-  "i1_speed": 316,
-  "i2_speed": 318,
-  "is_pit_out_lap": false,
-  "lap_duration": 83.601,
-  "segments_sector_1": [
-   null,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2049,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2049,
-   2048,
-   2048,
-   2048,
-   2048,
-   2049,
-   2049,
-   2048
-  ],
-  "st_speed": 331
+  "date_start": "2024-09-01T13:36:27.693000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 24,
+  "date_start": "2024-09-01T13:36:29.098000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 24,
+  "date_start": "2024-09-01T13:36:30.349000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 24,
+  "date_start": "2024-09-01T13:36:40.180000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 24,
+  "date_start": "2024-09-01T13:36:41.274000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 24,
+  "date_start": "2024-09-01T13:36:48.264000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 24,
+  "date_start": "2024-09-01T13:36:49.216000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 24,
+  "date_start": "2024-09-01T13:36:51.525000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 24,
+  "date_start": "2024-09-01T13:36:55.329000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 24,
+  "date_start": "2024-09-01T13:36:58.989000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 24,
+  "date_start": "2024-09-01T13:37:00.665000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 24,
+  "date_start": "2024-09-01T13:37:01.966000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 24,
+  "date_start": "2024-09-01T13:37:02.497000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 24,
+  "date_start": "2024-09-01T13:37:05.653000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 24,
+  "date_start": "2024-09-01T13:37:10.189000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 24,
+  "date_start": "2024-09-01T13:37:11.430000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 24,
+  "date_start": "2024-09-01T13:37:15.780000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 24,
+  "date_start": "2024-09-01T13:37:21.249000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 25,
+  "date_start": "2024-09-01T13:37:49.360000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 25,
-  "date_start": "2024-09-01T13:37:51.241000+00:00",
-  "duration_sector_1": 27.47,
-  "duration_sector_2": 28.41,
-  "duration_sector_3": 27.441,
-  "i1_speed": 315,
-  "i2_speed": 319,
-  "is_pit_out_lap": false,
-  "lap_duration": 83.321,
-  "segments_sector_1": [
-   null,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2049,
-   2049,
-   2049,
-   2049,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2049,
-   2049,
-   2048,
-   2048,
-   2049,
-   2049,
-   2048,
-   2048
-  ],
-  "st_speed": 324
+  "date_start": "2024-09-01T13:37:51.241000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 25,
+  "date_start": "2024-09-01T13:37:52.818000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 25,
+  "date_start": "2024-09-01T13:38:03.737000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 25,
+  "date_start": "2024-09-01T13:38:05.063000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 25,
+  "date_start": "2024-09-01T13:38:12.597000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 25,
+  "date_start": "2024-09-01T13:38:15.091000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 25,
+  "date_start": "2024-09-01T13:38:15.339000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 25,
+  "date_start": "2024-09-01T13:38:16.105000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 25,
+  "date_start": "2024-09-01T13:38:19.931000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 25,
+  "date_start": "2024-09-01T13:38:25.486000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 25,
+  "date_start": "2024-09-01T13:38:25.800000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 25,
+  "date_start": "2024-09-01T13:38:27.049000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 25,
+  "date_start": "2024-09-01T13:38:28.443000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 25,
+  "date_start": "2024-09-01T13:38:30.653000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 25,
+  "date_start": "2024-09-01T13:38:34.840000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 25,
+  "date_start": "2024-09-01T13:38:36.196000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 25,
+  "date_start": "2024-09-01T13:38:41.284000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 25,
+  "date_start": "2024-09-01T13:38:47.358000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 26,
+  "date_start": "2024-09-01T13:39:12.740000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 26,
-  "date_start": "2024-09-01T13:39:14.561000+00:00",
-  "duration_sector_1": 27.353,
-  "duration_sector_2": 28.529,
-  "duration_sector_3": 27.587,
-  "i1_speed": 313,
-  "i2_speed": 317,
-  "is_pit_out_lap": false,
-  "lap_duration": 83.469,
-  "segments_sector_1": [
-   null,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2048,
-   2049,
-   2049,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "st_speed": null
+  "date_start": "2024-09-01T13:39:14.561000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 26,
+  "date_start": "2024-09-01T13:39:16.466000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 26,
+  "date_start": "2024-09-01T13:39:27.576000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 26,
+  "date_start": "2024-09-01T13:39:28.937000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 26,
+  "date_start": "2024-09-01T13:39:36.462000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 26,
+  "date_start": "2024-09-01T13:39:39.441000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 26,
+  "date_start": "2024-09-01T13:39:41.272000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 26,
+  "date_start": "2024-09-01T13:39:42.661000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 26,
+  "date_start": "2024-09-01T13:39:44.388000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 26,
+  "date_start": "2024-09-01T13:39:50.452000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 26,
+  "date_start": "2024-09-01T13:39:52.377000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 26,
+  "date_start": "2024-09-01T13:39:52.564000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 26,
+  "date_start": "2024-09-01T13:39:54.363000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 26,
+  "date_start": "2024-09-01T13:39:55.761000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 26,
+  "date_start": "2024-09-01T13:39:59.830000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 26,
+  "date_start": "2024-09-01T13:40:00.937000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 26,
+  "date_start": "2024-09-01T13:40:07.098000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 26,
+  "date_start": "2024-09-01T13:40:12.847000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 27,
+  "date_start": "2024-09-01T13:40:35.794000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 27,
-  "date_start": "2024-09-01T13:40:38.027000+00:00",
-  "duration_sector_1": 27.43,
-  "duration_sector_2": 28.352,
-  "duration_sector_3": 27.485,
-  "i1_speed": 314,
-  "i2_speed": 317,
-  "is_pit_out_lap": false,
-  "lap_duration": 83.267,
-  "segments_sector_1": [
-   null,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2048,
-   2048,
-   2049,
-   2049,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2049,
-   2049,
-   2049,
-   2049
-  ],
-  "st_speed": 325
+  "date_start": "2024-09-01T13:40:38.027000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 27,
+  "date_start": "2024-09-01T13:40:39.849000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 27,
+  "date_start": "2024-09-01T13:40:51.018000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 27,
+  "date_start": "2024-09-01T13:40:52.595000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 27,
+  "date_start": "2024-09-01T13:41:00.050000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 27,
+  "date_start": "2024-09-01T13:41:03.471000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 27,
+  "date_start": "2024-09-01T13:41:04.886000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 27,
+  "date_start": "2024-09-01T13:41:09.007000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 27,
+  "date_start": "2024-09-01T13:41:09.300000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 27,
+  "date_start": "2024-09-01T13:41:15.532000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 27,
+  "date_start": "2024-09-01T13:41:17.695000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 27,
+  "date_start": "2024-09-01T13:41:19.196000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 27,
+  "date_start": "2024-09-01T13:41:20.120000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 27,
+  "date_start": "2024-09-01T13:41:20.603000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 27,
+  "date_start": "2024-09-01T13:41:24.513000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 27,
+  "date_start": "2024-09-01T13:41:25.469000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 27,
+  "date_start": "2024-09-01T13:41:32.516000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 27,
+  "date_start": "2024-09-01T13:41:38.441000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 28,
+  "date_start": "2024-09-01T13:41:58.932000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 28,
-  "date_start": "2024-09-01T13:42:01.264000+00:00",
-  "duration_sector_1": 27.412,
-  "duration_sector_2": 28.243,
-  "duration_sector_3": 27.412,
-  "i1_speed": 317,
-  "i2_speed": 320,
-  "is_pit_out_lap": false,
-  "lap_duration": 83.067,
-  "segments_sector_1": [
-   null,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_2": [
-   2049,
-   2048,
-   2049,
-   2049,
-   2049,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2049,
-   2048,
-   2048,
-   2049,
-   2049,
-   2048,
-   2048,
-   2048
-  ],
-  "st_speed": 323
+  "date_start": "2024-09-01T13:42:01.264000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 28,
+  "date_start": "2024-09-01T13:42:03.253000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 28,
+  "date_start": "2024-09-01T13:42:14.502000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 28,
+  "date_start": "2024-09-01T13:42:16.116000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 28,
+  "date_start": "2024-09-01T13:42:23.660000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 28,
+  "date_start": "2024-09-01T13:42:27.236000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 28,
+  "date_start": "2024-09-01T13:42:28.675000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 28,
+  "date_start": "2024-09-01T13:42:34.220000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 28,
+  "date_start": "2024-09-01T13:42:35.679000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 28,
+  "date_start": "2024-09-01T13:42:40.504000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 28,
+  "date_start": "2024-09-01T13:42:42.362000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 28,
+  "date_start": "2024-09-01T13:42:45.620000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 28,
+  "date_start": "2024-09-01T13:42:46.128000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 28,
+  "date_start": "2024-09-01T13:42:47.336000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 28,
+  "date_start": "2024-09-01T13:42:48.887000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 28,
+  "date_start": "2024-09-01T13:42:49.841000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 28,
+  "date_start": "2024-09-01T13:42:58.191000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 28,
+  "date_start": "2024-09-01T13:43:04.150000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 29,
+  "date_start": "2024-09-01T13:43:22.150000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 29,
-  "date_start": "2024-09-01T13:43:24.532000+00:00",
-  "duration_sector_1": 27.399,
-  "duration_sector_2": 28.366,
-  "duration_sector_3": 27.535,
-  "i1_speed": 318,
-  "i2_speed": 319,
-  "is_pit_out_lap": false,
-  "lap_duration": 83.3,
-  "segments_sector_1": [
-   null,
-   2048,
-   2048,
-   2048,
-   2048,
-   2049
-  ],
-  "segments_sector_2": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2048,
-   2048,
-   2049,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "st_speed": 325
+  "date_start": "2024-09-01T13:43:24.532000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 29,
+  "date_start": "2024-09-01T13:43:26.515000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 29,
+  "date_start": "2024-09-01T13:43:38.315000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 29,
+  "date_start": "2024-09-01T13:43:39.780000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 29,
+  "date_start": "2024-09-01T13:43:47.246000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 29,
+  "date_start": "2024-09-01T13:43:50.803000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 29,
+  "date_start": "2024-09-01T13:43:52.085000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 29,
+  "date_start": "2024-09-01T13:43:58.960000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 29,
+  "date_start": "2024-09-01T13:44:01.838000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 29,
+  "date_start": "2024-09-01T13:44:05.370000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 29,
+  "date_start": "2024-09-01T13:44:06.962000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 29,
+  "date_start": "2024-09-01T13:44:11.315000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 29,
+  "date_start": "2024-09-01T13:44:11.586000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 29,
+  "date_start": "2024-09-01T13:44:13.236000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 29,
+  "date_start": "2024-09-01T13:44:13.897000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 29,
+  "date_start": "2024-09-01T13:44:14.531000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 29,
+  "date_start": "2024-09-01T13:44:23.687000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 29,
+  "date_start": "2024-09-01T13:44:29.809000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 30,
+  "date_start": "2024-09-01T13:44:45.070000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 30,
-  "date_start": "2024-09-01T13:44:47.653000+00:00",
-  "duration_sector_1": 27.443,
-  "duration_sector_2": 28.601,
-  "duration_sector_3": 27.57,
-  "i1_speed": 314,
-  "i2_speed": 316,
-  "is_pit_out_lap": false,
-  "lap_duration": 83.614,
-  "segments_sector_1": [
-   null,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2049,
-   2049,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "st_speed": 323
+  "date_start": "2024-09-01T13:44:47.653000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 30,
+  "date_start": "2024-09-01T13:44:49.738000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 30,
+  "date_start": "2024-09-01T13:45:01.719000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 30,
+  "date_start": "2024-09-01T13:45:03.239000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 30,
+  "date_start": "2024-09-01T13:45:10.644000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 30,
+  "date_start": "2024-09-01T13:45:14.679000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 30,
+  "date_start": "2024-09-01T13:45:15.562000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 30,
+  "date_start": "2024-09-01T13:45:24.011000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 30,
+  "date_start": "2024-09-01T13:45:27.880000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 30,
+  "date_start": "2024-09-01T13:45:30.205000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 30,
+  "date_start": "2024-09-01T13:45:31.698000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 30,
+  "date_start": "2024-09-01T13:45:36.353000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 30,
+  "date_start": "2024-09-01T13:45:38.142000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 30,
+  "date_start": "2024-09-01T13:45:39.208000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 30,
+  "date_start": "2024-09-01T13:45:39.639000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 30,
+  "date_start": "2024-09-01T13:45:39.907000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 30,
+  "date_start": "2024-09-01T13:45:49.235000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 30,
+  "date_start": "2024-09-01T13:45:55.259000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 31,
+  "date_start": "2024-09-01T13:46:08.122000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 31,
-  "date_start": "2024-09-01T13:46:11.342000+00:00",
-  "duration_sector_1": 27.401,
-  "duration_sector_2": 30.08,
-  "duration_sector_3": 27.459,
-  "i1_speed": 316,
-  "i2_speed": 317,
-  "is_pit_out_lap": false,
-  "lap_duration": 84.94,
-  "segments_sector_1": [
-   null,
-   2048,
-   2048,
-   2048,
-   2049,
-   2048
-  ],
-  "segments_sector_2": [
-   2049,
-   null,
-   null,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2049,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "st_speed": null
+  "date_start": "2024-09-01T13:46:11.342000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 31,
+  "date_start": "2024-09-01T13:46:13.093000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 31,
+  "date_start": "2024-09-01T13:46:25.369000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 31,
+  "date_start": "2024-09-01T13:46:26.667000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 31,
+  "date_start": "2024-09-01T13:46:34.069000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 31,
+  "date_start": "2024-09-01T13:46:38.102000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 31,
+  "date_start": "2024-09-01T13:46:38.711000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 31,
+  "date_start": "2024-09-01T13:46:48.968000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 31,
+  "date_start": "2024-09-01T13:46:53.950000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 31,
+  "date_start": "2024-09-01T13:46:54.888000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 31,
+  "date_start": "2024-09-01T13:46:56.168000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 31,
+  "date_start": "2024-09-01T13:47:01.408000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 31,
+  "date_start": "2024-09-01T13:47:04.258000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 31,
+  "date_start": "2024-09-01T13:47:04.969000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 31,
+  "date_start": "2024-09-01T13:47:06.223000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 31,
+  "date_start": "2024-09-01T13:47:10.197000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 31,
+  "date_start": "2024-09-01T13:47:14.907000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 31,
+  "date_start": "2024-09-01T13:47:20.684000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 32,
+  "date_start": "2024-09-01T13:47:31.371000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 32,
-  "date_start": "2024-09-01T13:47:36.297000+00:00",
-  "duration_sector_1": 27.332,
-  "duration_sector_2": 28.335,
-  "duration_sector_3": 31.747,
-  "i1_speed": null,
-  "i2_speed": 320,
-  "is_pit_out_lap": false,
-  "lap_duration": 87.414,
-  "segments_sector_1": [
-   null,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2048,
-   2049,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2064
-  ],
-  "st_speed": 331
+  "date_start": "2024-09-01T13:47:36.297000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 32,
+  "date_start": "2024-09-01T13:47:37.075000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 32,
+  "date_start": "2024-09-01T13:47:48.705000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 32,
+  "date_start": "2024-09-01T13:47:50.077000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 32,
+  "date_start": "2024-09-01T13:47:57.609000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 32,
+  "date_start": "2024-09-01T13:48:03.178000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 32,
+  "date_start": "2024-09-01T13:48:04.088000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 32,
+  "date_start": "2024-09-01T13:48:14.224000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 32,
+  "date_start": "2024-09-01T13:48:20.117000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 32,
+  "date_start": "2024-09-01T13:48:20.542000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 32,
+  "date_start": "2024-09-01T13:48:24.605000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 32,
+  "date_start": "2024-09-01T13:48:26.206000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 32,
+  "date_start": "2024-09-01T13:48:30.247000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 32,
+  "date_start": "2024-09-01T13:48:30.574000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 32,
+  "date_start": "2024-09-01T13:48:31.057000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 32,
+  "date_start": "2024-09-01T13:48:39.917000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 32,
+  "date_start": "2024-09-01T13:48:46.135000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 33,
+  "date_start": "2024-09-01T13:48:54.847000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 32,
+  "date_start": "2024-09-01T13:48:55.992000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 33,
+  "date_start": "2024-09-01T13:49:00.302000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 33,
-  "date_start": "2024-09-01T13:49:03.707000+00:00",
-  "duration_sector_1": 47.623,
-  "duration_sector_2": 28.605,
-  "duration_sector_3": 27.845,
-  "i1_speed": 323,
-  "i2_speed": 315,
-  "is_pit_out_lap": true,
-  "lap_duration": 104.073,
-  "segments_sector_1": [
-   2064,
-   2064,
-   2048,
-   2048,
-   2048,
-   2049
-  ],
-  "segments_sector_2": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "st_speed": 287
+  "date_start": "2024-09-01T13:49:03.707000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 33,
+  "date_start": "2024-09-01T13:49:12.057000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 33,
+  "date_start": "2024-09-01T13:49:13.403000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 33,
+  "date_start": "2024-09-01T13:49:20.980000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 33,
+  "date_start": "2024-09-01T13:49:27.048000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 33,
+  "date_start": "2024-09-01T13:49:27.663000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 33,
+  "date_start": "2024-09-01T13:49:39.310000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 33,
+  "date_start": "2024-09-01T13:49:44.560000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 33,
+  "date_start": "2024-09-01T13:49:45.117000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 33,
+  "date_start": "2024-09-01T13:49:50.949000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 33,
+  "date_start": "2024-09-01T13:49:55.981000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 33,
+  "date_start": "2024-09-01T13:49:56.555000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 33,
+  "date_start": "2024-09-01T13:49:57.990000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 33,
+  "date_start": "2024-09-01T13:50:09.423000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 33,
+  "date_start": "2024-09-01T13:50:09.850000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 33,
+  "date_start": "2024-09-01T13:50:11.617000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 34,
+  "date_start": "2024-09-01T13:50:17.934000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 33,
+  "date_start": "2024-09-01T13:50:20.407000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 34,
+  "date_start": "2024-09-01T13:50:23.556000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 34,
+  "date_start": "2024-09-01T13:50:35.448000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 34,
+  "date_start": "2024-09-01T13:50:36.663000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 34,
+  "date_start": "2024-09-01T13:50:44.574000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 34,
-  "date_start": "2024-09-01T13:50:47.793000+00:00",
-  "duration_sector_1": 27.127,
-  "duration_sector_2": 28.244,
-  "duration_sector_3": 27.466,
-  "i1_speed": 313,
-  "i2_speed": 323,
-  "is_pit_out_lap": false,
-  "lap_duration": 82.837,
-  "segments_sector_1": [
-   2048,
-   2048,
-   2048,
-   2049,
-   2049,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2049,
-   2048,
-   2048,
-   2049,
-   2049,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2049,
-   2049,
-   2049,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "st_speed": 329
+  "date_start": "2024-09-01T13:50:47.793000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 34,
+  "date_start": "2024-09-01T13:50:50.464000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 34,
+  "date_start": "2024-09-01T13:50:55.883000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 34,
+  "date_start": "2024-09-01T13:51:04.484000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 34,
+  "date_start": "2024-09-01T13:51:09.959000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 34,
+  "date_start": "2024-09-01T13:51:10.875000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 34,
+  "date_start": "2024-09-01T13:51:15.627000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 34,
+  "date_start": "2024-09-01T13:51:20.941000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 34,
+  "date_start": "2024-09-01T13:51:21.614000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 34,
+  "date_start": "2024-09-01T13:51:29.018000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 34,
+  "date_start": "2024-09-01T13:51:33.944000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 34,
+  "date_start": "2024-09-01T13:51:36.877000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 35,
+  "date_start": "2024-09-01T13:51:41.417000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 34,
+  "date_start": "2024-09-01T13:51:44.563000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 35,
+  "date_start": "2024-09-01T13:51:47.042000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 35,
+  "date_start": "2024-09-01T13:51:58.678000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 35,
+  "date_start": "2024-09-01T13:52:00.343000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 34,
+  "date_start": "2024-09-01T13:52:06.464000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 35,
+  "date_start": "2024-09-01T13:52:08.180000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 35,
-  "date_start": "2024-09-01T13:52:10.521000+00:00",
-  "duration_sector_1": 27.152,
-  "duration_sector_2": 28.436,
-  "duration_sector_3": 27.549,
-  "i1_speed": null,
-  "i2_speed": 321,
-  "is_pit_out_lap": false,
-  "lap_duration": 83.137,
-  "segments_sector_1": [
-   null,
-   2048,
-   2048,
-   2048,
-   2049,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2049,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "st_speed": 327
+  "date_start": "2024-09-01T13:52:10.521000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 35,
+  "date_start": "2024-09-01T13:52:14.170000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 35,
+  "date_start": "2024-09-01T13:52:29.625000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 35,
+  "date_start": "2024-09-01T13:52:34.594000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 35,
+  "date_start": "2024-09-01T13:52:36.392000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 35,
+  "date_start": "2024-09-01T13:52:40.363000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 35,
+  "date_start": "2024-09-01T13:52:40.713000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 35,
+  "date_start": "2024-09-01T13:52:45.799000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 35,
+  "date_start": "2024-09-01T13:52:46.565000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 35,
+  "date_start": "2024-09-01T13:52:58.873000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 35,
+  "date_start": "2024-09-01T13:53:02.403000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 36,
+  "date_start": "2024-09-01T13:53:04.910000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 35,
+  "date_start": "2024-09-01T13:53:09.065000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 36,
+  "date_start": "2024-09-01T13:53:10.810000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 35,
+  "date_start": "2024-09-01T13:53:14.406000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 36,
+  "date_start": "2024-09-01T13:53:22.136000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 36,
+  "date_start": "2024-09-01T13:53:23.663000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 35,
+  "date_start": "2024-09-01T13:53:30.052000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 36,
+  "date_start": "2024-09-01T13:53:31.892000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 36,
-  "date_start": "2024-09-01T13:53:33.712000+00:00",
-  "duration_sector_1": 27.244,
-  "duration_sector_2": 28.349,
-  "duration_sector_3": 27.521,
-  "i1_speed": 314,
-  "i2_speed": 319,
-  "is_pit_out_lap": false,
-  "lap_duration": 83.114,
-  "segments_sector_1": [
-   null,
-   2048,
-   2048,
-   2048,
-   2049,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2049,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2049,
-   2049,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "st_speed": 323
+  "date_start": "2024-09-01T13:53:33.712000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 36,
+  "date_start": "2024-09-01T13:53:42.410000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 36,
+  "date_start": "2024-09-01T13:53:58.689000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 36,
+  "date_start": "2024-09-01T13:53:59.426000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 36,
+  "date_start": "2024-09-01T13:54:01.406000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 36,
+  "date_start": "2024-09-01T13:54:03.611000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 36,
+  "date_start": "2024-09-01T13:54:05.949000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 36,
+  "date_start": "2024-09-01T13:54:10.531000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 36,
+  "date_start": "2024-09-01T13:54:11.274000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 36,
+  "date_start": "2024-09-01T13:54:24.069000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 36,
+  "date_start": "2024-09-01T13:54:28.060000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 37,
+  "date_start": "2024-09-01T13:54:28.684000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 36,
+  "date_start": "2024-09-01T13:54:33.903000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 37,
+  "date_start": "2024-09-01T13:54:34.446000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 36,
+  "date_start": "2024-09-01T13:54:39.778000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 37,
+  "date_start": "2024-09-01T13:54:45.355000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 37,
+  "date_start": "2024-09-01T13:54:47.285000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 36,
+  "date_start": "2024-09-01T13:54:53.767000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 37,
+  "date_start": "2024-09-01T13:54:55.428000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 37,
-  "date_start": "2024-09-01T13:54:56.822000+00:00",
-  "duration_sector_1": 27.264,
-  "duration_sector_2": 28.492,
-  "duration_sector_3": 27.422,
-  "i1_speed": 315,
-  "i2_speed": 320,
-  "is_pit_out_lap": false,
-  "lap_duration": 83.178,
-  "segments_sector_1": [
-   null,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2048,
-   2051,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "st_speed": 326
+  "date_start": "2024-09-01T13:54:56.822000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 37,
+  "date_start": "2024-09-01T13:55:23.080000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 37,
+  "date_start": "2024-09-01T13:55:26.073000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 37,
+  "date_start": "2024-09-01T13:55:26.477000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 37,
+  "date_start": "2024-09-01T13:55:26.922000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 37,
+  "date_start": "2024-09-01T13:55:31.052000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 37,
+  "date_start": "2024-09-01T13:55:35.347000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 37,
+  "date_start": "2024-09-01T13:55:40.455000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 37,
+  "date_start": "2024-09-01T13:55:43.641000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 37,
+  "date_start": "2024-09-01T13:55:48.926000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 38,
+  "date_start": "2024-09-01T13:55:52.366000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 37,
+  "date_start": "2024-09-01T13:55:54.678000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 38,
+  "date_start": "2024-09-01T13:55:57.904000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 37,
+  "date_start": "2024-09-01T13:55:59.544000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 37,
+  "date_start": "2024-09-01T13:56:04.920000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 38,
+  "date_start": "2024-09-01T13:56:08.615000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 38,
+  "date_start": "2024-09-01T13:56:15.609000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 37,
+  "date_start": "2024-09-01T13:56:17.552000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 38,
+  "date_start": "2024-09-01T13:56:18.830000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 38,
-  "date_start": "2024-09-01T13:56:20.066000+00:00",
-  "duration_sector_1": 27.288,
-  "duration_sector_2": 28.405,
-  "duration_sector_3": 27.44,
-  "i1_speed": 318,
-  "i2_speed": 321,
-  "is_pit_out_lap": false,
-  "lap_duration": 83.133,
-  "segments_sector_1": [
-   null,
-   2048,
-   2048,
-   2048,
-   2049,
-   2049
-  ],
-  "segments_sector_2": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2048,
-   2051,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "st_speed": 327
+  "date_start": "2024-09-01T13:56:20.066000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 38,
+  "date_start": "2024-09-01T13:56:47.082000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 38,
+  "date_start": "2024-09-01T13:56:49.663000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 38,
+  "date_start": "2024-09-01T13:56:50.099000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 38,
+  "date_start": "2024-09-01T13:56:52.061000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 38,
+  "date_start": "2024-09-01T13:56:56.138000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 38,
+  "date_start": "2024-09-01T13:57:00.753000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 38,
+  "date_start": "2024-09-01T13:57:07.307000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 38,
+  "date_start": "2024-09-01T13:57:13.406000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 38,
+  "date_start": "2024-09-01T13:57:19.807000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 39,
+  "date_start": "2024-09-01T13:57:20.478000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 39,
+  "date_start": "2024-09-01T13:57:21.606000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 38,
+  "date_start": "2024-09-01T13:57:23.908000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 38,
+  "date_start": "2024-09-01T13:57:24.361000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 38,
+  "date_start": "2024-09-01T13:57:30.156000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 39,
+  "date_start": "2024-09-01T13:57:32.148000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 39,
+  "date_start": "2024-09-01T13:57:42.253000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 39,
-  "date_start": "2024-09-01T13:57:43.430000+00:00",
-  "duration_sector_1": 27.31,
-  "duration_sector_2": 28.197,
-  "duration_sector_3": 27.554,
-  "i1_speed": null,
-  "i2_speed": 334,
-  "is_pit_out_lap": false,
-  "lap_duration": 83.061,
-  "segments_sector_1": [
-   2049,
-   2048,
-   2048,
-   2048,
-   2049,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2051,
-   2049
-  ],
-  "segments_sector_3": [
-   2048,
-   2048,
-   2051,
-   2049,
-   2048,
-   2048,
-   2049,
-   2049
-  ],
-  "st_speed": 331
+  "date_start": "2024-09-01T13:57:43.430000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 38,
+  "date_start": "2024-09-01T13:57:45.362000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 39,
+  "date_start": "2024-09-01T13:57:57.985000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 39,
+  "date_start": "2024-09-01T13:58:11.794000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 39,
+  "date_start": "2024-09-01T13:58:15.271000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 39,
+  "date_start": "2024-09-01T13:58:15.976000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 39,
+  "date_start": "2024-09-01T13:58:17.405000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 39,
+  "date_start": "2024-09-01T13:58:21.479000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 39,
+  "date_start": "2024-09-01T13:58:25.899000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 39,
+  "date_start": "2024-09-01T13:58:31.179000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 39,
+  "date_start": "2024-09-01T13:58:38.418000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 40,
+  "date_start": "2024-09-01T13:58:45.324000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 39,
+  "date_start": "2024-09-01T13:58:46.469000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 39,
+  "date_start": "2024-09-01T13:58:47.897000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 39,
+  "date_start": "2024-09-01T13:58:49.215000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 40,
+  "date_start": "2024-09-01T13:58:55.953000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 39,
+  "date_start": "2024-09-01T13:58:56.736000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 40,
+  "date_start": "2024-09-01T13:59:03.848000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 40,
+  "date_start": "2024-09-01T13:59:05.849000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 40,
-  "date_start": "2024-09-01T13:59:06.191000+00:00",
-  "duration_sector_1": 27.483,
-  "duration_sector_2": 28.909,
-  "duration_sector_3": 27.77,
-  "i1_speed": 322,
-  "i2_speed": 328,
-  "is_pit_out_lap": false,
-  "lap_duration": 84.162,
-  "segments_sector_1": [
-   null,
-   2049,
-   2048,
-   2048,
-   2049,
-   2049
-  ],
-  "segments_sector_2": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2049,
-   2051,
-   2051
-  ],
-  "st_speed": 353
+  "date_start": "2024-09-01T13:59:06.191000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 39,
+  "date_start": "2024-09-01T13:59:09.192000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 40,
+  "date_start": "2024-09-01T13:59:21.152000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 40,
+  "date_start": "2024-09-01T13:59:36.368000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 40,
+  "date_start": "2024-09-01T13:59:38.532000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 40,
+  "date_start": "2024-09-01T13:59:39.703000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 40,
+  "date_start": "2024-09-01T13:59:42.248000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 40,
+  "date_start": "2024-09-01T13:59:46.516000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 40,
+  "date_start": "2024-09-01T13:59:51.057000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 40,
+  "date_start": "2024-09-01T13:59:54.955000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 40,
+  "date_start": "2024-09-01T14:00:03.596000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 41,
+  "date_start": "2024-09-01T14:00:08.946000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 40,
+  "date_start": "2024-09-01T14:00:12.181000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 40,
+  "date_start": "2024-09-01T14:00:12.478000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 40,
+  "date_start": "2024-09-01T14:00:13.761000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 41,
+  "date_start": "2024-09-01T14:00:19.788000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 40,
+  "date_start": "2024-09-01T14:00:21.846000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 41,
+  "date_start": "2024-09-01T14:00:25.970000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 41,
+  "date_start": "2024-09-01T14:00:30.162000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 41,
-  "date_start": "2024-09-01T14:00:30.284000+00:00",
-  "duration_sector_1": 26.936,
-  "duration_sector_2": 28.051,
-  "duration_sector_3": 27.247,
-  "i1_speed": 318,
-  "i2_speed": 322,
-  "is_pit_out_lap": false,
-  "lap_duration": 82.234,
-  "segments_sector_1": [
-   2051,
-   2049,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2048,
-   2049,
-   2049,
-   2049,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2049,
-   2048,
-   2048,
-   2049,
-   2049,
-   2048,
-   2048
-  ],
-  "st_speed": 351
+  "date_start": "2024-09-01T14:00:30.284000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 40,
+  "date_start": "2024-09-01T14:00:33.327000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 41,
+  "date_start": "2024-09-01T14:00:44.051000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 41,
+  "date_start": "2024-09-01T14:01:00.641000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 41,
+  "date_start": "2024-09-01T14:01:01.313000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 41,
+  "date_start": "2024-09-01T14:01:03.151000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 41,
+  "date_start": "2024-09-01T14:01:06.880000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 41,
+  "date_start": "2024-09-01T14:01:11.563000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 41,
+  "date_start": "2024-09-01T14:01:16.175000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 41,
+  "date_start": "2024-09-01T14:01:18.473000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 41,
+  "date_start": "2024-09-01T14:01:28.932000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 42,
+  "date_start": "2024-09-01T14:01:32.637000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 41,
+  "date_start": "2024-09-01T14:01:37.965000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 41,
+  "date_start": "2024-09-01T14:01:38.245000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 41,
+  "date_start": "2024-09-01T14:01:38.728000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 42,
+  "date_start": "2024-09-01T14:01:43.194000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 41,
+  "date_start": "2024-09-01T14:01:47.087000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 42,
+  "date_start": "2024-09-01T14:01:48.215000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 42,
-  "date_start": "2024-09-01T14:01:52.601000+00:00",
-  "duration_sector_1": 27.463,
-  "duration_sector_2": 28.033,
-  "duration_sector_3": 27.182,
-  "i1_speed": 305,
-  "i2_speed": 319,
-  "is_pit_out_lap": false,
-  "lap_duration": 82.678,
-  "segments_sector_1": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2048,
-   2048,
-   2049,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2049,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "st_speed": 326
+  "date_start": "2024-09-01T14:01:52.601000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 41,
+  "date_start": "2024-09-01T14:01:56.956000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 42,
+  "date_start": "2024-09-01T14:01:58.897000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 42,
+  "date_start": "2024-09-01T14:02:06.986000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 42,
+  "date_start": "2024-09-01T14:02:25.242000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 42,
+  "date_start": "2024-09-01T14:02:25.405000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 42,
+  "date_start": "2024-09-01T14:02:26.328000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 42,
+  "date_start": "2024-09-01T14:02:31.223000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 42,
+  "date_start": "2024-09-01T14:02:36.517000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 42,
+  "date_start": "2024-09-01T14:02:41.105000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 42,
+  "date_start": "2024-09-01T14:02:42.419000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 42,
+  "date_start": "2024-09-01T14:02:53.946000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 43,
+  "date_start": "2024-09-01T14:02:56.287000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 42,
+  "date_start": "2024-09-01T14:03:01.766000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 42,
+  "date_start": "2024-09-01T14:03:04.375000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 42,
+  "date_start": "2024-09-01T14:03:04.598000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 43,
+  "date_start": "2024-09-01T14:03:07.010000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 43,
+  "date_start": "2024-09-01T14:03:10.458000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 42,
+  "date_start": "2024-09-01T14:03:13.389000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 43,
-  "date_start": "2024-09-01T14:03:15.357000+00:00",
-  "duration_sector_1": 27.242,
-  "duration_sector_2": 27.935,
-  "duration_sector_3": 27.073,
-  "i1_speed": 315,
-  "i2_speed": 329,
-  "is_pit_out_lap": false,
-  "lap_duration": 82.25,
-  "segments_sector_1": [
-   null,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2051,
-   2048
-  ],
-  "segments_sector_3": [
-   2051,
-   2051,
-   2048,
-   2048,
-   2048,
-   2049,
-   2048,
-   2048
-  ],
-  "st_speed": 328
+  "date_start": "2024-09-01T14:03:15.357000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 42,
+  "date_start": "2024-09-01T14:03:20.393000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 43,
+  "date_start": "2024-09-01T14:03:29.422000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 43,
+  "date_start": "2024-09-01T14:03:42.939000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 43,
+  "date_start": "2024-09-01T14:03:48.183000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 43,
+  "date_start": "2024-09-01T14:03:49.950000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 43,
+  "date_start": "2024-09-01T14:03:50.245000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 43,
+  "date_start": "2024-09-01T14:03:56.028000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 43,
+  "date_start": "2024-09-01T14:04:01.463000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 43,
+  "date_start": "2024-09-01T14:04:05.658000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 43,
+  "date_start": "2024-09-01T14:04:06.028000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 43,
+  "date_start": "2024-09-01T14:04:19.024000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 44,
+  "date_start": "2024-09-01T14:04:20.156000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 43,
+  "date_start": "2024-09-01T14:04:25.665000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 43,
+  "date_start": "2024-09-01T14:04:29.100000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 44,
+  "date_start": "2024-09-01T14:04:30.786000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 43,
+  "date_start": "2024-09-01T14:04:32.035000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 44,
+  "date_start": "2024-09-01T14:04:32.566000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 44,
-  "date_start": "2024-09-01T14:04:37.542000+00:00",
-  "duration_sector_1": 27.218,
-  "duration_sector_2": 27.935,
-  "duration_sector_3": 27.25,
-  "i1_speed": 314,
-  "i2_speed": 319,
-  "is_pit_out_lap": false,
-  "lap_duration": 82.403,
-  "segments_sector_1": [
-   null,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2048,
-   2049,
-   2049,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "st_speed": 326
+  "date_start": "2024-09-01T14:04:37.542000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 43,
+  "date_start": "2024-09-01T14:04:39.418000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 43,
+  "date_start": "2024-09-01T14:04:44.087000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 44,
+  "date_start": "2024-09-01T14:04:51.935000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 44,
+  "date_start": "2024-09-01T14:05:04.777000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 44,
+  "date_start": "2024-09-01T14:05:11.110000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 44,
+  "date_start": "2024-09-01T14:05:14.444000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 44,
+  "date_start": "2024-09-01T14:05:14.849000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 44,
+  "date_start": "2024-09-01T14:05:20.662000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 44,
+  "date_start": "2024-09-01T14:05:26.650000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 44,
+  "date_start": "2024-09-01T14:05:29.684000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 44,
+  "date_start": "2024-09-01T14:05:31.702000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 45,
+  "date_start": "2024-09-01T14:05:43.646000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 44,
+  "date_start": "2024-09-01T14:05:45.198000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 44,
+  "date_start": "2024-09-01T14:05:49.536000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 44,
+  "date_start": "2024-09-01T14:05:54.328000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 45,
+  "date_start": "2024-09-01T14:05:54.767000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 45,
+  "date_start": "2024-09-01T14:05:55.314000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 44,
+  "date_start": "2024-09-01T14:05:58.961000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 45,
-  "date_start": "2024-09-01T14:05:59.915000+00:00",
-  "duration_sector_1": 27.362,
-  "duration_sector_2": 27.965,
-  "duration_sector_3": 27.071,
-  "i1_speed": 317,
-  "i2_speed": 321,
-  "is_pit_out_lap": false,
-  "lap_duration": 82.398,
-  "segments_sector_1": [
-   null,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "st_speed": 328
+  "date_start": "2024-09-01T14:05:59.915000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 44,
+  "date_start": "2024-09-01T14:06:03.955000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 44,
+  "date_start": "2024-09-01T14:06:07.533000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 45,
+  "date_start": "2024-09-01T14:06:13.946000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 45,
+  "date_start": "2024-09-01T14:06:27.785000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 45,
+  "date_start": "2024-09-01T14:06:33.988000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 45,
+  "date_start": "2024-09-01T14:06:38.347000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 45,
+  "date_start": "2024-09-01T14:06:39.618000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 45,
+  "date_start": "2024-09-01T14:06:45.322000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 45,
+  "date_start": "2024-09-01T14:06:51.288000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 45,
+  "date_start": "2024-09-01T14:06:53.238000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 45,
+  "date_start": "2024-09-01T14:06:56.802000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 46,
+  "date_start": "2024-09-01T14:07:07.289000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 45,
+  "date_start": "2024-09-01T14:07:09.834000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 45,
+  "date_start": "2024-09-01T14:07:13.193000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 46,
+  "date_start": "2024-09-01T14:07:18.865000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 46,
+  "date_start": "2024-09-01T14:07:19.854000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 45,
+  "date_start": "2024-09-01T14:07:20.491000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 46,
-  "date_start": "2024-09-01T14:07:22.309000+00:00",
-  "duration_sector_1": 27.113,
-  "duration_sector_2": 27.81,
-  "duration_sector_3": 27.118,
-  "i1_speed": 319,
-  "i2_speed": 335,
-  "is_pit_out_lap": false,
-  "lap_duration": 82.041,
-  "segments_sector_1": [
-   null,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2048,
-   2049,
-   2048,
-   2048,
-   2051,
-   2049
-  ],
-  "segments_sector_3": [
-   2051,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "st_speed": 330
+  "date_start": "2024-09-01T14:07:22.309000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 45,
+  "date_start": "2024-09-01T14:07:25.823000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 45,
+  "date_start": "2024-09-01T14:07:28.851000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 45,
+  "date_start": "2024-09-01T14:07:30.845000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 46,
+  "date_start": "2024-09-01T14:07:36.248000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 46,
+  "date_start": "2024-09-01T14:07:51.140000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 46,
+  "date_start": "2024-09-01T14:07:56.718000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 46,
+  "date_start": "2024-09-01T14:08:01.375000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 46,
+  "date_start": "2024-09-01T14:08:03.859000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 46,
+  "date_start": "2024-09-01T14:08:09.896000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 46,
+  "date_start": "2024-09-01T14:08:16.449000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 46,
+  "date_start": "2024-09-01T14:08:16.706000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 46,
+  "date_start": "2024-09-01T14:08:21.587000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 47,
+  "date_start": "2024-09-01T14:08:30.866000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 46,
+  "date_start": "2024-09-01T14:08:34.409000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 46,
+  "date_start": "2024-09-01T14:08:36.612000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 47,
+  "date_start": "2024-09-01T14:08:41.374000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 47,
+  "date_start": "2024-09-01T14:08:43.976000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 47,
-  "date_start": "2024-09-01T14:08:44.534000+00:00",
-  "duration_sector_1": 27.298,
-  "duration_sector_2": 28.528,
-  "duration_sector_3": 28.026,
-  "i1_speed": 315,
-  "i2_speed": 332,
-  "is_pit_out_lap": false,
-  "lap_duration": 83.852,
-  "segments_sector_1": [
-   null,
-   2049,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "st_speed": 352
+  "date_start": "2024-09-01T14:08:44.534000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 46,
+  "date_start": "2024-09-01T14:08:45.881000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 46,
+  "date_start": "2024-09-01T14:08:51.504000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 46,
+  "date_start": "2024-09-01T14:08:53.476000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 46,
+  "date_start": "2024-09-01T14:08:54.670000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 47,
+  "date_start": "2024-09-01T14:08:58.547000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 47,
+  "date_start": "2024-09-01T14:09:14.024000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 47,
+  "date_start": "2024-09-01T14:09:19.158000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 47,
+  "date_start": "2024-09-01T14:09:24.536000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 47,
+  "date_start": "2024-09-01T14:09:28.080000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 47,
+  "date_start": "2024-09-01T14:09:34.551000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 47,
+  "date_start": "2024-09-01T14:09:39.673000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 47,
+  "date_start": "2024-09-01T14:09:42.119000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 47,
+  "date_start": "2024-09-01T14:09:46.553000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 48,
+  "date_start": "2024-09-01T14:09:54.613000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 47,
+  "date_start": "2024-09-01T14:09:58.901000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 47,
+  "date_start": "2024-09-01T14:10:00.546000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 48,
+  "date_start": "2024-09-01T14:10:03.669000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 48,
+  "date_start": "2024-09-01T14:10:07.885000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 48,
-  "date_start": "2024-09-01T14:10:08.203000+00:00",
-  "duration_sector_1": 26.97,
-  "duration_sector_2": 27.88,
-  "duration_sector_3": 26.974,
-  "i1_speed": 318,
-  "i2_speed": 320,
-  "is_pit_out_lap": false,
-  "lap_duration": 81.824,
-  "segments_sector_1": [
-   null,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2048,
-   2049,
-   2049,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2051,
-   2048,
-   2048,
-   2051,
-   2051,
-   2048,
-   2048
-  ],
-  "st_speed": 345
+  "date_start": "2024-09-01T14:10:08.203000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 47,
+  "date_start": "2024-09-01T14:10:10.353000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 47,
+  "date_start": "2024-09-01T14:10:17.334000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 47,
+  "date_start": "2024-09-01T14:10:17.752000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 47,
+  "date_start": "2024-09-01T14:10:18.807000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 48,
+  "date_start": "2024-09-01T14:10:20.917000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 48,
+  "date_start": "2024-09-01T14:10:36.579000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 48,
+  "date_start": "2024-09-01T14:10:41.483000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 48,
+  "date_start": "2024-09-01T14:10:47.462000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 48,
+  "date_start": "2024-09-01T14:10:52.022000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 48,
+  "date_start": "2024-09-01T14:10:58.905000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 48,
+  "date_start": "2024-09-01T14:11:02.832000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 48,
+  "date_start": "2024-09-01T14:11:06.955000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 48,
+  "date_start": "2024-09-01T14:11:11.182000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 49,
+  "date_start": "2024-09-01T14:11:18.153000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 48,
+  "date_start": "2024-09-01T14:11:23.444000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 48,
+  "date_start": "2024-09-01T14:11:24.524000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 49,
+  "date_start": "2024-09-01T14:11:26.510000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 49,
-  "date_start": "2024-09-01T14:11:30.010000+00:00",
-  "duration_sector_1": 27.265,
-  "duration_sector_2": 28.039,
-  "duration_sector_3": 27.132,
-  "i1_speed": 312,
-  "i2_speed": 317,
-  "is_pit_out_lap": false,
-  "lap_duration": 82.436,
-  "segments_sector_1": [
-   null,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "st_speed": 325
+  "date_start": "2024-09-01T14:11:30.010000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 49,
+  "date_start": "2024-09-01T14:11:32.823000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 48,
+  "date_start": "2024-09-01T14:11:34.318000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 48,
+  "date_start": "2024-09-01T14:11:41.883000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 49,
+  "date_start": "2024-09-01T14:11:43.792000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 48,
+  "date_start": "2024-09-01T14:11:44.680000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 48,
+  "date_start": "2024-09-01T14:11:45.737000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 49,
+  "date_start": "2024-09-01T14:11:59.108000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 49,
+  "date_start": "2024-09-01T14:12:03.698000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 49,
+  "date_start": "2024-09-01T14:12:10.837000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 49,
+  "date_start": "2024-09-01T14:12:15.733000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 49,
+  "date_start": "2024-09-01T14:12:23.044000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 49,
+  "date_start": "2024-09-01T14:12:26.145000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 49,
+  "date_start": "2024-09-01T14:12:31.517000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 49,
+  "date_start": "2024-09-01T14:12:35.784000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 50,
+  "date_start": "2024-09-01T14:12:41.531000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 49,
+  "date_start": "2024-09-01T14:12:47.864000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 50,
+  "date_start": "2024-09-01T14:12:49.453000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 49,
+  "date_start": "2024-09-01T14:12:50.685000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 50,
-  "date_start": "2024-09-01T14:12:52.416000+00:00",
-  "duration_sector_1": 27.342,
-  "duration_sector_2": 27.873,
-  "duration_sector_3": 28.051,
-  "i1_speed": 315,
-  "i2_speed": 333,
-  "is_pit_out_lap": false,
-  "lap_duration": 83.266,
-  "segments_sector_1": [
-   null,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2048,
-   2049,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "st_speed": 326
+  "date_start": "2024-09-01T14:12:52.416000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 50,
+  "date_start": "2024-09-01T14:12:56.740000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 49,
+  "date_start": "2024-09-01T14:12:58.308000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 50,
+  "date_start": "2024-09-01T14:13:06.227000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 49,
+  "date_start": "2024-09-01T14:13:06.958000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 49,
+  "date_start": "2024-09-01T14:13:10.589000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 49,
+  "date_start": "2024-09-01T14:13:10.851000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 50,
+  "date_start": "2024-09-01T14:13:21.808000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 50,
+  "date_start": "2024-09-01T14:13:25.793000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 50,
+  "date_start": "2024-09-01T14:13:34.348000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 50,
+  "date_start": "2024-09-01T14:13:39.509000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 50,
+  "date_start": "2024-09-01T14:13:47.342000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 50,
+  "date_start": "2024-09-01T14:13:49.683000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 50,
+  "date_start": "2024-09-01T14:13:56.060000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 50,
+  "date_start": "2024-09-01T14:14:00.278000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 51,
+  "date_start": "2024-09-01T14:14:05.018000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 51,
+  "date_start": "2024-09-01T14:14:11.905000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 50,
+  "date_start": "2024-09-01T14:14:13.699000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 50,
+  "date_start": "2024-09-01T14:14:15.757000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 51,
-  "date_start": "2024-09-01T14:14:15.997000+00:00",
-  "duration_sector_1": 27.205,
-  "duration_sector_2": 28.026,
-  "duration_sector_3": 27.038,
-  "i1_speed": null,
-  "i2_speed": 320,
-  "is_pit_out_lap": false,
-  "lap_duration": 82.269,
-  "segments_sector_1": [
-   null,
-   2048,
-   2049,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2048,
-   2048,
-   2049,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2051,
-   2048,
-   2048
-  ],
-  "st_speed": 336
+  "date_start": "2024-09-01T14:14:15.997000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 51,
+  "date_start": "2024-09-01T14:14:20.504000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 50,
+  "date_start": "2024-09-01T14:14:22.191000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 51,
+  "date_start": "2024-09-01T14:14:28.459000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 50,
+  "date_start": "2024-09-01T14:14:30.839000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 50,
+  "date_start": "2024-09-01T14:14:34.131000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 50,
+  "date_start": "2024-09-01T14:14:36.892000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 51,
+  "date_start": "2024-09-01T14:14:44.417000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 51,
+  "date_start": "2024-09-01T14:14:47.868000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 51,
+  "date_start": "2024-09-01T14:14:57.706000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 51,
+  "date_start": "2024-09-01T14:15:03.130000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 51,
+  "date_start": "2024-09-01T14:15:11.249000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 51,
+  "date_start": "2024-09-01T14:15:13.247000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 51,
+  "date_start": "2024-09-01T14:15:20.835000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 51,
+  "date_start": "2024-09-01T14:15:24.548000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 52,
+  "date_start": "2024-09-01T14:15:28.694000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 52,
+  "date_start": "2024-09-01T14:15:34.363000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 52,
-  "date_start": "2024-09-01T14:15:38.092000+00:00",
-  "duration_sector_1": 27.27,
-  "duration_sector_2": 27.872,
-  "duration_sector_3": 27.16,
-  "i1_speed": 314,
-  "i2_speed": 317,
-  "is_pit_out_lap": false,
-  "lap_duration": 82.302,
-  "segments_sector_1": [
-   null,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2048,
-   2048,
-   2049,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2051,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "st_speed": 323
+  "date_start": "2024-09-01T14:15:38.092000+00:00"
  },
  {
-  "meeting_key": 1244,
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 51,
+  "date_start": "2024-09-01T14:15:39.333000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 52,
+  "date_start": "2024-09-01T14:15:44.264000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 51,
+  "date_start": "2024-09-01T14:15:45.956000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 51,
+  "date_start": "2024-09-01T14:15:46.184000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 52,
+  "date_start": "2024-09-01T14:15:51.157000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 51,
+  "date_start": "2024-09-01T14:15:55.164000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 51,
+  "date_start": "2024-09-01T14:15:58.365000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 51,
+  "date_start": "2024-09-01T14:16:02.364000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 52,
+  "date_start": "2024-09-01T14:16:06.854000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 52,
+  "date_start": "2024-09-01T14:16:10.094000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 52,
+  "date_start": "2024-09-01T14:16:21.242000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 52,
+  "date_start": "2024-09-01T14:16:26.478000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 52,
+  "date_start": "2024-09-01T14:16:35.227000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 52,
+  "date_start": "2024-09-01T14:16:36.588000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 52,
+  "date_start": "2024-09-01T14:16:45.508000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 52,
+  "date_start": "2024-09-01T14:16:48.787000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 16,
+  "lap_number": 53,
+  "date_start": "2024-09-01T14:16:52.392000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 81,
+  "lap_number": 53,
+  "date_start": "2024-09-01T14:16:56.299000+00:00"
+ },
+ {
   "session_key": 9590,
   "driver_number": 4,
   "lap_number": 53,
-  "date_start": "2024-09-01T14:17:00.536000+00:00",
-  "duration_sector_1": 27.136,
-  "duration_sector_2": 27.492,
-  "duration_sector_3": 26.804,
-  "i1_speed": 323,
-  "i2_speed": 330,
-  "is_pit_out_lap": false,
-  "lap_duration": 81.432,
-  "segments_sector_1": [
-   null,
-   2048,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "segments_sector_2": [
-   2048,
-   2049,
-   2049,
-   2051,
-   2049,
-   2048,
-   2048
-  ],
-  "segments_sector_3": [
-   2048,
-   2051,
-   2048,
-   2049,
-   2048,
-   2048,
-   2048,
-   2048
-  ],
-  "st_speed": 340
+  "date_start": "2024-09-01T14:17:00.536000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 31,
+  "lap_number": 52,
+  "date_start": "2024-09-01T14:17:03.986000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 55,
+  "lap_number": 53,
+  "date_start": "2024-09-01T14:17:08.035000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 10,
+  "lap_number": 52,
+  "date_start": "2024-09-01T14:17:09.871000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 44,
+  "lap_number": 53,
+  "date_start": "2024-09-01T14:17:16.860000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 77,
+  "lap_number": 52,
+  "date_start": "2024-09-01T14:17:19.113000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 27,
+  "lap_number": 52,
+  "date_start": "2024-09-01T14:17:22.406000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 24,
+  "lap_number": 52,
+  "date_start": "2024-09-01T14:17:28.328000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 1,
+  "lap_number": 53,
+  "date_start": "2024-09-01T14:17:29.870000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 63,
+  "lap_number": 53,
+  "date_start": "2024-09-01T14:17:32.719000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 18,
+  "lap_number": 52,
+  "date_start": "2024-09-01T14:17:36.874000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 11,
+  "lap_number": 53,
+  "date_start": "2024-09-01T14:17:45.254000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 20,
+  "lap_number": 53,
+  "date_start": "2024-09-01T14:17:50.147000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 23,
+  "lap_number": 53,
+  "date_start": "2024-09-01T14:17:59.091000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 14,
+  "lap_number": 53,
+  "date_start": "2024-09-01T14:18:00.339000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 3,
+  "lap_number": 53,
+  "date_start": "2024-09-01T14:18:09.636000+00:00"
+ },
+ {
+  "session_key": 9590,
+  "driver_number": 43,
+  "lap_number": 53,
+  "date_start": "2024-09-01T14:18:13.171000+00:00"
  }
 ]

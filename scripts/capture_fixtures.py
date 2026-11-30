@@ -2,8 +2,10 @@
 
 Run it by hand with `uv run python scripts/capture_fixtures.py [folder ...]` while OpenF1 is open (no live
 session); tests never run it. OpenF1 allows about 30 requests a minute, so it pauses between races.
-`intervals` for a whole race is about 3 MB, so for the race with a `gaps_driver` only the readings
-from the minute before that driver's stops are kept; that is all `gaps.py` looks at for them.
+To keep the files small, two endpoints are trimmed (everything else is saved as OpenF1 sent it):
+- `laps` keeps only the fields the code reads (LAP_FIELDS), for every driver.
+- `intervals` (about 3 MB a race) is only saved for the race with a `gaps_driver`, and only the
+  readings from the minute before that driver's stops; that is all `gaps.py` looks at for them.
 """
 
 from __future__ import annotations
@@ -19,7 +21,9 @@ from f1explained.gaps import FRESH_S
 
 FIXTURES = Path(__file__).resolve().parent.parent / "tests" / "fixtures"
 
-# folder: (session_key, driver whose laps and gaps to keep, or None to skip laps/intervals)
+LAP_FIELDS = ("session_key", "driver_number", "lap_number", "date_start")
+
+# folder: (session_key, driver whose gaps to keep, or None to skip intervals)
 RACES = {
     "monza_2024": (9590, 4),  # 2024 Italian GP, dry; Lando Norris
     "sao_paulo_2024": (9636, None),  # 2024 Sao Paulo GP: rain, a red flag, retirements, a DSQ
@@ -50,13 +54,15 @@ def keep_near_stops(intervals: list[dict], laps: list[dict], stints: list[dict])
 def capture(folder_name: str, session_key: int, gaps_driver: int | None) -> None:
     folder = FIXTURES / folder_name
     folder.mkdir(parents=True, exist_ok=True)
-    for endpoint in ("sessions", "drivers", "stints", "pit", "race_control", "session_result"):
+    for endpoint in ("sessions", "drivers", "stints", "pit", "race_control", "session_result", "position"):
         save(folder, endpoint, http_fetch(endpoint, session_key=session_key))
+    laps = [{k: lap.get(k) for k in LAP_FIELDS} for lap in http_fetch("laps", session_key=session_key)]
+    save(folder, "laps", laps)
     if gaps_driver is not None:
-        laps = http_fetch("laps", session_key=session_key, driver_number=gaps_driver)
-        save(folder, "laps", laps)
+        time.sleep(30)  # intervals is the biggest request; give the rate limit some room
+        mine = [lap for lap in laps if lap["driver_number"] == gaps_driver]
         stints = http_fetch("stints", session_key=session_key, driver_number=gaps_driver)
-        save(folder, "intervals", keep_near_stops(http_fetch("intervals", session_key=session_key), laps, stints))
+        save(folder, "intervals", keep_near_stops(http_fetch("intervals", session_key=session_key), mine, stints))
 
 
 def main() -> None:
