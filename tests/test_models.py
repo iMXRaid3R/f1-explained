@@ -38,3 +38,9 @@ def test_pit_duration_is_optional_but_must_be_a_number():
     assert Pit.from_api({"driver_number": 4, "lap_number": 14}).duration is None
     with pytest.raises(ValueError, match="bad 'pit_duration' value 'fast'"):
         Pit.from_api({"driver_number": 4, "lap_number": 14, "pit_duration": "fast"})
+
+
+def test_pit_reads_stationary_time_when_present():
+    from f1explained.models import Pit
+    assert Pit.from_api({"driver_number": 6, "lap_number": 26, "pit_duration": 33.1, "stop_duration": 13.4}).stationary == 13.4
+    assert Pit.from_api({"driver_number": 6, "lap_number": 26, "pit_duration": 33.1}).stationary is None

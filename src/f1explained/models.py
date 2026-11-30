@@ -54,7 +54,8 @@ class Stint:
 class Pit:
     driver_number: int
     lap: int
-    duration: float | None
+    duration: float | None  # seconds in the pit lane, entry to exit
+    stationary: float | None = None  # seconds stopped in the pit box (OpenF1 `stop_duration`)
 
     @classmethod
     def from_api(cls, d: dict) -> "Pit":
@@ -62,4 +63,5 @@ class Pit:
             driver_number=_number(d, "driver_number"),
             lap=_number(d, "lap_number"),
             duration=_optional_number(d, "pit_duration", kind=float),
+            stationary=_optional_number(d, "stop_duration", kind=float),
         )
