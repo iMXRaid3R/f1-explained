@@ -18,6 +18,7 @@ This is a backward-looking, honest log. Update it as you go, not at the end.
 - 2026-11-29, Claude Code: asked to save real OpenF1 data as fixtures. It wrote `scripts/capture_monza_2024.py`, which saves the 2024 Italian GP responses into `tests/fixtures/monza_2024/` and trims `intervals` from ~20,000 rows to the 514 in the minute before each Norris stop (what `gaps.py` reads), and added 5 tests with the real numbers. It kept the synthetic fixtures for edge cases rather than replacing them, since the menu tests need a cancelled race and a race with no data.
 - 2026-11-29, Claude Code: asked to try a wet race (2024 Sao Paulo GP) and the 2026 race in Malaysia. It ran the commands on real OpenF1 data and found the problems listed below. It fixed them: `conditions.py` reads red flags, safety cars and VSCs from `race_control`; the story reads `session_result` for DNF/DNS/DSQ and counts stops from pit-lane records; why-pit explains rain and cheap safety-car stops. It also saved both races as real fixtures and added 27 tests.
 - 2026-11-29, Claude Code: asked to check the README against actual behavior. It installed from a fresh clone, replayed the menu transcript, and ran every documented command and flag live and offline. It fixed one bug and several out-of-date README lines (below).
+- 2026-11-29, Claude Code: asked to offer F1 terms earlier in the menu and to add grid position, position changes and penalties to the race story. It added a first menu question (race or term), `positions.py` and `penalties.py`, captured `position` and `laps` for the three real races, and added 22 tests.
 
 ## Where AI was wrong or needed fixing
 *(Fill this in honestly. Examples to look for: invented API fields, wrong pit-lap matching, over-confident strategy claims.)*
@@ -37,6 +38,10 @@ This is a backward-looking, honest log. Update it as you go, not at the end.
   - Running all those commands hit OpenF1's 30-requests-a-minute limit, which showed as a raw 429 error.
   - Claude Code first queried driver #1 for Verstappen in 2026, but Verstappen races as #3 that year, so the raw data looked like it contradicted the tool. Checking the `drivers` list sorted it out.
 - The README said `--race` accepts a country, but Claude Code's original `find_session` returned the first match, so `--race Italy` in 2024 silently explained Imola instead of Monza (and the United States had three races). Found by running the README's claims one by one; it now lists the matching races and asks you to pick one.
+- For the story additions, Claude Code first tried OpenF1's `starting_grid` endpoint, which has nothing for race sessions. It checked that each driver's first `position` reading matched the real grid in all three races before using that instead.
+- Its first "best position" used every position reading, so Bortoleto (Malaysia 2026) "ran as high as 2nd" from a reading that lasted under a minute while other cars were in the pits. It now only uses end-of-lap positions. That one happens to be a real end of lap, so it still shows.
+- Checking the new stories on real data also showed an older bug: one pit stop could be matched to two quick tyre changes, so Bortoleto's lap-2 stop was told twice.
+- Claude Code's first commit of the story changes also included the new fixture files but not the capture-script change that made them. It split them into two commits before pushing, each passing the tests on its own.
 - Known to verify: the tyre-life numbers in `strategy.py` are teaching heuristics, not real team data.
 - Checked: OpenF1 field names now match real responses (2024 Italian GP fixtures). Real `pit` rows also carry `lane_duration` and `stop_duration` (often `null`), which the code doesn't use yet.
 

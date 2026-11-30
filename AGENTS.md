@@ -23,8 +23,10 @@ Tests must never hit the network. They use JSON fixtures in `tests/fixtures/` th
 - `src/f1explained/models.py`: `Stint` and `Pit` dataclasses parsed from API JSON
 - `src/f1explained/explain.py`: builds the race story (`f1 explain`)
 - `src/f1explained/strategy.py`: explains why a stop happened (`f1 why-pit`)
-- `src/f1explained/race.py`: `DriverRace` and `load_driver_race` (one driver's stints, pits, race control messages and result), `race_story`, `stop_reasons`, `stop_laps`, `auto_gaps`; shared by the CLI commands and the menu
+- `src/f1explained/race.py`: `DriverRace` and `load_driver_race` (one driver's stints, pits, race control messages, result, positions and laps), `race_story`, `stop_reasons`, `stop_laps`, `auto_gaps`; shared by the CLI commands and the menu
 - `src/f1explained/conditions.py`: red flag / safety car / VSC laps from OpenF1 `race_control`
+- `src/f1explained/positions.py`: grid slot, places gained or lost and best position, from OpenF1 `position` + `laps`
+- `src/f1explained/penalties.py`: penalties, black-and-white flags and deleted lap times, read from `race_control` message text
 - `src/f1explained/menu.py`: the interactive menu (`f1` with no command); talks to the user only through injected `ask`/`say` functions
 - `src/f1explained/gaps.py`: gaps to the cars ahead/behind at a lap, from OpenF1 `intervals` + `laps`
 - `src/f1explained/glossary.py`: term definitions (`f1 glossary`)
@@ -61,6 +63,6 @@ Tests must never hit the network. They use JSON fixtures in `tests/fixtures/` th
 - Do not commit secrets or API keys.
 
 ## Known data caveat
-The top-level files in `tests/fixtures/` are small hand-written samples in the OpenF1 response shape (synthetic values, not real race results); use them for edge cases only. Real numbers come from `tests/fixtures/monza_2024/` (dry), `sao_paulo_2024/` (rain, red flag, DNF/DNS/DSQ) and `kuala_lumpur_2026/` (safety cars, incomplete tyre data), captured from OpenF1 on 2026-11-29. Only Monza has `laps`/`intervals`, trimmed to the minute before each Norris (#4) stop, so gaps for other drivers or laps are not in it.
+The top-level files in `tests/fixtures/` are small hand-written samples in the OpenF1 response shape (synthetic values, not real race results); use them for edge cases only. Real numbers come from `tests/fixtures/monza_2024/` (dry), `sao_paulo_2024/` (rain, red flag, DNF/DNS/DSQ) and `kuala_lumpur_2026/` (safety cars, incomplete tyre data), captured from OpenF1 on 2026-11-29. All three have `position` and every driver's `laps` (trimmed to the four fields the code reads). Only Monza has `intervals`, trimmed to the minute before each Norris (#4) stop, so gaps for other drivers or laps are not in it.
 
-Other things real OpenF1 data does: it answers a query with no matches with a 404 `{"detail": "No results found."}` (treated as `[]`); it allows about 30 requests a minute; `stints` can miss a stint or include a tyre change on the grid with no `pit` row; and the 2026 race in Malaysia has `country_name` 'Bahrain'.
+Other things real OpenF1 data does: it answers a query with no matches with a 404 `{"detail": "No results found."}` (treated as `[]`); it allows about 30 requests a minute; `stints` can miss a stint or include a tyre change on the grid with no `pit` row; the 2026 race in Malaysia has `country_name` 'Bahrain'; `starting_grid` has nothing for race sessions (the first `position` reading is the grid instead); and penalty messages have an empty `driver_number`, so the car number comes from the text.

@@ -3,8 +3,8 @@
 A command-line tool that explains Formula 1 races and pit strategy in plain English, for people who are new to the sport. It pulls race data from the free [OpenF1 API](https://openf1.org) and turns it into short, readable stories.
 
 ## What it does
-- `f1` on its own: an interactive menu. Pick a season, race and driver from numbered lists, then choose what you want explained. You don't need to know race names, driver codes or lap numbers.
-- `f1 explain`: tells the story of one driver's race (starting tyres, each pit stop, overall strategy).
+- `f1` on its own: an interactive menu. Pick a season, race and driver from numbered lists, then choose what you want explained, or look up an F1 term straight away. You don't need to know race names, driver codes or lap numbers.
+- `f1 explain`: tells the story of one driver's race: grid slot and starting tyres, places gained or lost, each pit stop, penalties, overall strategy, and where they finished.
 - `f1 why-pit`: explains why a driver pitted on a particular lap (tyre wear, undercut, defence, rain, safety car or red flag).
 - `f1 glossary`: defines common F1 terms like *undercut*, *DRS*, and *stint*.
 
@@ -40,8 +40,13 @@ Run the commands below with `uv run` in front (`uv run f1 glossary`), or activat
 f1                                 # live OpenF1 data
 f1 menu --data-dir tests/fixtures  # same menu, offline, on small hand-written sample data
 ```
-Type the number of an option and press Enter; `q` (or Ctrl+C) quits:
+Type the number of an option and press Enter; `q` (or Ctrl+C) quits. The first question lets you look up an F1 term without picking a race (option 2):
 ```
+What would you like to do?
+  1. Explore a race
+  2. Explain an F1 term
+Pick 1-2 (q to quit): 1
+
 Which season? 2023-2026 [Enter for 2026, q to quit]: 2024
 
 Races in 2024:
@@ -89,7 +94,9 @@ f1 glossary            # list all terms
 
 `why-pit` reads the gaps to the cars ahead and behind from OpenF1's `intervals` data at the start of the stop lap. Pass `--gap-ahead` / `--gap-behind` (seconds) to use your own numbers instead. If no gap data is available, it prints a note and explains the stop without it.
 
-Both commands also read OpenF1's race control messages and race results, so they can tell you about:
+Both commands also read OpenF1's race control messages, race results and position data, so they can tell you about:
+- where the driver **started on the grid**, where they were after lap 1, their place before and after each stop, when they took the lead or their best place, and where they **finished** compared with the grid,
+- **penalties** (time, drive-through, stop-and-go), the **black-and-white flag** warning, and lap times **deleted for track limits**,
 - a tyre change during a **red flag** (the race was stopped, so it isn't counted as a pit stop),
 - a **cheap stop** under the safety car or virtual safety car (gaps are ignored then),
 - a switch between dry and **wet-weather tyres**, explained by the rain rather than by wear,
@@ -102,10 +109,13 @@ These outputs use real OpenF1 data saved in `tests/fixtures/` (so they work offl
 
 ```
 $ f1 explain --year 2024 --race Monza --driver NOR --data-dir tests/fixtures/monza_2024
-Lando Norris started the race on medium tyres.
-On lap 14, Lando Norris pitted and switched to hard tyres (about 24.1s in the pit lane), ending a 14-lap stint on mediums.
-On lap 32, Lando Norris pitted and switched to hard tyres (about 24.8s in the pit lane), ending an 18-lap stint on hards.
+Lando Norris started 1st on the grid, on medium tyres.
+After lap 1, Lando Norris was 3rd (down 2 places).
+On lap 14, Lando Norris pitted and switched to hard tyres (about 24.1s in the pit lane), ending a 14-lap stint on mediums (3rd before the stop, 8th after).
+On lap 32, Lando Norris pitted and switched to hard tyres (about 24.8s in the pit lane), ending an 18-lap stint on hards (2nd before the stop, 6th after).
 Overall that was a two-stop strategy.
+Lando Norris had 1 lap time deleted for going outside the track limits (all four wheels over the white lines).
+Lando Norris finished 3rd, down 2 places from 1st on the grid.
 
 $ f1 why-pit --year 2024 --race Monza --driver NOR --lap 14 --data-dir tests/fixtures/monza_2024
 Lando Norris came in from medium tyres that were 14 laps old and fitted fresh hards.
@@ -121,11 +131,19 @@ Defence: the car behind was 0.8s back. Pitting covers the risk of being undercut
 The wet 2024 Sao Paulo GP, with a red flag on lap 32:
 
 ```
-$ f1 explain --year 2024 --race "Sao Paulo" --driver PER --data-dir tests/fixtures/sao_paulo_2024
-Sergio Perez started the race on intermediate tyres.
-On lap 27, Sergio Perez pitted and switched to wet tyres (about 26.6s in the pit lane), ending a 27-lap stint on intermediates.
-On lap 32, the race was stopped with a red flag and Sergio Perez changed to intermediate tyres while waiting, ending a 5-lap stint on wets.
-Overall that was a one-stop strategy (not counting the tyre change during the red flag).
+$ f1 explain --year 2024 --race "Sao Paulo" --driver VER --data-dir tests/fixtures/sao_paulo_2024
+Max Verstappen started 17th on the grid, on intermediate tyres.
+After lap 1, Max Verstappen was 11th (up 6 places).
+On lap 32, the race was stopped with a red flag and Max Verstappen changed to intermediate tyres while waiting, ending a 32-lap stint on intermediates.
+Overall that was a no-stop strategy (not counting the tyre change during the red flag).
+Max Verstappen took the lead on lap 43.
+Max Verstappen finished 1st, up 16 places from 17th on the grid.
+
+$ f1 explain --year 2024 --race "Sao Paulo" --driver PIA --data-dir tests/fixtures/sao_paulo_2024
+...
+On lap 29, Oscar Piastri got a 10-second time penalty for causing a collision.
+...
+Oscar Piastri finished 8th, the same place as on the grid.
 
 $ f1 why-pit --year 2024 --race "Sao Paulo" --driver PER --lap 27 --data-dir tests/fixtures/sao_paulo_2024
 note: no gap data, so undercut/defence can't be judged (No data file for 'laps' in tests/fixtures/sao_paulo_2024)
@@ -152,6 +170,8 @@ Tests run fully offline using fixtures: real OpenF1 responses for three races in
 - Tyre-life figures are rough teaching heuristics, not real team models.
 - Gaps are read at the moment the stop lap began; OpenF1 `intervals` exists only for races from 2023 onwards.
 - Grands Prix and sprint races (`--session Sprint`) are supported; the menu lists Grands Prix only. Practice and qualifying aren't explained, and live data isn't available.
-- OpenF1 allows about 30 requests a minute for free. `explain` makes 6 requests and `why-pit` makes 8, so a few commands in quick succession can hit the limit. Going over gives `error: OpenF1 refused ...: 429 ...`; wait a minute and try again.
+- OpenF1 allows about 30 requests a minute for free. `explain` makes 8 requests and `why-pit` makes 9, so a few commands in quick succession can hit the limit. Going over gives `error: OpenF1 refused ...: 429 ...`; wait a minute and try again.
 - OpenF1's tyre data is incomplete for some races, so a stop can show up with no tyre change (the story says so).
+- The grid slot is the first position OpenF1 recorded for the driver, just before the start. Positions are read at the end of each lap, so a place gained and lost within a lap isn't mentioned.
+- Penalties are read from the text of race control messages, so a penalty worded in a way the tool doesn't know is left out.
 - OpenF1 treats a session (practice, qualifying, sprint or race) as live from 30 minutes before it starts until 30 minutes after it ends. During that time it limits all data to paying users, past races included. Network commands, including the menu, then stop with `error: OpenF1 refused 'sessions': 401 ...` followed by an explanation of this rule. Try again after the window, or use `--data-dir` with saved files (e.g. `f1 menu --data-dir tests/fixtures`).
