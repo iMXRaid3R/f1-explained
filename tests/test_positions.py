@@ -11,8 +11,8 @@ def at(minute):
 POSITIONS = [
     {"date": at(5), "position": 17},  # grid order, sent before lap 1 starts
     {"date": at(12), "position": 12},
-    {"date": at(40), "position": 1},
-    {"date": at(30), "position": 4},  # out of order on purpose: readings are sorted by time
+    {"date": at(41), "position": 1},
+    {"date": at(31), "position": 4},  # out of order on purpose: readings are sorted by time
 ]
 LAPS = [{"lap_number": n, "date_start": at(10 + 2 * (n - 1))} for n in range(1, 21)]  # lap n starts at 10 + 2(n-1) min
 
@@ -33,7 +33,7 @@ def test_grid_is_the_first_reading():
 
 
 def test_position_at_uses_the_latest_earlier_reading():
-    assert position_at(POSITIONS, datetime.fromisoformat(at(35))) == 4
+    assert position_at(POSITIONS, datetime.fromisoformat(at(35))) == 4  # the minute-31 reading
     assert position_at(POSITIONS, datetime.fromisoformat(at(1))) is None  # before any reading
 
 
@@ -43,8 +43,19 @@ def test_position_after_lap_is_taken_as_the_next_lap_starts():
 
 
 def test_best_position_and_the_lap_it_came_on():
-    assert best_position(POSITIONS, LAPS) == (1, 16)  # minute 40 is during lap 16
+    # 1st from minute 41, which is during lap 16 (minutes 40-42), so it first shows at the end of lap 16.
+    assert best_position(POSITIONS, LAPS) == (1, 16)
     assert best_position(POSITIONS, []) is None
+
+
+def test_best_position_ignores_a_brief_mid_lap_reading():
+    blip = [{"date": at(5), "position": 17}, {"date": at(11), "position": 12},
+            {"date": at(21), "position": 2}, {"date": "2024-11-03T15:21:30+00:00", "position": 12}]
+    assert best_position(blip, LAPS) == (12, 1)  # the 2nd lasted half a minute inside lap 6
+
+
+def test_best_position_counts_a_driver_who_never_moves():
+    assert best_position([{"date": at(5), "position": 1}], LAPS) == (1, 1)  # pole, led all the way
 
 
 def test_incomplete_rows_are_skipped():

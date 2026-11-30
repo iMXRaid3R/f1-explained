@@ -56,15 +56,13 @@ def position_after_lap(positions: list[dict], laps: list[dict], lap: int) -> int
 
 
 def best_position(positions: list[dict], laps: list[dict]) -> tuple[int, int] | None:
-    """(best position, lap it was first reached) during the race, or None without the data."""
-    starts = sorted(_lap_starts(laps).items(), key=lambda item: item[1])
-    if not starts:
-        return None
+    """(best position at the end of a lap, first lap it happened), or None without the data.
+
+    Only end-of-lap positions count: mid-lap readings can be briefly jumbled, e.g. while
+    other cars are in the pit lane."""
     best = None
-    for at, pos in _readings(positions):
-        if at < starts[0][1]:
-            continue  # the grid order, before lap 1 started
-        lap = max(number for number, start in starts if start <= at)
-        if best is None or pos < best[0]:
+    for lap in sorted(_lap_starts(laps)):
+        pos = position_after_lap(positions, laps, lap)
+        if pos is not None and (best is None or pos < best[0]):
             best = (pos, lap)
     return best

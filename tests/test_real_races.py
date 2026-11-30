@@ -74,8 +74,11 @@ def run(capsys, *args):
 def test_real_red_flag_tyre_change_is_not_a_stop(capsys):
     code, lines, _ = run(capsys, "explain", "--year", "2024", "--race", "Sao Paulo", "--driver", "VER", "--data-dir", str(SAO_PAULO))
     assert code == 0
-    assert lines[1].startswith("On lap 32, the race was stopped with a red flag")
-    assert lines[-1] == "Overall that was a no-stop strategy (not counting the tyre change during the red flag)."
+    assert lines[0] == "Max Verstappen started 17th on the grid, on intermediate tyres."
+    assert any(line.startswith("On lap 32, the race was stopped with a red flag") for line in lines)
+    assert "Overall that was a no-stop strategy (not counting the tyre change during the red flag)." in lines
+    assert "Max Verstappen took the lead on lap 43." in lines
+    assert lines[-1] == "Max Verstappen finished 1st, up 16 places from 17th on the grid."
 
 
 def test_real_retired_and_non_starting_drivers(capsys):
@@ -101,12 +104,31 @@ def test_real_malaysia_race_is_found_under_its_location(capsys):
 def test_real_malaysia_stops_come_from_pit_lane_visits(capsys):
     code, lines, _ = run(capsys, "explain", "--year", "2026", "--race", "Kuala Lumpur", "--driver", "VER", "--data-dir", str(KUALA_LUMPUR))
     assert code == 0
-    assert "OpenF1 has no pit stop for this" in lines[1]  # tyres changed on the grid before the start
-    assert lines[5].startswith("On lap 43, Max Verstappen made a pit stop")
-    assert lines[-1] == "Overall that was a three-stop strategy."
+    assert "OpenF1 has no pit stop for this" in lines[2]  # tyres changed on the grid before the start
+    assert any(line.startswith("On lap 43, Max Verstappen made a pit stop") for line in lines)
+    assert "Overall that was a three-stop strategy." in lines
 
 
 def test_real_malaysia_safety_car_stop_is_cheap(capsys):
     code, lines, _ = run(capsys, "why-pit", "--year", "2026", "--race", "Kuala Lumpur", "--driver", "VER", "--lap", "9", "--data-dir", str(KUALA_LUMPUR))
     assert code == 0
     assert lines[1].startswith("Cheap stop: the safety car was out")
+
+
+def test_real_penalty_and_track_limits_appear_in_the_story(capsys):
+    code, lines, _ = run(capsys, "explain", "--year", "2024", "--race", "Brazil", "--driver", "PIA", "--data-dir", str(SAO_PAULO))
+    assert code == 0
+    assert "On lap 29, Oscar Piastri got a 10-second time penalty for causing a collision." in lines
+    assert lines[-1] == "Oscar Piastri finished 8th, the same place as on the grid."
+
+
+def test_real_black_and_white_flag_and_deleted_laps(capsys):
+    _, lines, _ = run(capsys, "explain", "--year", "2026", "--race", "Kuala Lumpur", "--driver", "BEA", "--data-dir", str(KUALA_LUMPUR))
+    assert "On lap 55, Oliver Bearman was shown the black-and-white flag, a last warning before a penalty for track limits." in lines
+    assert any(line.startswith("Oliver Bearman had 3 lap times deleted") for line in lines)
+
+
+def test_real_stop_shows_places_lost_in_the_pits(capsys):
+    _, lines, _ = run(capsys, "explain", "--year", "2024", "--race", "Monza", "--driver", "NOR", "--data-dir", str(MONZA))
+    assert lines[1] == "After lap 1, Lando Norris was 3rd (down 2 places)."
+    assert lines[2].endswith("ending a 14-lap stint on mediums (3rd before the stop, 8th after).")

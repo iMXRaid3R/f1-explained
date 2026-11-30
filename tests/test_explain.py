@@ -79,3 +79,53 @@ def test_disqualified_driver_story_says_dsq():
     result = {"driver_number": 27, "dnf": False, "dns": False, "dsq": True}
     lines = explain_race("Nico Hulkenberg", [Stint(27, 1, 1, 69, "HARD")], [], result=result)
     assert lines[-1] == "Nico Hulkenberg was disqualified after the race (DSQ)."
+
+
+def test_one_pit_stop_is_not_used_for_two_tyre_changes():
+    # Bortoleto, Malaysia 2026: softs for lap 1, inters for lap 2, softs again; one 73.9s stop on lap 2.
+    stints = [Stint(5, 1, 1, 1, "SOFT"), Stint(5, 2, 2, 2, "INTERMEDIATE"), Stint(5, 3, 3, 9, "SOFT")]
+    lines = explain_race("Gabriel Bortoleto", stints, [Pit(5, 2, 73.9)])
+    assert sum("73.9s" in line for line in lines) == 1
+    assert "On lap 2, Gabriel Bortoleto changed to intermediate tyres (OpenF1 has no pit stop" in lines[1]
+
+
+POSITIONS = [  # Norris at Monza 2024 (real timings rounded): pole, 3rd after lap 1, 8th after the first stop
+    {"date": "2024-09-01T12:07:46+00:00", "position": 1},
+    {"date": "2024-09-01T13:04:00+00:00", "position": 3},
+    {"date": "2024-09-01T13:25:00+00:00", "position": 8},
+]
+LAPS = [{"lap_number": n, "date_start": f"2024-09-01T13:{3 + 2 * (n - 1):02d}:30+00:00"} for n in range(1, 21)]  # 2-minute laps
+
+
+def test_story_with_grid_positions_penalty_and_result():
+    stints = [Stint(4, 1, 1, 10, "MEDIUM"), Stint(4, 2, 11, 53, "HARD")]
+    race_control = [
+        {"lap_number": 5, "message": "FIA STEWARDS: 5 SECOND TIME PENALTY FOR CAR 4 (NOR) - CAUSING A COLLISION"},
+        {"lap_number": 7, "message": "CAR 4 (NOR) TIME 1:22.000 DELETED - TRACK LIMITS AT TURN 1 LAP 6 13:15:00"},
+    ]
+    result = {"driver_number": 4, "position": 3, "dnf": False, "dns": False, "dsq": False}
+    lines = explain_race("Lando Norris", stints, [Pit(4, 10, 24.1)], race_control, result, POSITIONS, LAPS)
+    assert lines == [
+        "Lando Norris started 1st on the grid, on medium tyres.",
+        "After lap 1, Lando Norris was 3rd (down 2 places).",
+        "On lap 5, Lando Norris got a 5-second time penalty for causing a collision.",
+        "On lap 10, Lando Norris pitted and switched to hard tyres (about 24.1s in the pit lane), "
+        "ending a 10-lap stint on mediums (3rd before the stop, 8th after).",
+        "Overall that was a one-stop strategy.",
+        "Lando Norris had 1 lap time deleted for going outside the track limits (all four wheels over the white lines).",
+        "Lando Norris finished 3rd, down 2 places from 1st on the grid.",
+    ]
+
+
+def test_story_says_when_a_driver_took_the_lead():
+    positions = [{"date": "2024-09-01T12:00:00+00:00", "position": 5}, {"date": "2024-09-01T13:20:00+00:00", "position": 1}]
+    result = {"position": 1, "dnf": False, "dns": False, "dsq": False}
+    lines = explain_race("Charles Leclerc", [Stint(16, 1, 1, 53, "HARD")], [], None, result, positions, LAPS)
+    assert "Charles Leclerc took the lead on lap 9." in lines  # 13:20 is during lap 9 (13:19:30-13:21:30)
+    assert lines[-1] == "Charles Leclerc finished 1st, up 4 places from 5th on the grid."
+
+
+def test_story_without_position_data_keeps_the_old_opening():
+    lines = explain_race("Max Verstappen", [Stint(1, 1, 1, 53, "HARD")], [], result={"position": 2})
+    assert lines[0] == "Max Verstappen started the race on hard tyres."
+    assert lines[-1] == "Max Verstappen finished 2nd."

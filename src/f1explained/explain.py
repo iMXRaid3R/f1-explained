@@ -1,9 +1,11 @@
-"""Turn stints and pit stops into a plain-English race story."""
+"""Turn stints, pit stops, positions and race control messages into a plain-English race story."""
 
 from __future__ import annotations
 
 from .conditions import RED_FLAG, neutralised_at
 from .models import Pit, Stint
+from .penalties import deleted_lap_times, penalty_events
+from .positions import best_position, grid_position, ordinal, places, position_after_lap
 
 STOP_NAMES = {0: "no-stop", 1: "one-stop", 2: "two-stop", 3: "three-stop"}
 
@@ -21,8 +23,9 @@ def _pit_time(pit: Pit | None) -> str:
     return f" (about {pit.duration:.1f}s in the pit lane)" if pit and pit.duration is not None else ""
 
 
-def _result_line(driver_name: str, result: dict | None) -> str | None:
-    """A closing line for a driver who retired or was disqualified, from OpenF1 `session_result`."""
+def _result_line(driver_name: str, result: dict | None, grid: int | None) -> str | None:
+    """How the race ended for this driver, from OpenF1 `session_result`: their finishing place
+    compared with the grid, or that they retired (DNF) or were disqualified (DSQ)."""
     if not result:
         return None
     if result.get("dsq"):
@@ -31,7 +34,60 @@ def _result_line(driver_name: str, result: dict | None) -> str | None:
         laps = result.get("number_of_laps")
         after = f" after {laps} laps" if laps else ""
         return f"{driver_name} retired from the race{after} (DNF: did not finish)."
-    return None
+    finish = result.get("position")
+    if not finish:
+        return None
+    if grid is None:
+        return f"{driver_name} finished {ordinal(finish)}."
+    if grid == finish:
+        return f"{driver_name} finished {ordinal(finish)}, the same place as on the grid."
+    return f"{driver_name} finished {ordinal(finish)}, {places(grid, finish)} from {ordinal(grid)} on the grid."
+
+
+def _stop_positions(positions: list[dict], laps: list[dict], lap: int) -> str:
+    """' (3rd before the stop, 6th after)': position as the stop lap began and after the out-lap."""
+    before = position_after_lap(positions, laps, lap - 1)
+    after = position_after_lap(positions, laps, lap + 1)
+    if before is None or after is None:
+        return ""
+    if before == after:
+        return f" (still {ordinal(after)} after the stop)"
+    return f" ({ordinal(before)} before the stop, {ordinal(after)} after)"
+
+
+def _match_pits(stints: list[Stint], pits: list[Pit]) -> dict[int, Pit]:
+    """Which pit stop goes with each tyre change (index i = change from stints[i] to stints[i+1]).
+
+    A stop is usually on the last lap of the old stint, otherwise on the first lap of the new
+    one. Each stop is used once, so two quick tyre changes can't both claim the same stop."""
+    by_lap = {p.lap: p for p in pits}
+    changes = list(zip(stints, stints[1:]))
+    matches: dict[int, Pit] = {}
+
+    def claim(i: int, lap: int | None) -> None:
+        pit = by_lap.get(lap)
+        if i not in matches and pit and pit not in matches.values():
+            matches[i] = pit
+
+    for i, (prev, cur) in enumerate(changes):  # first try the last lap of the old stint
+        claim(i, prev.lap_end)
+    for i, (prev, cur) in enumerate(changes):  # then the first lap of the new one
+        claim(i, cur.lap_start)
+    return matches
+
+
+def _position_lines(driver_name: str, positions: list[dict], laps: list[dict], grid: int | None, result: dict | None) -> list[str]:
+    """Where the driver ran best, if that says more than the grid slot and the finish do."""
+    best = best_position(positions, laps)
+    if best is None or grid is None:
+        return []
+    pos, lap = best
+    finish = (result or {}).get("position") or 99  # no finishing place (DNF): any best place is news
+    if pos == 1 and grid != 1:
+        return [f"{driver_name} took the lead on lap {lap}."]
+    if pos < min(grid, finish):
+        return [f"{driver_name} ran as high as {ordinal(pos)} (lap {lap})."]
+    return []
 
 
 def explain_race(
@@ -40,24 +96,30 @@ def explain_race(
     pits: list[Pit],
     race_control: list[dict] | None = None,
     result: dict | None = None,
+    positions: list[dict] | None = None,
+    laps: list[dict] | None = None,
 ) -> list[str]:
     """Return one sentence per race event for a single driver.
 
-    `race_control` (OpenF1 messages) is used to spot tyre changes during a red flag, and
-    `result` (the driver's OpenF1 `session_result` row) to say if they retired or didn't start."""
+    The optional OpenF1 data adds to the story when it's there:
+    `race_control` messages (red flags, penalties, deleted lap times), the driver's
+    `session_result` row (finishing place, DNF/DNS/DSQ), and their `position` and `laps`
+    rows (grid slot, places gained or lost)."""
     if result and result.get("dns"):
         return [f"{driver_name} did not start the race (DNS), so there is no race to explain."]
     if not stints:
         raise ValueError(f"No stint data for {driver_name}")
-    race_control = race_control or []
+    race_control, positions, laps = race_control or [], positions or [], laps or []
     stints = sorted(stints, key=lambda s: s.number)
-    pit_by_lap = {p.lap: p for p in pits}
+    number = stints[0].driver_number
+    grid = grid_position(positions)
+    pit_for_change = _match_pits(stints, pits)
 
     events: list[tuple[int, str]] = []  # (lap, sentence), sorted by lap at the end
     matched: set[int] = set()  # laps of pit stops that go with a tyre change
     red_flag_changes = 0
-    for prev, cur in zip(stints, stints[1:]):
-        pit = pit_by_lap.get(prev.lap_end) or pit_by_lap.get(cur.lap_start)
+    for i, (prev, cur) in enumerate(zip(stints, stints[1:])):
+        pit = pit_for_change.get(i)
         lap = pit.lap if pit else cur.lap_start
         tyres = f"{tyre_word(cur.compound)} tyres"
         if pit:
@@ -72,16 +134,28 @@ def explain_race(
         lap_count = prev.laps
         if lap_count is not None:
             text += f", ending {a_or_an(lap_count)} {lap_count}-lap stint on {tyre_word(prev.compound)}s"
+        if pit and neutralised_at(race_control, lap) != RED_FLAG:
+            text += _stop_positions(positions, laps, lap)
         events.append((lap, text + "."))
 
     # OpenF1's tyre data sometimes misses a stint, so a pit stop can have no tyre change to go with it.
     for pit in pits:
         if pit.lap not in matched:
             events.append((pit.lap, f"On lap {pit.lap}, {driver_name} made a pit stop{_pit_time(pit)}, "
-                                    "but OpenF1 has no record of which tyres were fitted."))
+                                    "but OpenF1 has no record of which tyres were fitted"
+                                    f"{_stop_positions(positions, laps, pit.lap)}."))
+    events += penalty_events(race_control, number, driver_name)
 
-    lines = [f"{driver_name} started the race on {tyre_word(stints[0].compound)} tyres."]
-    lines += [text for _, text in sorted(events)]
+    tyres = f"{tyre_word(stints[0].compound)} tyres"
+    if grid:
+        lines = [f"{driver_name} started {ordinal(grid)} on the grid, on {tyres}."]
+    else:
+        lines = [f"{driver_name} started the race on {tyres}."]
+    after_lap_1 = position_after_lap(positions, laps, 1)
+    if grid and after_lap_1:
+        change = "no change" if after_lap_1 == grid else places(grid, after_lap_1)
+        lines.append(f"After lap 1, {driver_name} was {ordinal(after_lap_1)} ({change}).")
+    lines += [text for _, text in sorted(events, key=lambda event: event[0])]  # by lap; same-lap order kept
 
     # Count visits to the pit lane when we have them (tyre changes on the grid or under a
     # red flag aren't pit stops); without pit data, count the tyre changes instead.
@@ -94,5 +168,11 @@ def explain_race(
     if red_flag_changes:
         extra = f" (not counting the tyre change{'s' if red_flag_changes > 1 else ''} during the red flag)"
     lines.append(f"Overall that was a {label} strategy{extra}.")
-    ending = _result_line(driver_name, result)
+
+    lines += _position_lines(driver_name, positions, laps, grid, result)
+    deleted = deleted_lap_times(race_control, number)
+    if deleted:
+        lines.append(f"{driver_name} had {deleted} lap time{'' if deleted == 1 else 's'} deleted for going "
+                     "outside the track limits (all four wheels over the white lines).")
+    ending = _result_line(driver_name, result, grid)
     return lines + ([ending] if ending else [])
