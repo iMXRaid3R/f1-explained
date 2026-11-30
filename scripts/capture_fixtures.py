@@ -21,7 +21,7 @@ from f1explained.gaps import FRESH_S
 
 FIXTURES = Path(__file__).resolve().parent.parent / "tests" / "fixtures"
 
-LAP_FIELDS = ("session_key", "driver_number", "lap_number", "date_start")
+LAP_FIELDS = ("session_key", "driver_number", "lap_number", "date_start", "lap_duration", "is_pit_out_lap")
 
 # folder: (session_key, driver whose gaps to keep, or None to skip intervals)
 RACES = {
@@ -55,7 +55,13 @@ def keep_near_stops(intervals: list[dict], laps: list[dict], stints: list[dict])
 def capture(folder_name: str, session_key: int, gaps_driver: int | None) -> None:
     folder = FIXTURES / folder_name
     folder.mkdir(parents=True, exist_ok=True)
-    for endpoint in ("sessions", "drivers", "stints", "pit", "race_control", "session_result", "position"):
+    sessions = http_fetch("sessions", session_key=session_key)
+    save(folder, "sessions", sessions)
+    save(folder, "meetings", http_fetch("meetings", meeting_key=sessions[0]["meeting_key"]))
+    for endpoint in ("drivers", "stints", "pit", "race_control", "session_result", "position"):
+        save(folder, endpoint, http_fetch(endpoint, session_key=session_key))
+    time.sleep(30)  # stay under OpenF1's 30 requests a minute
+    for endpoint in ("overtakes", "championship_drivers", "weather"):
         save(folder, endpoint, http_fetch(endpoint, session_key=session_key))
     laps = [{k: lap.get(k) for k in LAP_FIELDS} for lap in http_fetch("laps", session_key=session_key)]
     save(folder, "laps", laps)
