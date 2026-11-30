@@ -180,3 +180,30 @@ def test_http_429_says_to_wait(monkeypatch):
     monkeypatch.setattr(api.requests, "get", fake_get)
     with pytest.raises(api.OpenF1Error, match="Wait a minute"):
         api.http_fetch("intervals")
+
+
+MEETINGS = [
+    {"meeting_key": 1282, "year": 2026, "meeting_name": "Bahrain Grand Prix", "meeting_official_name": "FORMULA 1 GULF AIR BAHRAIN GRAND PRIX 2026"},
+    {"meeting_key": 1308, "year": 2026, "meeting_name": "Bahrain Grand Prix", "meeting_official_name": "FORMULA 1 GULF AIR BAHRAIN GRAND PRIX IN MALAYSIA 2026"},
+]
+SESSIONS_2026 = [
+    {"session_key": 11261, "meeting_key": 1282, "country_name": "Bahrain", "circuit_short_name": "Sakhir", "location": "Sakhir"},
+    {"session_key": 11731, "meeting_key": 1308, "country_name": "Bahrain", "circuit_short_name": "Kuala Lumpur", "location": "Kuala Lumpur"},
+]
+
+
+def fake_fetch(endpoint, **params):
+    return {"sessions": SESSIONS_2026, "meetings": MEETINGS}[endpoint]
+
+
+def test_find_session_by_a_phrase_from_the_official_name():
+    assert api.find_session(2026, "Malaysia", fetch=fake_fetch)["session_key"] == 11731
+
+
+def test_find_session_by_grand_prix_name_is_still_ambiguous_when_two_share_it():
+    with pytest.raises(api.OpenF1Error, match="Kuala Lumpur, Sakhir"):
+        api.find_session(2026, "Bahrain Grand Prix", fetch=fake_fetch)
+
+
+def test_meeting_names_are_empty_when_unavailable(fetch):
+    assert api.meeting_names(2024, fetch) == {}  # the hand-written fixtures have no meetings.json

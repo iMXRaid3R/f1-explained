@@ -11,7 +11,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 from typing import Callable
 
-from .api import LIVE_MARGIN_MIN, Fetch, OpenF1Error
+from .api import LIVE_MARGIN_MIN, Fetch, OpenF1Error, meeting_names
 from .glossary import GLOSSARY, lookup
 from .race import DriverRace, auto_gaps, driver_name, load_driver_race, race_story, stop_laps, stop_reasons
 
@@ -72,9 +72,12 @@ def race_status(session: dict, now: datetime) -> str | None:
 TAGS = {"cancelled": "[cancelled]", "upcoming": "[upcoming, no data yet]", "live": "[live now, data after the race]", "no data": "[no data]"}
 
 
-def race_label(session: dict, status: str | None = None) -> str:
+def race_label(session: dict, status: str | None = None, meeting: dict | None = None) -> str:
+    """'2024-09-01  Italian Grand Prix (Monza)', or the country instead of the Grand Prix name
+    if the `meeting` isn't known."""
     when = (session.get("date_start") or "")[:10]
-    place = f"{session.get('country_name')} ({session.get('circuit_short_name')})"
+    title = (meeting or {}).get("meeting_name") or session.get("country_name")
+    place = f"{title} ({session.get('circuit_short_name')})"
     label = f"{when}  {place}" if when else place
     return f"{label}  {TAGS[status]}" if status else label
 
@@ -116,9 +119,11 @@ def pick_session(fetch: Fetch, ask: Ask, say: Say, now: datetime, year: int, rac
     Upcoming/live comes from the race dates. "No data" is only known once someone picks the
     race (checking every race up front would mean one extra request per race), so `no_data`
     remembers those for as long as this season's list is in use."""
+    meetings = meeting_names(year, fetch)  # Grand Prix names for the list; one request, remembered
     while True:
         statuses = [race_status(s, now) or ("no data" if s["session_key"] in no_data else None) for s in races]
-        picked = choose(ask, say, f"\nRaces in {year}:", [race_label(s, st) for s, st in zip(races, statuses)], back=True)
+        labels = [race_label(s, st, meetings.get(s.get("meeting_key"))) for s, st in zip(races, statuses)]
+        picked = choose(ask, say, f"\nRaces in {year}:", labels, back=True)
         if picked is None or picked == BACK:
             return picked
         session, status = races[picked], statuses[picked]

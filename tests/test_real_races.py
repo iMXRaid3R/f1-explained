@@ -96,10 +96,11 @@ def test_real_switch_to_full_wets_is_rain(capsys):
     assert "note: no gap data" in err  # this fixture has no laps/intervals
 
 
-def test_real_malaysia_race_is_found_under_its_location(capsys):
-    code, _, err = run(capsys, "explain", "--year", "2026", "--race", "Malaysia", "--driver", "VER", "--data-dir", str(KUALA_LUMPUR))
-    assert code == 1
-    assert "Try one of: Kuala Lumpur." in err  # OpenF1 files this race under country 'Bahrain'
+def test_real_malaysia_race_is_found_by_its_official_name(capsys):
+    # OpenF1 files this race under country 'Bahrain'; the official name says "... IN MALAYSIA 2026".
+    code, lines, _ = run(capsys, "explain", "--year", "2026", "--race", "Malaysia", "--driver", "VER", "--data-dir", str(KUALA_LUMPUR))
+    assert code == 0
+    assert lines[0] == "Max Verstappen started 1st on the grid, on intermediate tyres."
 
 
 def test_real_malaysia_stops_come_from_pit_lane_visits(capsys):
@@ -156,3 +157,13 @@ def test_real_penalty_served_at_a_stop(capsys):
     _, lines, _ = run(capsys, "why-pit", "--year", "2026", "--race", "Las Vegas", "--driver", "HAM", "--lap", "20", "--data-dir", str(LAS_VEGAS))
     assert "Penalty served: the 10-second time penalty from lap 17 was served at this stop." in lines[2]
     assert not any(line.startswith("Long stop") for line in lines)
+
+
+def test_real_menu_shows_grand_prix_names():
+    from f1explained import api
+    from f1explained.menu import run_menu
+
+    answers = iter(["1", "2026", "q"])
+    printed = []
+    run_menu(api.file_fetch(KUALA_LUMPUR), ask=lambda prompt: next(answers), say=printed.append)
+    assert "  1. 2026-10-04  Bahrain Grand Prix (Kuala Lumpur)" in printed

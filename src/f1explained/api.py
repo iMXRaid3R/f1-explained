@@ -91,20 +91,40 @@ def _plain(text: str) -> str:
     return "".join(c for c in decomposed if not unicodedata.combining(c)).strip().lower()
 
 
+def _meeting_matches(meeting: dict, wanted: str) -> bool:
+    """Does `wanted` name this Grand Prix? 'sao paulo grand prix', 'sao paulo' or a phrase from
+    the official name, e.g. 'malaysia' in 'FORMULA 1 ... BAHRAIN GRAND PRIX IN MALAYSIA 2026'."""
+    name = _plain(meeting.get("meeting_name") or "")
+    official = _plain(meeting.get("meeting_official_name") or "")
+    return (bool(name) and wanted in (name, name.removesuffix(" grand prix"))) or f" {wanted} " in f" {official} "
+
+
+def meeting_names(year: int, fetch: Fetch = http_fetch) -> dict[int, dict]:
+    """The season's OpenF1 `meetings` (Grand Prix weekends) by meeting_key, or {} if unavailable."""
+    try:
+        return {m["meeting_key"]: m for m in fetch("meetings", year=year) if m.get("meeting_key")}
+    except OpenF1Error:
+        return {}
+
+
 def find_session(year: int, race: str, session_name: str = "Race", fetch: Fetch = http_fetch) -> dict:
-    """Find one session by year and a race name (country, circuit or location)."""
+    """Find one session by year and a race name: country, circuit or location first, then the
+    Grand Prix name (which costs one more request, so it's only tried when the others miss)."""
     sessions = fetch("sessions", year=year, session_name=session_name)
     wanted = _plain(race)
     matches = [
         s for s in sessions
         if any(n and _plain(n) == wanted for n in (s.get("country_name"), s.get("circuit_short_name"), s.get("location")))
     ]
+    if not matches:
+        meetings = meeting_names(year, fetch)
+        matches = [s for s in sessions if _meeting_matches(meetings.get(s.get("meeting_key"), {}), wanted)]
     if len(matches) == 1:
         return matches[0]
     if matches:  # a country with more than one race, e.g. Italy 2024 (Imola and Monza)
         options = ", ".join(sorted(s.get("location") or "?" for s in matches))
         raise OpenF1Error(f"'{race}' matches more than one {session_name} in {year}: {options}. Use one of those instead.")
-    # Race names can surprise you (the 2026 race in Malaysia is filed under Bahrain), so list them.
+    # Race names can surprise you, so list the places to try.
     places = sorted({s["location"] for s in sessions if s.get("location")})
     hint = f" Try one of: {', '.join(places)}." if places else ""
     raise OpenF1Error(f"No {session_name} session found for '{race}' in {year}.{hint}")
