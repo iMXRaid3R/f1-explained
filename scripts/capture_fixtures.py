@@ -28,6 +28,7 @@ RACES = {
     "monza_2024": (9590, 4),  # 2024 Italian GP, dry; Lando Norris
     "sao_paulo_2024": (9636, None),  # 2024 Sao Paulo GP: rain, a red flag, retirements, a DSQ
     "kuala_lumpur_2026": (11731, None),  # 2026 race in Malaysia (filed as Bahrain): safety cars, gaps in tyre data
+    "las_vegas_2026": (11420, None),  # 2026 Las Vegas GP: Hadjar's long stop for a new front wing
 }
 
 
