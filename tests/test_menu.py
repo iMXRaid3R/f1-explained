@@ -27,7 +27,7 @@ def run(fetch, *answers, now=NOW):
 
 def test_races_are_listed_by_date_and_drivers_by_name(fetch):
     # Season Enter (2024), Monza is race 3, then quit at the driver list.
-    code, out = run(fetch, "", "3", "q")
+    code, out = run(fetch, "1", "", "3", "q")
     assert code == 0
     assert out.index("Bahrain") < out.index("Italy (Monza)")
     assert "1. Lando Norris (NOR, McLaren)" in out
@@ -35,7 +35,7 @@ def test_races_are_listed_by_date_and_drivers_by_name(fetch):
 
 
 def test_race_story_from_menu(fetch):
-    code, out = run(fetch, "2024", "3", "1", "1", "q")
+    code, out = run(fetch, "1", "2024", "3", "1", "1", "q")
     assert code == 0
     assert "Why did they pit? (stops on laps 14, 35)" in out
     assert "Overall that was a two-stop strategy." in out
@@ -43,21 +43,32 @@ def test_race_story_from_menu(fetch):
 
 def test_why_pit_asks_which_stop_and_uses_gap_data(fetch):
     # Lando Norris -> "Why did they pit?" -> second stop (lap 35)
-    code, out = run(fetch, "2024", "3", "1", "2", "2", "q")
+    code, out = run(fetch, "1", "2024", "3", "1", "2", "2", "q")
     assert "Which stop?" in out
     assert "Defence: the car behind was 1.2s back" in out
 
 
 def test_single_stop_skips_the_stop_question(fetch):
-    code, out = run(fetch, "2024", "3", "2", "2", "q")
+    code, out = run(fetch, "1", "2024", "3", "2", "2", "q")
     assert "Why did they pit? (stop on lap 20)" in out
     assert "Which stop?" not in out
     assert "Max Verstappen came in from medium tyres" in out
 
 
 def test_glossary_from_menu_suggests_close_terms(fetch):
-    code, out = run(fetch, "2024", "3", "1", "3", "undercu", "q")
+    code, out = run(fetch, "1", "2024", "3", "1", "3", "undercu", "q")
     assert "Did you mean: undercut?" in out
+
+
+def test_glossary_comes_first_without_picking_a_race():
+    def no_network(endpoint, **params):
+        raise AssertionError("looking up a term shouldn't fetch any race data")
+
+    code, out = run(no_network, "2", "undercut", "2", "drs", "q")
+    assert code == 0
+    assert "undercut: Pitting before a rival" in out
+    assert "drs: Drag Reduction System" in out
+    assert "Which season?" not in out
 
 
 def test_bad_answers_are_asked_again():
@@ -67,14 +78,14 @@ def test_bad_answers_are_asked_again():
 
 
 def test_bad_year_and_empty_season_are_asked_again(fetch):
-    code, out = run(fetch, "1999", "2023", "q")  # 1999 is out of range; fixtures have no 2023 races
+    code, out = run(fetch, "1", "1999", "2023", "q")  # 1999 is out of range; fixtures have no 2023 races
     assert code == 0
     assert "Please type a year from 2023 to 2024." in out
     assert "No races found for 2023." in out
 
 
 def test_race_without_data_is_marked_after_trying_it(fetch):
-    code, out = run(fetch, "2024", "1", "q")  # Bahrain has no driver data in the fixtures
+    code, out = run(fetch, "1", "2024", "1", "q")  # Bahrain has no driver data in the fixtures
     assert "OpenF1 has no data for that race" in out
     first_list, second_list = out.split("Races in 2024:")[1:]
     assert "Bahrain (Sakhir)  [no data]" not in first_list
@@ -82,21 +93,21 @@ def test_race_without_data_is_marked_after_trying_it(fetch):
 
 
 def test_cancelled_race_is_marked_and_explained(fetch):
-    code, out = run(fetch, "2024", "2", "q")  # Japan 2024 is cancelled in the fixtures
+    code, out = run(fetch, "1", "2024", "2", "q")  # Japan 2024 is cancelled in the fixtures
     assert "2024-04-07  Japan (Suzuka)  [cancelled]" in out
     assert "That race was cancelled" in out
     assert "Drivers:" not in out
 
 
 def test_upcoming_race_is_marked_and_explained(fetch):
-    code, out = run(fetch, "2024", "4", "q")
+    code, out = run(fetch, "1", "2024", "4", "q")
     assert "2024-12-08  United Arab Emirates (Yas Marina Circuit)  [upcoming, no data yet]" in out
     assert "That race hasn't happened yet (it starts 2024-12-08)" in out
     assert "Drivers:" not in out
 
 
 def test_live_race_is_marked_and_explained(fetch):
-    code, out = run(fetch, "2024", "4", "q", now=datetime(2024, 12, 8, 14, 0, tzinfo=timezone.utc))
+    code, out = run(fetch, "1", "2024", "4", "q", now=datetime(2024, 12, 8, 14, 0, tzinfo=timezone.utc))
     assert "[live now, data after the race]" in out
     assert "That race is live right now" in out
 

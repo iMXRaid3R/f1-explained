@@ -167,6 +167,16 @@ def run_menu(fetch: Fetch, ask: Ask | None = None, say: Say | None = None, now: 
     ask = ask or input
     say = say or print
     say("F1 explained: pick a race and a driver, and get their race in plain English.")
+    # Terms come first too, so you can look one up without picking a race and driver.
+    while True:
+        start = choose(ask, say, "\nWhat would you like to do?", ["Explore a race", "Explain an F1 term"])
+        if start is None:
+            return 0
+        if start == 0:
+            break
+        say("")
+        explain_term(ask, say)
+
     picked = pick_race(fetch, ask, say, now or datetime.now(timezone.utc))
     if picked is None:
         return 0
