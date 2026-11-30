@@ -40,41 +40,45 @@ Run the commands below with `uv run` in front (`uv run f1 glossary`), or activat
 f1                                 # live OpenF1 data
 f1 menu --data-dir tests/fixtures  # same menu, offline, on small hand-written sample data
 ```
-Type the number of an option and press Enter; `q` (or Ctrl+C) quits. The first question lets you look up an F1 term without picking a race (option 2):
+Type the number of an option and press Enter. `b` goes back one step (from a driver to the driver list, then the race list, the season and the first question), and `q` (or Ctrl+C) quits. The first question lets you look up an F1 term without picking a race (option 2):
 ```
 What would you like to do?
   1. Explore a race
   2. Explain an F1 term
 Pick 1-2 (q to quit): 1
 
-Which season? 2023-2026 [Enter for 2026, q to quit]: 2024
+Which season? 2023-2026 [Enter for 2026, b to go back, q to quit]: 2024
 
 Races in 2024:
   1. 2024-03-02  Bahrain (Sakhir)
   2. 2024-04-07  Japan (Suzuka)  [cancelled]
   3. 2024-09-01  Italy (Monza)
   4. 2024-12-08  United Arab Emirates (Yas Marina Circuit)
-Pick 1-4 (q to quit): 3
+Pick 1-4 (b to go back, q to quit): 3
 
 Drivers:
   1. Lando Norris (NOR, McLaren)
   2. Max Verstappen (VER, Red Bull Racing)
-Pick 1-2 (q to quit): 1
+Pick 1-2 (b to go back, q to quit): 1
 
 What would you like to know about Lando Norris?
   1. Tell me the story of their race
   2. Why did they pit? (stops on laps 14, 35)
   3. Explain an F1 term
-Pick 1-3 (q to quit): 2
+  4. Pick another driver from this race
+  5. Pick another race
+Pick 1-5 (b to go back, q to quit): 2
 
 Which stop?
   1. Lap 14
   2. Lap 35
-Pick 1-2 (q to quit): 2
+Pick 1-2 (b to go back, q to quit): 2
 Lando Norris came in from medium tyres that were 21 laps old and fitted fresh hards.
 ...
 Defence: the car behind was 1.2s back. Pitting covers the risk of being undercut.
 ```
+
+After an answer you're back at the questions for that driver, so you can choose 4 or 5 to look at someone else. The menu remembers what it has already fetched, so another driver in the same race takes 3 requests to OpenF1 instead of 8.
 
 Races that can't be explained are marked in the list. Picking one tells you why and takes you back to the list:
 - `[cancelled]`: OpenF1 lists the race but marks it cancelled (e.g. Bahrain and Saudi Arabia 2026).

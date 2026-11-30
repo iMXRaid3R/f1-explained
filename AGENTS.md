@@ -28,7 +28,7 @@ Tests must never hit the network. They use JSON fixtures in `tests/fixtures/` th
 - `src/f1explained/conditions.py`: red flag / safety car / VSC laps from OpenF1 `race_control`
 - `src/f1explained/positions.py`: grid slot, places gained or lost and best position, from OpenF1 `position` + `laps`
 - `src/f1explained/penalties.py`: penalties, black-and-white flags and deleted lap times, read from `race_control` message text
-- `src/f1explained/menu.py`: the interactive menu (`f1` with no command); talks to the user only through injected `ask`/`say` functions
+- `src/f1explained/menu.py`: the interactive menu (`f1` with no command); talks to the user only through injected `ask`/`say` functions. `b` goes back a step (`BACK`), and `remember` caches fetches for the session
 - `src/f1explained/gaps.py`: gaps to the cars ahead/behind at a lap, from OpenF1 `intervals` + `laps`
 - `src/f1explained/glossary.py`: term definitions (`f1 glossary`)
 - `src/f1explained/cli.py`: argparse entry point; the only module that prints or exits (apart from `menu.py`, which prints only through its `say` function)
