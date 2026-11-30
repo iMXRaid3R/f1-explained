@@ -47,6 +47,7 @@ First real run: 2026-11-29 evening, 2024 Italian GP (session 9590) and the 2026 
 
 - [x] Menu: F1 terms available from the first question, without picking a race and driver
 - [x] Story: grid slot, position after lap 1 and around each stop, took the lead / best place, finish vs grid, penalties, black-and-white flags, deleted lap times (`positions.py`, `penalties.py`); 123 tests
+- [x] why-pit: named rival battles (undercut / overcut / cover, and whether it worked), long stops explained as a served penalty or likely damage (`battles.py`); Las Vegas 2026 fixture; 144 tests
 
 ## Stretch
 - [ ] Add `--session` demo and more glossary terms (added red flag, intermediate, DNF)

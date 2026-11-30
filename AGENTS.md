@@ -20,9 +20,10 @@ Tests must never hit the network. They use JSON fixtures in `tests/fixtures/` th
 
 ## File layout
 - `src/f1explained/api.py`: OpenF1 access (`http_fetch` for the network, `file_fetch` for fixtures/offline), `find_session`, `find_driver`
-- `src/f1explained/models.py`: `Stint` and `Pit` dataclasses parsed from API JSON
+- `src/f1explained/models.py`: `Stint` and `Pit` dataclasses parsed from API JSON (`Pit` keeps both pit-lane time and stationary time)
 - `src/f1explained/explain.py`: builds the race story (`f1 explain`)
-- `src/f1explained/strategy.py`: explains why a stop happened (`f1 why-pit`)
+- `src/f1explained/strategy.py`: explains why a stop happened (`f1 why-pit`), including long stops (damage or a served penalty)
+- `src/f1explained/battles.py`: the rival just ahead/behind around a stop, and whether it was an undercut, overcut or cover
 - `src/f1explained/race.py`: `DriverRace` and `load_driver_race` (one driver's stints, pits, race control messages, result, positions and laps), `race_story`, `stop_reasons`, `stop_laps`, `auto_gaps`; shared by the CLI commands and the menu
 - `src/f1explained/conditions.py`: red flag / safety car / VSC laps from OpenF1 `race_control`
 - `src/f1explained/positions.py`: grid slot, places gained or lost and best position, from OpenF1 `position` + `laps`
@@ -31,7 +32,7 @@ Tests must never hit the network. They use JSON fixtures in `tests/fixtures/` th
 - `src/f1explained/gaps.py`: gaps to the cars ahead/behind at a lap, from OpenF1 `intervals` + `laps`
 - `src/f1explained/glossary.py`: term definitions (`f1 glossary`)
 - `src/f1explained/cli.py`: argparse entry point; the only module that prints or exits (apart from `menu.py`, which prints only through its `say` function)
-- `tests/`: pytest suite; `tests/fixtures/`: hand-written OpenF1-shaped samples for edge cases; `tests/fixtures/<race>_<year>/`: real OpenF1 responses for three races (`tests/test_real_races.py`)
+- `tests/`: pytest suite; `tests/fixtures/`: hand-written OpenF1-shaped samples for edge cases; `tests/fixtures/<race>_<year>/`: real OpenF1 responses for four races (`tests/test_real_races.py`)
 - `scripts/capture_fixtures.py`: re-saves the real-race fixtures from OpenF1 (run by hand, never from tests)
 
 ## Conventions
@@ -63,6 +64,6 @@ Tests must never hit the network. They use JSON fixtures in `tests/fixtures/` th
 - Do not commit secrets or API keys.
 
 ## Known data caveat
-The top-level files in `tests/fixtures/` are small hand-written samples in the OpenF1 response shape (synthetic values, not real race results); use them for edge cases only. Real numbers come from `tests/fixtures/monza_2024/` (dry), `sao_paulo_2024/` (rain, red flag, DNF/DNS/DSQ) and `kuala_lumpur_2026/` (safety cars, incomplete tyre data), captured from OpenF1 on 2026-11-29. All three have `position` and every driver's `laps` (trimmed to the four fields the code reads). Only Monza has `intervals`, trimmed to the minute before each Norris (#4) stop, so gaps for other drivers or laps are not in it.
+The top-level files in `tests/fixtures/` are small hand-written samples in the OpenF1 response shape (synthetic values, not real race results); use them for edge cases only. Real numbers come from `tests/fixtures/monza_2024/` (dry), `sao_paulo_2024/` (rain, red flag, DNF/DNS/DSQ) `kuala_lumpur_2026/` (safety cars, incomplete tyre data) and `las_vegas_2026/` (a front-wing stop and a served penalty), captured from OpenF1 on 2026-11-29. All four have `position` and every driver's `laps` (trimmed to the four fields the code reads). Only Monza has `intervals`, trimmed to the minute before each Norris (#4) stop, so gaps for other drivers or laps are not in it.
 
 Other things real OpenF1 data does: it answers a query with no matches with a 404 `{"detail": "No results found."}` (treated as `[]`); it allows about 30 requests a minute; `stints` can miss a stint or include a tyre change on the grid with no `pit` row; the 2026 race in Malaysia has `country_name` 'Bahrain'; `starting_grid` has nothing for race sessions (the first `position` reading is the grid instead); and penalty messages have an empty `driver_number`, so the car number comes from the text.

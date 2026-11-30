@@ -5,7 +5,7 @@ A command-line tool that explains Formula 1 races and pit strategy in plain Engl
 ## What it does
 - `f1` on its own: an interactive menu. Pick a season, race and driver from numbered lists, then choose what you want explained, or look up an F1 term straight away. You don't need to know race names, driver codes or lap numbers.
 - `f1 explain`: tells the story of one driver's race: grid slot and starting tyres, places gained or lost, each pit stop, penalties, overall strategy, and where they finished.
-- `f1 why-pit`: explains why a driver pitted on a particular lap (tyre wear, undercut, defence, rain, safety car or red flag).
+- `f1 why-pit`: explains why a driver pitted on a particular lap: tyre wear, rain, a safety car or red flag, the rival they were racing (undercut, overcut or covering a rival's stop, and whether it worked), or a long stop for repairs or to serve a penalty.
 - `f1 glossary`: defines common F1 terms like *undercut*, *DRS*, and *stint*.
 
 ## Installation
@@ -92,7 +92,9 @@ f1 glossary            # list all terms
 ```
 `--race` accepts a country, circuit, or location, with or without accents (`Sao Paulo` works). If a country had more than one race that season (Italy in 2024: Imola and Monza), the error lists them so you can pick one. If nothing matches, the error lists the locations you can use. This helps when a race is filed somewhere unexpected: OpenF1 lists the 2026 race in Malaysia as the Bahrain Grand Prix, so use `--race "Kuala Lumpur"`. `--driver` accepts a 3-letter code (`VER`) or car number. Add `--session Sprint` to explain a sprint race instead of the Grand Prix, and `--data-dir <folder>` to read saved JSON files instead of the network.
 
-`why-pit` reads the gaps to the cars ahead and behind from OpenF1's `intervals` data at the start of the stop lap. Pass `--gap-ahead` / `--gap-behind` (seconds) to use your own numbers instead. If no gap data is available, it prints a note and explains the stop without it.
+`why-pit` looks at the cars directly ahead of and behind the driver just before the stop. If one of them pitted within 4 laps, it names them and says whether the stop was an **undercut** (pitting first to get ahead on fresher tyres), an **overcut** (staying out longer), or a **cover** (pitting straight after the car behind so it can't undercut), and who came out ahead. A stop where the car sat still much longer than the race's usual stop (4+ seconds more) is explained as **serving a time penalty** if one was waiting, otherwise as likely **repairs**, such as a new front wing.
+
+It also reads the gaps to the cars ahead and behind from OpenF1's `intervals` data at the start of the stop lap. Pass `--gap-ahead` / `--gap-behind` (seconds) to use your own numbers instead. If no gap data is available, it prints a note and explains the stop without it.
 
 Both commands also read OpenF1's race control messages, race results and position data, so they can tell you about:
 - where the driver **started on the grid**, where they were after lap 1, their place before and after each stop, when they took the lead or their best place, and where they **finished** compared with the grid,
@@ -120,7 +122,13 @@ Lando Norris finished 3rd, down 2 places from 1st on the grid.
 $ f1 why-pit --year 2024 --race Monza --driver NOR --lap 14 --data-dir tests/fixtures/monza_2024
 Lando Norris came in from medium tyres that were 14 laps old and fitted fresh hards.
 The tyres were not close to worn out (14 of roughly 28 laps), so this stop was a strategic choice, not forced by wear.
-Undercut: the car ahead was only 1.0s away. ...
+Undercut on Charles Leclerc, the car just ahead: Lando Norris pitted first and Charles Leclerc came in 1 lap later. It worked: Lando Norris came out ahead.
+...
+
+$ f1 why-pit --year 2024 --race Monza --driver PIA --lap 16 --data-dir tests/fixtures/monza_2024
+...
+Cover: Charles Leclerc, the car just behind, pitted on lap 15, so Oscar Piastri came in the next lap to stop Charles Leclerc getting ahead with fresher tyres (an undercut). It worked: Oscar Piastri stayed ahead.
+...
 
 $ f1 why-pit --year 2024 --race Monza --driver NOR --lap 32 --data-dir tests/fixtures/monza_2024
 Lando Norris came in from hard tyres that were 18 laps old and fitted fresh hards.
@@ -155,6 +163,18 @@ $ f1 explain --year 2024 --race "Sao Paulo" --driver SAI --data-dir tests/fixtur
 Carlos Sainz retired from the race after 38 laps (DNF: did not finish).
 ```
 
+The 2026 Las Vegas GP, where Isack Hadjar needed a new front wing and Lewis Hamilton served a penalty in the pits:
+
+```
+$ f1 why-pit --year 2026 --race "Las Vegas" --driver HAD --lap 26 --data-dir tests/fixtures/las_vegas_2026
+Isack Hadjar came in from medium tyres that were 7 laps old and fitted fresh softs.
+Long stop: the car was stationary for 13.4s, when most stops in this race took about 3.4s. That usually means extra work, such as fitting a new front wing after damage, or a problem with a wheel.
+
+$ f1 why-pit --year 2026 --race "Las Vegas" --driver HAM --lap 20 --data-dir tests/fixtures/las_vegas_2026
+...
+Penalty served: the 10-second time penalty from lap 17 was served at this stop. The crew has to wait 10 seconds before touching the car, so it was stationary for 13.6s.
+```
+
 ```
 $ f1 glossary undercut
 undercut: Pitting before a rival so fresh tyres give faster laps, letting you jump ahead when they stop.
@@ -164,7 +184,7 @@ undercut: Pitting before a rival so fresh tyres give faster laps, letting you ju
 ```bash
 uv run pytest -v
 ```
-Tests run fully offline using fixtures: real OpenF1 responses for three races in `tests/fixtures/monza_2024/`, `sao_paulo_2024/` and `kuala_lumpur_2026/` (saved with `uv run python scripts/capture_fixtures.py`), plus small hand-written samples in `tests/fixtures/` for edge cases such as cancelled races and missing data.
+Tests run fully offline using fixtures: real OpenF1 responses for four races in `tests/fixtures/monza_2024/`, `sao_paulo_2024/`, `kuala_lumpur_2026/` and `las_vegas_2026/` (saved with `uv run python scripts/capture_fixtures.py`), plus small hand-written samples in `tests/fixtures/` for edge cases such as cancelled races and missing data.
 
 ## Known limitations
 - Tyre-life figures are rough teaching heuristics, not real team models.
@@ -174,4 +194,5 @@ Tests run fully offline using fixtures: real OpenF1 responses for three races in
 - OpenF1's tyre data is incomplete for some races, so a stop can show up with no tyre change (the story says so).
 - The grid slot is the first position OpenF1 recorded for the driver, just before the start. Positions are read at the end of each lap, so a place gained and lost within a lap isn't mentioned.
 - Penalties are read from the text of race control messages, so a penalty worded in a way the tool doesn't know is left out.
+- OpenF1 doesn't say why a car pitted. Rival battles are worked out from the running order (only the cars directly ahead and behind, within 4 laps), and "repairs, such as a new front wing" is a likely reason for a long stop, not a certainty.
 - OpenF1 treats a session (practice, qualifying, sprint or race) as live from 30 minutes before it starts until 30 minutes after it ends. During that time it limits all data to paying users, past races included. Network commands, including the menu, then stop with `error: OpenF1 refused 'sessions': 401 ...` followed by an explanation of this rule. Try again after the window, or use `--data-dir` with saved files (e.g. `f1 menu --data-dir tests/fixtures`).

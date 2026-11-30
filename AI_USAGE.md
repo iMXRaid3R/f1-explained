@@ -19,6 +19,7 @@ This is a backward-looking, honest log. Update it as you go, not at the end.
 - 2026-11-29, Claude Code: asked to try a wet race (2024 Sao Paulo GP) and the 2026 race in Malaysia. It ran the commands on real OpenF1 data and found the problems listed below. It fixed them: `conditions.py` reads red flags, safety cars and VSCs from `race_control`; the story reads `session_result` for DNF/DNS/DSQ and counts stops from pit-lane records; why-pit explains rain and cheap safety-car stops. It also saved both races as real fixtures and added 27 tests.
 - 2026-11-29, Claude Code: asked to check the README against actual behavior. It installed from a fresh clone, replayed the menu transcript, and ran every documented command and flag live and offline. It fixed one bug and several out-of-date README lines (below).
 - 2026-11-29, Claude Code: asked to offer F1 terms earlier in the menu and to add grid position, position changes and penalties to the race story. It added a first menu question (race or term), `positions.py` and `penalties.py`, captured `position` and `laps` for the three real races, and added 22 tests.
+- 2026-11-29, Claude Code: asked to explain more behind pit stops (damage like Hadjar's front wing in Las Vegas, racing a rival, undercuts, overcuts and covering a rival's stop). OpenF1 has no reason for a stop, so it worked these out from the data: `battles.py` finds the car directly ahead or behind before the stop and compares places after both stops; an unusually long stationary time (`stop_duration`) marks repairs or a served penalty. It captured Las Vegas 2026 and added 21 tests.
 
 ## Where AI was wrong or needed fixing
 *(Fill this in honestly. Examples to look for: invented API fields, wrong pit-lap matching, over-confident strategy claims.)*
@@ -42,6 +43,9 @@ This is a backward-looking, honest log. Update it as you go, not at the end.
 - Its first "best position" used every position reading, so Bortoleto (Malaysia 2026) "ran as high as 2nd" from a reading that lasted under a minute while other cars were in the pits. It now only uses end-of-lap positions. That one happens to be a real end of lap, so it still shows.
 - Checking the new stories on real data also showed an older bug: one pit stop could be matched to two quick tyre changes, so Bortoleto's lap-2 stop was told twice.
 - Claude Code's first commit of the story changes also included the new fixture files but not the capture-script change that made them. It split them into two commits before pushing, each passing the tests on its own.
+- Claude Code's first long-stop check called every long stop "likely damage". On real Las Vegas data, Hamilton's 13.6s stop was actually serving a 10-second penalty given on lap 17, so it now checks for an unserved time penalty first.
+- Its first rival check found "battles" in Malaysia's chaotic first laps, where cars changed tyres on the grid; stops with no completed lap before them are now skipped. It also listed two different "cars behind" for one stop; now it keeps the one whose stop was closest.
+- The incident message for Hadjar's contact with Russell was only posted 5 laps after his front-wing stop, so the tool can't link the two. It says "likely repairs" from the long stop alone.
 - Known to verify: the tyre-life numbers in `strategy.py` are teaching heuristics, not real team data.
 - Checked: OpenF1 field names now match real responses (2024 Italian GP fixtures). Real `pit` rows also carry `lane_duration` and `stop_duration` (often `null`), which the code doesn't use yet.
 
