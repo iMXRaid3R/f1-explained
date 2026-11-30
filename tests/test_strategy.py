@@ -2,7 +2,7 @@ import pytest
 
 from f1explained.conditions import RED_FLAG, SAFETY_CAR
 from f1explained.models import Pit, Stint
-from f1explained.strategy import damage_reason, served_penalty, weather_reason, why_pit
+from f1explained.strategy import StopContext, damage_reason, served_penalty, weather_reason, why_pit
 
 
 def test_worn_soft_tyres_are_flagged(nor_stints):
@@ -19,13 +19,13 @@ def test_early_stop_is_called_strategic(ver_stints):
 
 
 def test_undercut_and_defence_reasons(nor_stints):
-    reasons = why_pit("Lando Norris", nor_stints, 35, gap_ahead=1.8, gap_behind=1.2)
+    reasons = why_pit("Lando Norris", nor_stints, 35, StopContext(gap_ahead=1.8, gap_behind=1.2))
     assert any(r.startswith("Undercut") for r in reasons)
     assert any(r.startswith("Defence") for r in reasons)
 
 
 def test_large_gaps_give_no_undercut(nor_stints):
-    reasons = why_pit("Lando Norris", nor_stints, 35, gap_ahead=9.0, gap_behind=9.0)
+    reasons = why_pit("Lando Norris", nor_stints, 35, StopContext(gap_ahead=9.0, gap_behind=9.0))
     assert not any(r.startswith(("Undercut", "Defence")) for r in reasons)
 
 
@@ -49,7 +49,7 @@ def stints(*compounds_and_ends):
 
 def test_switch_to_full_wets_is_explained_by_rain_not_wear():
     # Perez, Sao Paulo 2024: 27 laps on intermediates, then full wets as the rain got heavier.
-    reasons = why_pit("Sergio Perez", stints(("INTERMEDIATE", 27), ("WET", 32)), 27, gap_ahead=1.0)
+    reasons = why_pit("Sergio Perez", stints(("INTERMEDIATE", 27), ("WET", 32)), 27, StopContext(gap_ahead=1.0))
     assert reasons[1].startswith("Heavy rain")
     assert not any("Tyre wear" in r or "Undercut" in r or "trades speed" in r for r in reasons)
 
@@ -63,13 +63,13 @@ def test_weather_reasons_for_each_kind_of_change():
 
 
 def test_red_flag_tyre_change_gets_only_the_red_flag_reason():
-    reasons = why_pit("Max Verstappen", stints(("INTERMEDIATE", 32), ("INTERMEDIATE", 69)), 32, gap_ahead=1.0, neutral=RED_FLAG)
+    reasons = why_pit("Max Verstappen", stints(("INTERMEDIATE", 32), ("INTERMEDIATE", 69)), 32, StopContext(gap_ahead=1.0, neutral=RED_FLAG))
     assert len(reasons) == 2
     assert reasons[1].startswith("Red flag: the race was stopped")
 
 
 def test_safety_car_stop_is_cheap_and_ignores_gaps():
-    reasons = why_pit("Max Verstappen", stints(("SOFT", 9), ("SOFT", 55)), 9, gap_ahead=1.0, gap_behind=0.5, neutral=SAFETY_CAR)
+    reasons = why_pit("Max Verstappen", stints(("SOFT", 9), ("SOFT", 55)), 9, StopContext(gap_ahead=1.0, gap_behind=0.5, neutral=SAFETY_CAR))
     assert reasons[1].startswith("Cheap stop: the safety car was out")
     assert not any("Undercut" in r or "Defence" in r for r in reasons)
 
@@ -113,11 +113,11 @@ def test_penalty_not_counted_if_the_stop_was_too_short_to_serve_it():
 
 
 def test_long_stop_replaces_wear_and_rival_reasons():
-    reasons = why_pit("Isack Hadjar", stints(("MEDIUM", 26), ("SOFT", 50)), 26, gap_ahead=1.0, long_stop="Long stop: ...", rivals=["Undercut on ..."])
+    reasons = why_pit("Isack Hadjar", stints(("MEDIUM", 26), ("SOFT", 50)), 26, StopContext(gap_ahead=1.0, long_stop="Long stop: ...", rivals=("Undercut on ...",)))
     assert reasons[1:] == ["Long stop: ..."]
 
 
 def test_rival_sentences_come_before_the_compound_line():
-    reasons = why_pit("Lando Norris", stints(("MEDIUM", 14), ("HARD", 53)), 14, rivals=["Undercut on Charles Leclerc ..."])
+    reasons = why_pit("Lando Norris", stints(("MEDIUM", 14), ("HARD", 53)), 14, StopContext(rivals=("Undercut on Charles Leclerc ...",)))
     assert reasons[2] == "Undercut on Charles Leclerc ..."
     assert reasons[3].startswith("Changing compound")

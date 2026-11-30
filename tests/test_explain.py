@@ -1,6 +1,6 @@
 import pytest
 
-from f1explained.explain import explain_race
+from f1explained.explain import StoryData, explain_race
 from f1explained.models import Pit, Stint
 
 
@@ -44,7 +44,7 @@ RED_FLAG_LAP_32 = [{"date": "2024-11-03T16:37:22+00:00", "lap_number": 32, "cate
 def test_red_flag_tyre_change_is_not_a_pit_stop():
     # Verstappen, Sao Paulo 2024: the only tyre change was under the red flag, so no real pit stops.
     stints = [Stint(1, 1, 1, 32, "INTERMEDIATE"), Stint(1, 2, 33, 69, "INTERMEDIATE")]
-    lines = explain_race("Max Verstappen", stints, [Pit(1, 32, 1409.3)], RED_FLAG_LAP_32)
+    lines = explain_race("Max Verstappen", stints, [Pit(1, 32, 1409.3)], StoryData(race_control=RED_FLAG_LAP_32))
     assert lines[1].startswith("On lap 32, the race was stopped with a red flag and Max Verstappen changed to intermediate tyres")
     assert "1409.3s" not in lines[1]
     assert lines[-1] == "Overall that was a no-stop strategy (not counting the tyre change during the red flag)."
@@ -64,20 +64,20 @@ def test_tyre_change_without_a_pit_stop_and_pit_stop_without_a_tyre_change():
 def test_retired_driver_story_says_dnf():
     stints = [Stint(55, 1, 1, 27, "INTERMEDIATE"), Stint(55, 2, 28, 38, "INTERMEDIATE")]
     result = {"driver_number": 55, "number_of_laps": 38, "dnf": True, "dns": False, "dsq": False}
-    lines = explain_race("Carlos Sainz", stints, [Pit(55, 27, 25.9)], result=result)
+    lines = explain_race("Carlos Sainz", stints, [Pit(55, 27, 25.9)], StoryData(result=result))
     assert lines[-1] == "Carlos Sainz retired from the race after 38 laps (DNF: did not finish)."
 
 
 def test_driver_who_did_not_start_gets_one_line_even_without_stints():
     result = {"driver_number": 23, "number_of_laps": 0, "dnf": False, "dns": True, "dsq": False}
-    assert explain_race("Alexander Albon", [], [], result=result) == [
+    assert explain_race("Alexander Albon", [], [], StoryData(result=result)) == [
         "Alexander Albon did not start the race (DNS), so there is no race to explain."
     ]
 
 
 def test_disqualified_driver_story_says_dsq():
     result = {"driver_number": 27, "dnf": False, "dns": False, "dsq": True}
-    lines = explain_race("Nico Hulkenberg", [Stint(27, 1, 1, 69, "HARD")], [], result=result)
+    lines = explain_race("Nico Hulkenberg", [Stint(27, 1, 1, 69, "HARD")], [], StoryData(result=result))
     assert lines[-1] == "Nico Hulkenberg was disqualified after the race (DSQ)."
 
 
@@ -104,7 +104,7 @@ def test_story_with_grid_positions_penalty_and_result():
         {"lap_number": 7, "message": "CAR 4 (NOR) TIME 1:22.000 DELETED - TRACK LIMITS AT TURN 1 LAP 6 13:15:00"},
     ]
     result = {"driver_number": 4, "position": 3, "dnf": False, "dns": False, "dsq": False}
-    lines = explain_race("Lando Norris", stints, [Pit(4, 10, 24.1)], race_control, result, POSITIONS, LAPS)
+    lines = explain_race("Lando Norris", stints, [Pit(4, 10, 24.1)], StoryData(race_control, result, POSITIONS, LAPS))
     assert lines == [
         "Lando Norris started 1st on the grid, on medium tyres.",
         "After lap 1, Lando Norris was 3rd (down 2 places).",
@@ -120,12 +120,12 @@ def test_story_with_grid_positions_penalty_and_result():
 def test_story_says_when_a_driver_took_the_lead():
     positions = [{"date": "2024-09-01T12:00:00+00:00", "position": 5}, {"date": "2024-09-01T13:20:00+00:00", "position": 1}]
     result = {"position": 1, "dnf": False, "dns": False, "dsq": False}
-    lines = explain_race("Charles Leclerc", [Stint(16, 1, 1, 53, "HARD")], [], None, result, positions, LAPS)
+    lines = explain_race("Charles Leclerc", [Stint(16, 1, 1, 53, "HARD")], [], StoryData(result=result, positions=positions, laps=LAPS))
     assert "Charles Leclerc took the lead on lap 9." in lines  # 13:20 is during lap 9 (13:19:30-13:21:30)
     assert lines[-1] == "Charles Leclerc finished 1st, up 4 places from 5th on the grid."
 
 
 def test_story_without_position_data_keeps_the_old_opening():
-    lines = explain_race("Max Verstappen", [Stint(1, 1, 1, 53, "HARD")], [], result={"position": 2})
+    lines = explain_race("Max Verstappen", [Stint(1, 1, 1, 53, "HARD")], [], StoryData(result={"position": 2}))
     assert lines[0] == "Max Verstappen started the race on hard tyres."
     assert lines[-1] == "Max Verstappen finished 2nd."

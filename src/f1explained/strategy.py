@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
+
 from .conditions import RED_FLAG
 from .models import Pit, Stint
 
@@ -85,21 +87,22 @@ def damage_reason(stationary: float | None, all_stationary: list[float], inciden
     return text
 
 
-def why_pit(
-    driver_name: str,
-    stints: list[Stint],
-    lap: int,
-    gap_ahead: float | None = None,
-    gap_behind: float | None = None,
-    neutral: str | None = None,
-    long_stop: str | None = None,
-    rivals: list[str] | None = None,
-) -> list[str]:
-    """Return plain-English reasons for the pit stop near `lap`.
+@dataclass(frozen=True)
+class StopContext:
+    """What else was going on at a stop. Every field is optional: why_pit explains what it can."""
 
-    `neutral` is RED_FLAG, SAFETY_CAR or VSC if one was out at the time (see conditions.py),
-    `long_stop` a damage_reason() or penalty_stop_reason() sentence, and `rivals` sentences about the cars the driver was
-    racing (see battles.py). Pass a gap as None when a rival sentence already covers that car."""
+    gap_ahead: float | None = None  # seconds to the car ahead; None if unknown or a rival sentence covers it
+    gap_behind: float | None = None  # seconds to the car behind, likewise
+    neutral: str | None = None  # RED_FLAG, SAFETY_CAR or VSC if one was out (see conditions.py)
+    long_stop: str | None = None  # a damage_reason() or penalty_stop_reason() sentence
+    rivals: tuple[str, ...] = ()  # sentences about the cars the driver was racing (see battles.py)
+
+
+def why_pit(driver_name: str, stints: list[Stint], lap: int, context: StopContext | None = None) -> list[str]:
+    """Return plain-English reasons for the pit stop near `lap`, using whatever `context` is known."""
+    context = context or StopContext()
+    gap_ahead, gap_behind, neutral = context.gap_ahead, context.gap_behind, context.neutral
+    long_stop, rivals = context.long_stop, context.rivals
     prev, cur = find_pit_transition(stints, lap)
     tyre_age = prev.tyre_age_at_start + (prev.laps or 0)
     life = TYPICAL_LIFE.get(prev.compound)
@@ -149,7 +152,7 @@ def why_pit(
             "of being undercut."
         )
 
-    reasons += rivals or []
+    reasons += rivals
 
     if prev.compound != cur.compound:
         reasons.append(

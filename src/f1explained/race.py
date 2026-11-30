@@ -7,11 +7,11 @@ from dataclasses import dataclass
 from .api import Fetch, OpenF1Error
 from .battles import describe, pit_battles
 from .conditions import RED_FLAG, neutralised_at
-from .explain import explain_race
+from .explain import StoryData, explain_race
 from .gaps import gaps_at_lap
 from .models import Pit, Stint
 from .penalties import incident_before, time_penalties
-from .strategy import damage_reason, find_pit_transition, penalty_stop_reason, served_penalty, why_pit
+from .strategy import StopContext, damage_reason, find_pit_transition, penalty_stop_reason, served_penalty, why_pit
 
 
 @dataclass
@@ -80,7 +80,8 @@ def load_driver_race(fetch: Fetch, session: dict, driver: dict, drivers: list[di
 
 def race_story(race: DriverRace) -> list[str]:
     """The `f1 explain` story for this driver."""
-    return explain_race(race.name, race.stints, race.pits, race.race_control, race.result, race.positions, race.laps, race.all_pits)
+    data = StoryData(race.race_control, race.result, race.positions, race.laps, race.all_pits)
+    return explain_race(race.name, race.stints, race.pits, data)
 
 
 def _name(race: DriverRace, number: int) -> str:
@@ -119,7 +120,8 @@ def stop_reasons(race: DriverRace, lap: int, gap_ahead: float | None, gap_behind
                 gap_ahead = None  # the rival sentence covers the car ahead
             else:
                 gap_behind = None
-    return why_pit(race.name, race.stints, lap, gap_ahead, gap_behind, neutral, long_stop, rivals)
+    context = StopContext(gap_ahead, gap_behind, neutral, long_stop, tuple(rivals))
+    return why_pit(race.name, race.stints, lap, context)
 
 
 def stop_laps(race: DriverRace) -> list[int]:

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass, field
+
 from .conditions import RED_FLAG, neutralised_at
 from .models import Pit, Stint
 from .penalties import deleted_lap_times, penalty_events, time_penalties
@@ -91,28 +93,25 @@ def _position_lines(driver_name: str, positions: list[dict], laps: list[dict], g
     return []
 
 
-def explain_race(
-    driver_name: str,
-    stints: list[Stint],
-    pits: list[Pit],
-    race_control: list[dict] | None = None,
-    result: dict | None = None,
-    positions: list[dict] | None = None,
-    laps: list[dict] | None = None,
-    all_pits: list[Pit] | None = None,
-) -> list[str]:
-    """Return one sentence per race event for a single driver.
+@dataclass(frozen=True)
+class StoryData:
+    """Optional OpenF1 data that adds to the story when it's there. Every field can be left empty."""
 
-    The optional OpenF1 data adds to the story when it's there:
-    `race_control` messages (red flags, penalties, deleted lap times), the driver's
-    `session_result` row (finishing place, DNF/DNS/DSQ), their `position` and `laps`
-    rows (grid slot, places gained or lost), and every driver's pit stops (to spot an unusually
-    long stop)."""
+    race_control: list[dict] = field(default_factory=list)  # red flags, penalties, deleted lap times
+    result: dict | None = None  # this driver's session_result row: finishing place, DNF/DNS/DSQ
+    positions: list[dict] = field(default_factory=list)  # this driver's position rows: grid, places gained
+    laps: list[dict] = field(default_factory=list)  # this driver's laps rows: the lap clock
+    all_pits: list[Pit] = field(default_factory=list)  # every driver's stops, to spot an unusually long one
+
+
+def explain_race(driver_name: str, stints: list[Stint], pits: list[Pit], data: StoryData | None = None) -> list[str]:
+    """Return one sentence per race event for a single driver, using whatever `data` is known."""
+    data = data or StoryData()
+    race_control, result, positions, laps, all_pits = data.race_control, data.result, data.positions, data.laps, data.all_pits
     if result and result.get("dns"):
         return [f"{driver_name} did not start the race (DNS), so there is no race to explain."]
     if not stints:
         raise ValueError(f"No stint data for {driver_name}")
-    race_control, positions, laps = race_control or [], positions or [], laps or []
     stints = sorted(stints, key=lambda s: s.number)
     number = stints[0].driver_number
     grid = grid_position(positions)
