@@ -2,7 +2,7 @@ import pytest
 
 from f1explained.conditions import RED_FLAG, SAFETY_CAR
 from f1explained.models import Pit, Stint
-from f1explained.strategy import StopContext, damage_reason, served_penalty, weather_reason, why_pit
+from f1explained.strategy import StopContext, damage_reason, fade_reason, rain_evidence, served_penalty, weather_reason, why_pit
 
 
 def test_worn_soft_tyres_are_flagged(nor_stints):
@@ -121,3 +121,23 @@ def test_rival_sentences_come_before_the_compound_line():
     reasons = why_pit("Lando Norris", stints(("MEDIUM", 14), ("HARD", 53)), 14, StopContext(rivals=("Undercut on Charles Leclerc ...",)))
     assert reasons[2] == "Undercut on Charles Leclerc ..."
     assert reasons[3].startswith("Changing compound")
+
+
+def test_fade_reason_wear_holding_and_faster():
+    assert fade_reason("SOFT", 82.3, 83.2).startswith("Tyre wear: lap times on these softs had dropped off by 0.9s a lap (from about 1:22.300")
+    assert "only 0.2s a lap slower" in fade_reason("HARD", 82.0, 82.2)
+    assert "even 0.4s a lap quicker than early in the stint, as the fuel burned off" in fade_reason("MEDIUM", 83.0, 82.6)
+
+
+def test_real_lap_times_are_used_instead_of_typical_tyre_life():
+    reasons = why_pit("Lando Norris", stints(("SOFT", 14), ("MEDIUM", 53)), 14, StopContext(fade=(82.3, 83.2)))
+    assert reasons[1].startswith("Tyre wear: lap times on these softs had dropped off by 0.9s")
+    assert not any("usually last about" in r for r in reasons)
+
+
+def test_rain_evidence_for_each_case():
+    assert rain_evidence(None, True) == ""
+    assert rain_evidence(True, True) == " OpenF1's weather station was recording rain at the time."
+    assert "probably still wet from earlier" in rain_evidence(False, True)
+    assert "the rain had stopped" in rain_evidence(False, False)
+    assert "still recording some rain" in rain_evidence(True, False)

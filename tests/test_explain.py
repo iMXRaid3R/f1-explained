@@ -129,3 +129,32 @@ def test_story_without_position_data_keeps_the_old_opening():
     lines = explain_race("Max Verstappen", [Stint(1, 1, 1, 53, "HARD")], [], StoryData(result={"position": 2}))
     assert lines[0] == "Max Verstappen started the race on hard tyres."
     assert lines[-1] == "Max Verstappen finished 2nd."
+
+
+def test_story_overtakes_fastest_lap_rain_and_championship():
+    stints = [Stint(1, 1, 1, 3, "INTERMEDIATE")]
+    laps = [{"driver_number": 1, "lap_number": n, "date_start": f"2024-11-03T16:0{n}:00+00:00", "lap_duration": 90.0 - n} for n in range(1, 4)]
+    data = StoryData(
+        laps=laps,
+        all_laps=laps + [{"driver_number": 31, "lap_number": 3, "lap_duration": 80.5}],
+        overtakes=[
+            {"overtaking_driver_number": 1, "overtaken_driver_number": 31, "position": 1, "date": "2024-11-03T16:02:30+00:00"},
+            {"overtaking_driver_number": 1, "overtaken_driver_number": 4, "position": 5, "date": "2024-11-03T16:01:30+00:00"},
+            {"overtaking_driver_number": 4, "overtaken_driver_number": 1, "position": 4, "date": "2024-11-03T16:01:40+00:00"},
+        ],
+        weather=[{"date": "2024-11-03T16:01:10+00:00", "rainfall": 1}, {"date": "2024-11-03T16:02:10+00:00", "rainfall": 0}],
+        championship={"position_start": 2, "position_current": 1, "points_start": 360, "points_current": 386},
+        names={31: "Esteban Ocon", 4: "Lando Norris"},
+    )
+    lines = explain_race("Max Verstappen", stints, [], data)
+    assert "OpenF1's weather station recorded rain on lap 1." in lines
+    assert ("On track, Max Verstappen made 2 overtakes and was passed 1 time. "
+            "The biggest was passing Esteban Ocon for the lead on lap 2.") in lines
+    assert "Max Verstappen's fastest lap was 1:27.000 on lap 3, 6.5s off the fastest of the race (Esteban Ocon, 1:20.500)." in lines
+    assert lines[-1] == "In the championship, Max Verstappen scored 26 points (386 in total) and moved up from 2nd to 1st."
+
+
+def test_championship_line_with_no_points():
+    data = StoryData(championship={"position_start": 8, "position_current": 8, "points_start": 122, "points_current": 122})
+    lines = explain_race("Isack Hadjar", [Stint(6, 1, 1, 50, "HARD")], [], data)
+    assert lines[-1] == "In the championship, Isack Hadjar scored no points (122 in total) and stayed 8th."

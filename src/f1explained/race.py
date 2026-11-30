@@ -6,10 +6,11 @@ from dataclasses import dataclass
 
 from .api import Fetch, OpenF1Error
 from .battles import describe, pit_battles
-from .conditions import RED_FLAG, neutralised_at
+from .conditions import RED_FLAG, neutralised_at, rain_laps
 from .explain import StoryData, explain_race
 from .gaps import gaps_at_lap
 from .models import Pit, Stint
+from .pace import stint_fade
 from .penalties import incident_before, time_penalties
 from .strategy import StopContext, damage_reason, find_pit_transition, penalty_stop_reason, served_penalty, why_pit
 
@@ -31,6 +32,10 @@ class DriverRace:
     all_pits: list[Pit]  # every driver's pit stops, to see who they were racing
     all_positions: list[dict]  # every driver's position rows
     names: dict[int, str]  # car number -> driver name, for the rivals
+    all_laps: list[dict]  # every driver's laps rows, for the race's fastest lap
+    overtakes: list[dict]  # OpenF1 overtakes for the whole race
+    weather: list[dict]  # OpenF1 weather readings for the race
+    championship: dict | None  # this driver's championship_drivers row
 
 
 def driver_name(driver: dict) -> str:
@@ -53,13 +58,15 @@ def _optional(fetch: Fetch, endpoint: str, **params) -> list[dict]:
 def load_driver_race(fetch: Fetch, session: dict, driver: dict, drivers: list[dict] | None = None) -> DriverRace:
     """Fetch one driver's race. `drivers` (the session's driver list, if already fetched) names the rivals.
 
-    Pits and positions are fetched for the whole field (still one request each), so why-pit can
-    see who the driver was racing."""
+    Pits, positions, laps and overtakes are fetched for the whole field (still one request each),
+    so why-pit can see who the driver was racing and the story can compare lap times."""
     key = session["session_key"]
     number = driver["driver_number"]
     results = _optional(fetch, "session_result", session_key=key, driver_number=number)
     all_pits = [Pit.from_api(p) for p in fetch("pit", session_key=key)]
     all_positions = _optional(fetch, "position", session_key=key)
+    all_laps = _optional(fetch, "laps", session_key=key)
+    standings = _optional(fetch, "championship_drivers", session_key=key, driver_number=number)
     drivers = drivers if drivers is not None else [driver]
     return DriverRace(
         fetch=fetch,
@@ -71,16 +78,21 @@ def load_driver_race(fetch: Fetch, session: dict, driver: dict, drivers: list[di
         race_control=_optional(fetch, "race_control", session_key=key),
         result=results[0] if results else None,
         positions=[p for p in all_positions if p.get("driver_number") == number],
-        laps=_optional(fetch, "laps", session_key=key, driver_number=number),
+        laps=[lap for lap in all_laps if lap.get("driver_number") == number],
         all_pits=all_pits,
         all_positions=all_positions,
         names={d["driver_number"]: driver_name(d) for d in drivers if d.get("driver_number") is not None},
+        all_laps=all_laps,
+        overtakes=_optional(fetch, "overtakes", session_key=key),
+        weather=_optional(fetch, "weather", session_key=key),
+        championship=standings[0] if standings else None,
     )
 
 
 def race_story(race: DriverRace) -> list[str]:
     """The `f1 explain` story for this driver."""
-    data = StoryData(race.race_control, race.result, race.positions, race.laps, race.all_pits)
+    data = StoryData(race.race_control, race.result, race.positions, race.laps, race.all_pits,
+                     race.all_laps, race.overtakes, race.weather, race.championship, race.names)
     return explain_race(race.name, race.stints, race.pits, data)
 
 
@@ -109,7 +121,8 @@ def _long_stop(race: DriverRace, stop_lap: int) -> str | None:
 def stop_reasons(race: DriverRace, lap: int, gap_ahead: float | None, gap_behind: float | None) -> list[str]:
     """The `f1 why-pit` reasons for the stop near `lap`: tyres, any red flag or safety car,
     signs of damage, and the cars the driver was racing."""
-    stop_lap = find_pit_transition(race.stints, lap)[0].lap_end
+    before = find_pit_transition(race.stints, lap)[0]
+    stop_lap = before.lap_end
     neutral = neutralised_at(race.race_control, stop_lap)
     long_stop = None if neutral == RED_FLAG else _long_stop(race, stop_lap)
     rivals = []
@@ -120,7 +133,12 @@ def stop_reasons(race: DriverRace, lap: int, gap_ahead: float | None, gap_behind
                 gap_ahead = None  # the rival sentence covers the car ahead
             else:
                 gap_behind = None
-    context = StopContext(gap_ahead, gap_behind, neutral, long_stop, tuple(rivals))
+    fade = stint_fade(race.laps, before.lap_start, stop_lap) if neutral is None else None  # a safety car slows everyone
+    raining = None
+    if race.weather:
+        rainy = rain_laps(race.weather, race.laps)
+        raining = stop_lap in rainy or stop_lap - 1 in rainy
+    context = StopContext(gap_ahead, gap_behind, neutral, long_stop, tuple(rivals), fade, raining)
     return why_pit(race.name, race.stints, lap, context)
 
 

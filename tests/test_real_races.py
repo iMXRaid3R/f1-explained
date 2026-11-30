@@ -79,12 +79,13 @@ def test_real_red_flag_tyre_change_is_not_a_stop(capsys):
     assert any(line.startswith("On lap 32, the race was stopped with a red flag") for line in lines)
     assert "Overall that was a no-stop strategy (not counting the tyre change during the red flag)." in lines
     assert "Max Verstappen took the lead on lap 43." in lines
-    assert lines[-1] == "Max Verstappen finished 1st, up 16 places from 17th on the grid."
+    assert "Max Verstappen finished 1st, up 16 places from 17th on the grid." in lines
 
 
 def test_real_retired_and_non_starting_drivers(capsys):
     _, sainz, _ = run(capsys, "explain", "--year", "2024", "--race", "Brazil", "--driver", "SAI", "--data-dir", str(SAO_PAULO))
-    assert sainz[-1] == "Carlos Sainz retired from the race after 38 laps (DNF: did not finish)."
+    assert "Carlos Sainz retired from the race after 38 laps (DNF: did not finish)." in sainz
+    assert sainz[-1] == "In the championship, Carlos Sainz scored no points (244 in total) and stayed 5th."
     _, albon, _ = run(capsys, "explain", "--year", "2024", "--race", "Brazil", "--driver", "ALB", "--data-dir", str(SAO_PAULO))
     assert albon == ["Alexander Albon did not start the race (DNS), so there is no race to explain."]
 
@@ -121,7 +122,7 @@ def test_real_penalty_and_track_limits_appear_in_the_story(capsys):
     code, lines, _ = run(capsys, "explain", "--year", "2024", "--race", "Brazil", "--driver", "PIA", "--data-dir", str(SAO_PAULO))
     assert code == 0
     assert "On lap 29, Oscar Piastri got a 10-second time penalty for causing a collision." in lines
-    assert lines[-1] == "Oscar Piastri finished 8th, the same place as on the grid."
+    assert "Oscar Piastri finished 8th, the same place as on the grid." in lines
 
 
 def test_real_black_and_white_flag_and_deleted_laps(capsys):
@@ -157,6 +158,32 @@ def test_real_penalty_served_at_a_stop(capsys):
     _, lines, _ = run(capsys, "why-pit", "--year", "2026", "--race", "Las Vegas", "--driver", "HAM", "--lap", "20", "--data-dir", str(LAS_VEGAS))
     assert "Penalty served: the 10-second time penalty from lap 17 was served at this stop." in lines[2]
     assert not any(line.startswith("Long stop") for line in lines)
+
+
+def test_real_story_has_rain_overtakes_fastest_lap_and_championship(capsys):
+    _, lines, _ = run(capsys, "explain", "--year", "2024", "--race", "Brazil", "--driver", "VER", "--data-dir", str(SAO_PAULO))
+    assert "OpenF1's weather station recorded rain on laps 1-40 and 42-51." in lines
+    assert ("On track, Max Verstappen made 12 overtakes and was passed 1 time. "
+            "The biggest was passing Esteban Ocon for the lead on lap 43.") in lines
+    assert "Max Verstappen set the fastest lap of the race: 1:20.472 on lap 67." in lines
+    assert lines[-1] == "In the championship, Max Verstappen scored 26 points (393 in total) and stayed 1st."
+
+
+def test_real_pit_lane_place_swaps_are_not_overtakes(capsys):
+    # OpenF1 lists 23 overtakes involving Norris at Monza; most are cars swapping places while one is in the pits.
+    _, lines, _ = run(capsys, "explain", "--year", "2024", "--race", "Monza", "--driver", "NOR", "--data-dir", str(MONZA))
+    assert any(line.startswith("On track, Lando Norris made 3 overtakes and was passed 3 times.") for line in lines)
+
+
+def test_real_lap_times_replace_the_tyre_life_guess(capsys):
+    _, lines, _ = run(capsys, "why-pit", "--year", "2024", "--race", "Monza", "--driver", "NOR", "--lap", "14", "--data-dir", str(MONZA))
+    assert lines[1].startswith("Lap times on these mediums were still holding up (even 0.4s a lap quicker than early in the stint")
+    assert "roughly 28 laps" not in " ".join(lines)
+
+
+def test_real_rain_switch_is_backed_by_the_weather_station(capsys):
+    _, lines, _ = run(capsys, "why-pit", "--year", "2024", "--race", "Brazil", "--driver", "PER", "--lap", "27", "--data-dir", str(SAO_PAULO))
+    assert lines[1].endswith("OpenF1's weather station was recording rain at the time.")
 
 
 def test_real_menu_shows_grand_prix_names():

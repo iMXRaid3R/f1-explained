@@ -6,6 +6,7 @@ from dataclasses import dataclass
 
 from .conditions import RED_FLAG
 from .models import Pit, Stint
+from .pace import FADE_S, format_time
 
 # Rough typical life in laps per compound. These are teaching heuristics,
 # not real team models - real life varies by track, temperature and fuel.
@@ -96,13 +97,41 @@ class StopContext:
     neutral: str | None = None  # RED_FLAG, SAFETY_CAR or VSC if one was out (see conditions.py)
     long_stop: str | None = None  # a damage_reason() or penalty_stop_reason() sentence
     rivals: tuple[str, ...] = ()  # sentences about the cars the driver was racing (see battles.py)
+    fade: tuple[float, float] | None = None  # (early, late) average lap times of the stint (see pace.py)
+    raining: bool | None = None  # did OpenF1's weather station record rain at the stop? None if unknown
+
+
+def fade_reason(compound: str, early: float, late: float) -> str:
+    """How much the driver's lap times on this set of tyres had dropped off, in plain English."""
+    tyres = f"{compound.lower()}s"
+    slower = late - early
+    if slower >= FADE_S:
+        return (f"Tyre wear: lap times on these {tyres} had dropped off by {slower:.1f}s a lap (from about "
+                f"{format_time(early)} early in the stint to {format_time(late)} just before the stop), "
+                "so fresh tyres were worth the time lost in the pits.")
+    if slower < 0:
+        trend = f"even {-slower:.1f}s a lap quicker than early in the stint, as the fuel burned off"
+    else:
+        trend = f"only {slower:.1f}s a lap slower than early in the stint"
+    return f"Lap times on these {tyres} were still holding up ({trend}), so this stop was a strategic choice, not forced by wear."
+
+
+def rain_evidence(raining: bool | None, to_wet_tyres: bool) -> str:
+    """A note on what OpenF1's weather station recorded, to add to a weather_reason() sentence."""
+    if raining is None:
+        return ""
+    if to_wet_tyres:
+        return (" OpenF1's weather station was recording rain at the time." if raining else
+                " OpenF1's weather station wasn't recording rain right then, so the track was probably still wet from earlier.")
+    return (" OpenF1's weather station was still recording some rain, so this was a brave call." if raining else
+            " OpenF1's weather station showed the rain had stopped.")
 
 
 def why_pit(driver_name: str, stints: list[Stint], lap: int, context: StopContext | None = None) -> list[str]:
     """Return plain-English reasons for the pit stop near `lap`, using whatever `context` is known."""
     context = context or StopContext()
     gap_ahead, gap_behind, neutral = context.gap_ahead, context.gap_behind, context.neutral
-    long_stop, rivals = context.long_stop, context.rivals
+    long_stop, rivals, fade = context.long_stop, context.rivals, context.fade
     prev, cur = find_pit_transition(stints, lap)
     tyre_age = prev.tyre_age_at_start + (prev.laps or 0)
     life = TYPICAL_LIFE.get(prev.compound)
@@ -125,11 +154,13 @@ def why_pit(driver_name: str, stints: list[Stint], lap: int, context: StopContex
             "a pit stop cost much less time than usual."
         )
     if weather:  # rain or a drying track decides the tyres, not wear or rivals
-        return reasons + [weather]
+        return reasons + [weather + rain_evidence(context.raining, cur.compound in WET_TYRES)]
     if long_stop:  # repairs or a penalty, not strategy, so wear and rivals don't explain it
         return reasons + [long_stop]
 
-    if life and tyre_age >= WORN_FRACTION * life:
+    if fade:  # real lap times beat the typical-life guess below
+        reasons.append(fade_reason(prev.compound, *fade))
+    elif life and tyre_age >= WORN_FRACTION * life:
         reasons.append(
             f"Tyre wear: {prev.compound.lower()}s usually last about {life} laps, "
             f"so at {tyre_age} laps the grip was fading and lap times would have started to drop."
