@@ -56,6 +56,7 @@ class Pit:
     lap: int
     duration: float | None  # seconds in the pit lane, entry to exit
     stationary: float | None = None  # seconds stopped in the pit box (OpenF1 `stop_duration`)
+    date: str | None = None  # when OpenF1 recorded the stop (ISO time), to tell pit-lane place swaps from passes
 
     @classmethod
     def from_api(cls, d: dict) -> "Pit":
@@ -64,4 +65,5 @@ class Pit:
             lap=_number(d, "lap_number"),
             duration=_optional_number(d, "pit_duration", kind=float),
             stationary=_optional_number(d, "stop_duration", kind=float),
+            date=d.get("date"),
         )

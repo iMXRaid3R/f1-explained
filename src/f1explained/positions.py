@@ -7,7 +7,7 @@ turned into "after lap N"."""
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import datetime, timedelta
 
 
 def ordinal(n: int) -> str:
@@ -66,3 +66,46 @@ def best_position(positions: list[dict], laps: list[dict]) -> tuple[int, int] | 
         if pos is not None and (best is None or pos < best[0]):
             best = (pos, lap)
     return best
+
+
+def lap_at(laps: list[dict], when: datetime) -> int | None:
+    """Which of this driver's laps was under way at `when` (the latest lap started by then)."""
+    started = [number for number, start in _lap_starts(laps).items() if start <= when]
+    return max(started) if started else None
+
+
+PIT_MARGIN_S = 10  # seconds either side of a pit-lane visit when place swaps are left out
+MAX_PIT_LANE_S = 60  # a red-flag "stop" can last 20+ minutes; only its first minute counts as a visit
+
+
+def _in_pit_lane(pits: list, driver_number: int, when: datetime) -> bool:
+    """Was this driver in or around the pit lane at `when`? A pit stop is taken to cover its
+    pit-lane time either side of OpenF1's recorded time (which can be nearer the exit than
+    the entry), plus PIT_MARGIN_S, so a car rejoining isn't counted as passing or being passed."""
+    for pit in pits:
+        if pit.driver_number != driver_number or not pit.date:
+            continue
+        spread = timedelta(seconds=min(pit.duration or 30, MAX_PIT_LANE_S) + PIT_MARGIN_S)
+        if abs(when - datetime.fromisoformat(pit.date)) <= spread:
+            return True
+    return False
+
+
+def overtakes_by(overtakes: list[dict], driver_number: int, pits: list | None = None) -> tuple[list[dict], list[dict]]:
+    """(passes this driver made, times this driver was passed) on track, in time order.
+
+    OpenF1 `overtakes` also counts places swapped while a car is in the pit lane, so with
+    every driver's `pits` those are left out."""
+    pits = pits or []
+
+    def on_track(o: dict) -> bool:
+        if not o.get("date"):
+            return True
+        when = datetime.fromisoformat(o["date"])
+        cars = (o.get("overtaking_driver_number"), o.get("overtaken_driver_number"))
+        return not any(_in_pit_lane(pits, car, when) for car in cars)
+
+    ordered = sorted((o for o in overtakes if on_track(o)), key=lambda o: o.get("date") or "")
+    made = [o for o in ordered if o.get("overtaking_driver_number") == driver_number]
+    suffered = [o for o in ordered if o.get("overtaken_driver_number") == driver_number]
+    return made, suffered

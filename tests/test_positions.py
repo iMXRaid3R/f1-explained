@@ -1,6 +1,7 @@
 from datetime import datetime
 
-from f1explained.positions import best_position, grid_position, ordinal, places, position_after_lap, position_at
+from f1explained.models import Pit
+from f1explained.positions import best_position, grid_position, lap_at, ordinal, overtakes_by, places, position_after_lap, position_at
 
 
 def at(minute):
@@ -60,3 +61,26 @@ def test_best_position_counts_a_driver_who_never_moves():
 
 def test_incomplete_rows_are_skipped():
     assert grid_position([{"date": None, "position": 3}, {"date": at(5), "position": None}, {"date": at(6), "position": 9}]) == 9
+
+
+def test_lap_at_finds_the_lap_under_way():
+    assert lap_at(LAPS, datetime.fromisoformat(at(13))) == 2  # lap 2 runs from minute 12 to 14
+    assert lap_at(LAPS, datetime.fromisoformat(at(1))) is None
+
+
+def test_overtakes_leave_out_place_swaps_in_the_pit_lane():
+    overtakes = [
+        {"overtaking_driver_number": 55, "overtaken_driver_number": 4, "date": at(20)},  # Norris in the pits
+        {"overtaking_driver_number": 4, "overtaken_driver_number": 31, "date": at(30)},  # a real pass
+    ]
+    pits = [Pit(4, 6, 24.0, date=at(20))]
+    made, suffered = overtakes_by(overtakes, 4, pits)
+    assert [o["overtaken_driver_number"] for o in made] == [31]
+    assert suffered == []
+    assert len(overtakes_by(overtakes, 4)[1]) == 1  # without pit data nothing is left out
+
+
+def test_red_flag_stop_only_hides_its_first_minute():
+    pits = [Pit(31, 32, 1409.3, date=at(10))]  # a 23-minute red-flag 'stop'
+    later = [{"overtaking_driver_number": 1, "overtaken_driver_number": 31, "date": at(20)}]
+    assert len(overtakes_by(later, 1, pits)[0]) == 1

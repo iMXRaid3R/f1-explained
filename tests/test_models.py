@@ -44,3 +44,8 @@ def test_pit_reads_stationary_time_when_present():
     from f1explained.models import Pit
     assert Pit.from_api({"driver_number": 6, "lap_number": 26, "pit_duration": 33.1, "stop_duration": 13.4}).stationary == 13.4
     assert Pit.from_api({"driver_number": 6, "lap_number": 26, "pit_duration": 33.1}).stationary is None
+
+
+def test_pit_keeps_openf1_time():
+    from f1explained.models import Pit
+    assert Pit.from_api({"driver_number": 4, "lap_number": 14, "date": "2024-09-01T13:23:51+00:00"}).date == "2024-09-01T13:23:51+00:00"

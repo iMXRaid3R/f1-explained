@@ -1,7 +1,11 @@
-"""Find the laps when the race was neutralised (red flag, safety car, virtual safety car),
-from OpenF1 `race_control` messages."""
+"""Race conditions: the laps when the race was neutralised (red flag, safety car, virtual
+safety car), from OpenF1 `race_control` messages, and the laps when it rained, from `weather`."""
 
 from __future__ import annotations
+
+from datetime import datetime
+
+from .positions import lap_at
 
 RED_FLAG = "red flag"
 SAFETY_CAR = "safety car"
@@ -43,3 +47,26 @@ def neutralised_at(messages: list[dict], lap: int) -> str | None:
         if kind in kinds:
             return kind
     return None
+
+
+def rain_laps(weather: list[dict], laps: list[dict]) -> list[int]:
+    """The laps (by this driver's lap clock) when OpenF1's weather readings showed rain."""
+    rainy = set()
+    for reading in weather:
+        if reading.get("rainfall") and reading.get("date"):
+            lap = lap_at(laps, datetime.fromisoformat(reading["date"]))
+            if lap:
+                rainy.add(lap)
+    return sorted(rainy)
+
+
+def lap_ranges(laps: list[int]) -> str:
+    """[1, 2, 3, 7, 8] -> 'laps 1-3 and 7-8'; [5] -> 'lap 5'."""
+    ranges, start = [], None
+    for i, lap in enumerate(laps):
+        start = lap if start is None else start
+        if i + 1 == len(laps) or laps[i + 1] != lap + 1:
+            ranges.append(f"{start}-{lap}" if lap != start else f"{lap}")
+            start = None
+    text = ranges[0] if len(ranges) == 1 else ", ".join(ranges[:-1]) + " and " + ranges[-1]
+    return f"{'lap' if laps == [laps[0]] else 'laps'} {text}"

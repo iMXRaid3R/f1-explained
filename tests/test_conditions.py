@@ -1,4 +1,4 @@
-from f1explained.conditions import RED_FLAG, SAFETY_CAR, VSC, neutral_periods, neutralised_at
+from f1explained.conditions import RED_FLAG, SAFETY_CAR, VSC, lap_ranges, neutral_periods, neutralised_at, rain_laps
 
 
 def msg(date, lap, message, category="SafetyCar", flag=None):
@@ -39,3 +39,21 @@ def test_safety_car_with_no_end_counts_only_its_first_lap():
 
 def test_messages_without_a_lap_are_ignored():
     assert neutral_periods([{"message": "SAFETY CAR DEPLOYED", "category": "SafetyCar"}]) == []
+
+
+def test_rain_laps_by_the_drivers_lap_clock():
+    laps = [{"lap_number": n, "date_start": f"2024-11-03T16:0{n}:00+00:00"} for n in range(1, 6)]
+    weather = [
+        {"date": "2024-11-03T16:01:30+00:00", "rainfall": 1},
+        {"date": "2024-11-03T16:02:30+00:00", "rainfall": 1},
+        {"date": "2024-11-03T16:03:30+00:00", "rainfall": 0},
+        {"date": "2024-11-03T16:05:30+00:00", "rainfall": 1},
+        {"date": "2024-11-03T15:59:00+00:00", "rainfall": 1},  # before lap 1: not a race lap
+    ]
+    assert rain_laps(weather, laps) == [1, 2, 5]
+
+
+def test_lap_ranges_reads_naturally():
+    assert lap_ranges([5]) == "lap 5"
+    assert lap_ranges([1, 2, 3, 7, 8]) == "laps 1-3 and 7-8"
+    assert lap_ranges([1, 2, 5, 9, 10]) == "laps 1-2, 5 and 9-10"
