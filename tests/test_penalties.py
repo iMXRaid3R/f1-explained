@@ -1,4 +1,4 @@
-from f1explained.penalties import deleted_lap_times, penalty_events
+from f1explained.penalties import deleted_lap_times, incident_before, penalty_events, time_penalties
 
 
 def msg(lap, text, driver_number=None):
@@ -48,3 +48,21 @@ def test_car_numbers_must_match_exactly():
 def test_deleted_lap_times_are_counted_per_driver():
     assert deleted_lap_times(MESSAGES, 4) == 2
     assert deleted_lap_times(MESSAGES, 81) == 0
+
+
+def test_time_penalties_lists_lap_and_seconds():
+    assert time_penalties(MESSAGES, 5) == [(21, 10)]  # the 'SERVED' repeat on lap 39 isn't a second penalty
+    assert time_penalties(MESSAGES, 55) == []  # a drive-through isn't a time penalty
+
+
+INCIDENTS = [
+    msg(17, "INCIDENT INVOLVING CARS 6 (HAD) AND 63 (RUS) NOTED - CAUSING A COLLISION"),
+    msg(20, "PIT LANE INCIDENT INVOLVING CAR 6 (HAD) NOTED - UNSAFE RELEASE"),
+    msg(3, "INCIDENT INVOLVING CAR 6 (HAD) NOTED - LEAVING THE TRACK"),
+]
+
+
+def test_incident_before_finds_the_latest_one_in_range_with_the_other_cars():
+    assert incident_before(INCIDENTS, 6, 26) == (17, [63])  # lap 3 is more than 10 laps back; pit lane ones don't count
+    assert incident_before(INCIDENTS, 63, 18) == (17, [6])
+    assert incident_before(INCIDENTS, 6, 16) is None  # noted after this lap

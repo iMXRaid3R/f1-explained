@@ -11,6 +11,7 @@ import re
 PENALTY = re.compile(r"(?P<kind>\d+ SECOND TIME|DRIVE THROUGH|STOP AND GO|STOP/GO) PENALTY FOR CAR (?P<car>\d+)[^-]*(?:- (?P<why>[^(]+))?")
 WARNING = re.compile(r"BLACK AND WHITE FLAG FOR CAR (?P<car>\d+)[^-]*(?:- (?P<why>[^(]+))?")
 DELETED = re.compile(r"CAR (?P<car>\d+) \(\w+\) TIME [\d:.]+ DELETED")
+CAR = re.compile(r"(\d+) \([A-Z]{3}\)")  # '63 (RUS)' inside 'INCIDENT INVOLVING CARS 6 (HAD) AND 63 (RUS)'
 
 
 def _kind_words(kind: str) -> str:
@@ -40,9 +41,36 @@ def penalty_events(messages: list[dict], driver_number: int, driver_name: str) -
     return events
 
 
+def time_penalties(messages: list[dict], driver_number: int) -> list[tuple[int, int]]:
+    """(lap given, seconds) for each time penalty this driver got, e.g. (17, 10)."""
+    found = []
+    for m in messages:
+        text, lap = str(m.get("message") or ""), m.get("lap_number")
+        match = PENALTY.search(text)
+        if lap is None or "SERVED" in text or not match or int(match.group("car")) != driver_number:
+            continue
+        if match.group("kind").endswith("SECOND TIME"):
+            found.append((lap, int(match.group("kind").split()[0])))
+    return found
+
+
 def deleted_lap_times(messages: list[dict], driver_number: int) -> int:
     """How many of this driver's lap times were deleted for track limits."""
     return sum(
         1 for m in messages
         if (match := DELETED.search(str(m.get("message") or ""))) and int(match.group("car")) == driver_number
     )
+
+
+def incident_before(messages: list[dict], driver_number: int, lap: int, within: int = 10) -> tuple[int, list[int]] | None:
+    """The latest on-track incident involving this driver in the `within` laps up to `lap`:
+    (lap noted, the other cars' numbers). None if there wasn't one."""
+    found = None
+    for m in messages:
+        text, noted = str(m.get("message") or ""), m.get("lap_number")
+        if noted is None or not lap - within <= noted <= lap or "INCIDENT INVOLVING" not in text or "PIT LANE" in text:
+            continue
+        cars = [int(n) for n in CAR.findall(text)]
+        if driver_number in cars and (found is None or noted >= found[0]):
+            found = (noted, [n for n in cars if n != driver_number])
+    return found
