@@ -23,10 +23,11 @@ Tests must never hit the network. They use JSON fixtures in `tests/fixtures/` th
 - `src/f1explained/models.py`: `Stint` and `Pit` dataclasses parsed from API JSON (`Pit` keeps both pit-lane time and stationary time)
 - `src/f1explained/explain.py`: builds the race story (`f1 explain`)
 - `src/f1explained/strategy.py`: explains why a stop happened (`f1 why-pit`), including long stops (damage or a served penalty)
+- `src/f1explained/pace.py`: tyre fade over a stint and the fastest lap, from `laps` lap times
 - `src/f1explained/battles.py`: the rival just ahead/behind around a stop, and whether it was an undercut, overcut or cover
 - `src/f1explained/race.py`: `DriverRace` and `load_driver_race` (one driver's stints, pits, race control messages, result, positions and laps), `race_story`, `stop_reasons`, `stop_laps`, `auto_gaps`; shared by the CLI commands and the menu
-- `src/f1explained/conditions.py`: red flag / safety car / VSC laps from OpenF1 `race_control`
-- `src/f1explained/positions.py`: grid slot, places gained or lost and best position, from OpenF1 `position` + `laps`
+- `src/f1explained/conditions.py`: red flag / safety car / VSC laps from OpenF1 `race_control`, and rain laps from `weather`
+- `src/f1explained/positions.py`: grid slot, places gained or lost, best position and on-track overtakes, from OpenF1 `position`, `laps` and `overtakes`
 - `src/f1explained/penalties.py`: penalties, black-and-white flags and deleted lap times, read from `race_control` message text
 - `src/f1explained/menu.py`: the interactive menu (`f1` with no command); talks to the user only through injected `ask`/`say` functions. `b` goes back a step (`BACK`), and `remember` caches fetches for the session
 - `src/f1explained/gaps.py`: gaps to the cars ahead/behind at a lap, from OpenF1 `intervals` + `laps`
@@ -64,6 +65,6 @@ Tests must never hit the network. They use JSON fixtures in `tests/fixtures/` th
 - Do not commit secrets or API keys.
 
 ## Known data caveat
-The top-level files in `tests/fixtures/` are small hand-written samples in the OpenF1 response shape (synthetic values, not real race results); use them for edge cases only. Real numbers come from `tests/fixtures/monza_2024/` (dry), `sao_paulo_2024/` (rain, red flag, DNF/DNS/DSQ) `kuala_lumpur_2026/` (safety cars, incomplete tyre data) and `las_vegas_2026/` (a front-wing stop and a served penalty), captured from OpenF1 on 2026-11-29. All four have `position` and every driver's `laps` (trimmed to the four fields the code reads). Only Monza has `intervals`, trimmed to the minute before each Norris (#4) stop, so gaps for other drivers or laps are not in it.
+The top-level files in `tests/fixtures/` are small hand-written samples in the OpenF1 response shape (synthetic values, not real race results); use them for edge cases only. Real numbers come from `tests/fixtures/monza_2024/` (dry), `sao_paulo_2024/` (rain, red flag, DNF/DNS/DSQ) `kuala_lumpur_2026/` (safety cars, incomplete tyre data) and `las_vegas_2026/` (a front-wing stop and a served penalty), captured from OpenF1 on 2026-11-29. All four have `position`, `overtakes`, `weather`, `championship_drivers`, `meetings` and every driver's `laps` (trimmed to the six fields the code reads). Only Monza has `intervals`, trimmed to the minute before each Norris (#4) stop, so gaps for other drivers or laps are not in it.
 
-Other things real OpenF1 data does: it answers a query with no matches with a 404 `{"detail": "No results found."}` (treated as `[]`); it allows about 30 requests a minute; `stints` can miss a stint or include a tyre change on the grid with no `pit` row; the 2026 race in Malaysia has `country_name` 'Bahrain'; `starting_grid` has nothing for race sessions (the first `position` reading is the grid instead); and penalty messages have an empty `driver_number`, so the car number comes from the text.
+Other things real OpenF1 data does: it answers a query with no matches with a 404 `{"detail": "No results found."}` (treated as `[]`); it allows about 30 requests a minute; `stints` can miss a stint or include a tyre change on the grid with no `pit` row; the 2026 race in Malaysia has `country_name` 'Bahrain'; `starting_grid` has nothing for race sessions (the first `position` reading is the grid instead); penalty messages have an empty `driver_number`, so the car number comes from the text; `overtakes` includes places swapped while a car is in the pit lane (filtered out using `pit` times); and a `pit` row's `date` can be nearer the pit exit than the entry.
