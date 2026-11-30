@@ -51,8 +51,8 @@ def _fetcher(args: argparse.Namespace) -> api.Fetch:
 def _load_driver_race(args: argparse.Namespace) -> DriverRace:
     fetch = _fetcher(args)
     session = api.find_session(args.year, args.race, args.session, fetch=fetch)
-    driver = api.find_driver(fetch("drivers", session_key=session["session_key"]), args.driver)
-    return load_driver_race(fetch, session, driver)
+    drivers = fetch("drivers", session_key=session["session_key"])
+    return load_driver_race(fetch, session, api.find_driver(drivers, args.driver), drivers)
 
 
 def _gaps(args: argparse.Namespace, race: DriverRace) -> tuple[float | None, float | None]:

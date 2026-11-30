@@ -86,8 +86,8 @@ def ask_year(ask: Ask, say: Say, this_year: int) -> int | None:
         say(f"Please type a year from {FIRST_YEAR} to {this_year}.")
 
 
-def pick_race(fetch: Fetch, ask: Ask, say: Say, now: datetime) -> tuple[dict, dict] | None:
-    """Ask for a season, race and driver. Returns (session, driver), or None to quit."""
+def pick_race(fetch: Fetch, ask: Ask, say: Say, now: datetime) -> tuple[dict, dict, list[dict]] | None:
+    """Ask for a season, race and driver. Returns (session, driver, all drivers), or None to quit."""
     while True:
         year = ask_year(ask, say, now.year)
         if year is None:
@@ -124,7 +124,7 @@ def pick_race(fetch: Fetch, ask: Ask, say: Say, now: datetime) -> tuple[dict, di
         say("OpenF1 has no data for that race, so there's nothing to explain. Pick another race.")
 
     picked = choose(ask, say, "\nDrivers:", [driver_label(d) for d in drivers])
-    return None if picked is None else (session, drivers[picked])
+    return None if picked is None else (session, drivers[picked], drivers)
 
 
 def explain_stop(race: DriverRace, ask: Ask, say: Say) -> None:

@@ -4,8 +4,9 @@ from __future__ import annotations
 
 from .conditions import RED_FLAG, neutralised_at
 from .models import Pit, Stint
-from .penalties import deleted_lap_times, penalty_events
+from .penalties import deleted_lap_times, penalty_events, time_penalties
 from .positions import best_position, grid_position, ordinal, places, position_after_lap
+from .strategy import is_long_stop, served_penalty, usual_stop
 
 STOP_NAMES = {0: "no-stop", 1: "one-stop", 2: "two-stop", 3: "three-stop"}
 
@@ -98,13 +99,15 @@ def explain_race(
     result: dict | None = None,
     positions: list[dict] | None = None,
     laps: list[dict] | None = None,
+    all_pits: list[Pit] | None = None,
 ) -> list[str]:
     """Return one sentence per race event for a single driver.
 
     The optional OpenF1 data adds to the story when it's there:
     `race_control` messages (red flags, penalties, deleted lap times), the driver's
-    `session_result` row (finishing place, DNF/DNS/DSQ), and their `position` and `laps`
-    rows (grid slot, places gained or lost)."""
+    `session_result` row (finishing place, DNF/DNS/DSQ), their `position` and `laps`
+    rows (grid slot, places gained or lost), and every driver's pit stops (to spot an unusually
+    long stop)."""
     if result and result.get("dns"):
         return [f"{driver_name} did not start the race (DNS), so there is no race to explain."]
     if not stints:
@@ -114,6 +117,7 @@ def explain_race(
     number = stints[0].driver_number
     grid = grid_position(positions)
     pit_for_change = _match_pits(stints, pits)
+    all_stationary = [p.stationary for p in (all_pits or pits) if p.stationary]
 
     events: list[tuple[int, str]] = []  # (lap, sentence), sorted by lap at the end
     matched: set[int] = set()  # laps of pit stops that go with a tyre change
@@ -136,6 +140,12 @@ def explain_race(
             text += f", ending {a_or_an(lap_count)} {lap_count}-lap stint on {tyre_word(prev.compound)}s"
         if pit and neutralised_at(race_control, lap) != RED_FLAG:
             text += _stop_positions(positions, laps, lap)
+            penalty = served_penalty(pit, pits, time_penalties(race_control, number), all_stationary)
+            if penalty:
+                text += f". This stop included serving the {penalty[1]}-second time penalty from lap {penalty[0]}"
+            elif is_long_stop(pit.stationary, all_stationary):
+                text += (f". That was a long stop: {pit.stationary:.1f}s stationary when most took about "
+                         f"{usual_stop(all_stationary):.1f}s, which suggests repairs, such as a new front wing")
         events.append((lap, text + "."))
 
     # OpenF1's tyre data sometimes misses a stint, so a pit stop can have no tyre change to go with it.

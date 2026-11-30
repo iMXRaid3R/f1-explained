@@ -1,8 +1,8 @@
 import pytest
 
 from f1explained.conditions import RED_FLAG, SAFETY_CAR
-from f1explained.models import Stint
-from f1explained.strategy import weather_reason, why_pit
+from f1explained.models import Pit, Stint
+from f1explained.strategy import damage_reason, served_penalty, weather_reason, why_pit
 
 
 def test_worn_soft_tyres_are_flagged(nor_stints):
@@ -77,3 +77,47 @@ def test_safety_car_stop_is_cheap_and_ignores_gaps():
 def test_one_lap_old_tyres_is_singular():
     reasons = why_pit("Max Verstappen", stints(("INTERMEDIATE", 1), ("SOFT", 55)), 1)
     assert "tyres that were 1 lap old" in reasons[0]
+
+
+USUAL = [2.2, 2.9, 3.1, 3.4, 3.6, 4.0, 13.4]  # stationary times; the middle one is 3.4s
+
+
+def test_normal_stop_is_not_damage():
+    assert damage_reason(4.0, USUAL) is None
+    assert damage_reason(None, USUAL) is None
+    assert damage_reason(13.4, []) is None
+
+
+def test_long_stop_suggests_damage_and_names_an_incident():
+    # Hadjar, Las Vegas 2026: 13.4s stationary for a new front wing.
+    text = damage_reason(13.4, USUAL, "an incident with George Russell noted on lap 17")
+    assert text.startswith("Long stop: the car was stationary for 13.4s, when most stops in this race took about 3.4s.")
+    assert "new front wing" in text
+    assert text.endswith("It came after an incident with George Russell noted on lap 17, so damage is the likely reason.")
+
+
+def test_penalty_served_at_the_next_stop():
+    # Hamilton, Las Vegas 2026: 10s penalty on lap 17, 13.6s stationary at the lap-20 stop.
+    stop = Pit(44, 20, 32.5, stationary=13.6)
+    assert served_penalty(stop, [stop], [(17, 10)], USUAL) == (17, 10)
+
+
+def test_penalty_already_served_at_an_earlier_stop_does_not_count():
+    first, second = Pit(44, 18, 32.0, stationary=13.0), Pit(44, 30, 32.5, stationary=13.6)
+    assert served_penalty(second, [first, second], [(17, 10)], USUAL) is None
+
+
+def test_penalty_not_counted_if_the_stop_was_too_short_to_serve_it():
+    stop = Pit(44, 20, 22.0, stationary=3.0)
+    assert served_penalty(stop, [stop], [(17, 10)], USUAL) is None
+
+
+def test_long_stop_replaces_wear_and_rival_reasons():
+    reasons = why_pit("Isack Hadjar", stints(("MEDIUM", 26), ("SOFT", 50)), 26, gap_ahead=1.0, long_stop="Long stop: ...", rivals=["Undercut on ..."])
+    assert reasons[1:] == ["Long stop: ..."]
+
+
+def test_rival_sentences_come_before_the_compound_line():
+    reasons = why_pit("Lando Norris", stints(("MEDIUM", 14), ("HARD", 53)), 14, rivals=["Undercut on Charles Leclerc ..."])
+    assert reasons[2] == "Undercut on Charles Leclerc ..."
+    assert reasons[3].startswith("Changing compound")

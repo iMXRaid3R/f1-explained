@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from .conditions import RED_FLAG
-from .models import Stint
+from .models import Pit, Stint
 
 # Rough typical life in laps per compound. These are teaching heuristics,
 # not real team models - real life varies by track, temperature and fuel.
@@ -11,6 +11,8 @@ TYPICAL_LIFE = {"SOFT": 18, "MEDIUM": 28, "HARD": 38, "INTERMEDIATE": 30, "WET":
 WORN_FRACTION = 0.75
 UNDERCUT_GAP_S = 2.5
 DEFEND_GAP_S = 2.0
+# A stop this many seconds longer than the race's usual stationary time means extra work was done.
+LONG_STOP_EXTRA_S = 4.0
 WET_TYRES = {"INTERMEDIATE", "WET"}
 
 
@@ -36,6 +38,53 @@ def weather_reason(old: str, new: str) -> str | None:
     return "The track was drying: dry (slick) tyres are much faster than wet-weather tyres once the surface is dry enough."
 
 
+def usual_stop(all_stationary: list[float]) -> float | None:
+    """The race's usual stationary time: the middle value (median) of every stop's."""
+    times = sorted(all_stationary)
+    return times[len(times) // 2] if times else None
+
+
+def is_long_stop(stationary: float | None, all_stationary: list[float]) -> bool:
+    """True if this stop was at least LONG_STOP_EXTRA_S longer than the race's usual stop."""
+    usual = usual_stop(all_stationary)
+    return stationary is not None and usual is not None and stationary >= usual + LONG_STOP_EXTRA_S
+
+
+def served_penalty(pit: Pit, driver_pits: list[Pit], penalties: list[tuple[int, int]], all_stationary: list[float]) -> tuple[int, int] | None:
+    """(lap given, seconds) if a time penalty was served at this stop, otherwise None.
+
+    A time penalty is served at the driver's next stop: the crew must wait that many seconds
+    before working on the car. So it counts if it was given before this stop, no earlier stop
+    came in between, and the car was stationary for about the penalty plus a usual stop."""
+    usual = usual_stop(all_stationary) or 0
+    for given, seconds in penalties:
+        earlier = [p for p in driver_pits if given <= p.lap < pit.lap]
+        if given <= pit.lap and not earlier and pit.stationary and pit.stationary >= seconds + usual / 2:
+            return given, seconds
+    return None
+
+
+def penalty_stop_reason(given: int, seconds: int, stationary: float) -> str:
+    return (f"Penalty served: the {seconds}-second time penalty from lap {given} was served at this stop. "
+            f"The crew has to wait {seconds} seconds before touching the car, so it was stationary for {stationary:.1f}s.")
+
+
+def damage_reason(stationary: float | None, all_stationary: list[float], incident: str | None = None) -> str | None:
+    """A sentence if this stop was much longer than usual (repairs, not strategy), otherwise None.
+
+    `all_stationary` is every stop's stationary time in the race. `incident` is e.g.
+    'an incident with George Russell noted on lap 17'."""
+    if not is_long_stop(stationary, all_stationary):
+        return None
+    usual = usual_stop(all_stationary)
+    text = (f"Long stop: the car was stationary for {stationary:.1f}s, when most stops in this race took "
+            f"about {usual:.1f}s. That usually means extra work, such as fitting a new front wing after "
+            "damage, or a problem with a wheel.")
+    if incident:
+        text += f" It came after {incident}, so damage is the likely reason."
+    return text
+
+
 def why_pit(
     driver_name: str,
     stints: list[Stint],
@@ -43,10 +92,14 @@ def why_pit(
     gap_ahead: float | None = None,
     gap_behind: float | None = None,
     neutral: str | None = None,
+    long_stop: str | None = None,
+    rivals: list[str] | None = None,
 ) -> list[str]:
     """Return plain-English reasons for the pit stop near `lap`.
 
-    `neutral` is RED_FLAG, SAFETY_CAR or VSC if one was out at the time (see conditions.py)."""
+    `neutral` is RED_FLAG, SAFETY_CAR or VSC if one was out at the time (see conditions.py),
+    `long_stop` a damage_reason() or penalty_stop_reason() sentence, and `rivals` sentences about the cars the driver was
+    racing (see battles.py). Pass a gap as None when a rival sentence already covers that car."""
     prev, cur = find_pit_transition(stints, lap)
     tyre_age = prev.tyre_age_at_start + (prev.laps or 0)
     life = TYPICAL_LIFE.get(prev.compound)
@@ -70,6 +123,8 @@ def why_pit(
         )
     if weather:  # rain or a drying track decides the tyres, not wear or rivals
         return reasons + [weather]
+    if long_stop:  # repairs or a penalty, not strategy, so wear and rivals don't explain it
+        return reasons + [long_stop]
 
     if life and tyre_age >= WORN_FRACTION * life:
         reasons.append(
@@ -93,6 +148,8 @@ def why_pit(
             f"Defence: the car behind was {gap_behind:.1f}s back. Pitting covers the risk "
             "of being undercut."
         )
+
+    reasons += rivals or []
 
     if prev.compound != cur.compound:
         reasons.append(

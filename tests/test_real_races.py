@@ -16,6 +16,7 @@ FIXTURES = Path(__file__).parent / "fixtures"
 MONZA = FIXTURES / "monza_2024"
 SAO_PAULO = FIXTURES / "sao_paulo_2024"
 KUALA_LUMPUR = FIXTURES / "kuala_lumpur_2026"
+LAS_VEGAS = FIXTURES / "las_vegas_2026"
 NOR = 4
 
 
@@ -132,3 +133,26 @@ def test_real_stop_shows_places_lost_in_the_pits(capsys):
     _, lines, _ = run(capsys, "explain", "--year", "2024", "--race", "Monza", "--driver", "NOR", "--data-dir", str(MONZA))
     assert lines[1] == "After lap 1, Lando Norris was 3rd (down 2 places)."
     assert lines[2].endswith("ending a 14-lap stint on mediums (3rd before the stop, 8th after).")
+
+
+def test_real_undercut_and_cover_at_monza(capsys):
+    _, norris, _ = run(capsys, "why-pit", "--year", "2024", "--race", "Monza", "--driver", "NOR", "--lap", "14", "--data-dir", str(MONZA))
+    assert ("Undercut on Charles Leclerc, the car just ahead: Lando Norris pitted first and Charles Leclerc came in "
+            "1 lap later. It worked: Lando Norris came out ahead.") in norris
+    assert not any(line.startswith("Undercut: the car ahead") for line in norris)  # the named rival replaces the gap line
+    _, piastri, _ = run(capsys, "why-pit", "--year", "2024", "--race", "Monza", "--driver", "PIA", "--lap", "16", "--data-dir", str(MONZA))
+    assert any(line.startswith("Cover: Charles Leclerc, the car just behind, pitted on lap 15") and line.endswith("It worked: Oscar Piastri stayed ahead.")
+               for line in piastri)
+
+
+def test_real_front_wing_stop_is_a_long_stop(capsys):
+    _, lines, _ = run(capsys, "why-pit", "--year", "2026", "--race", "Las Vegas", "--driver", "HAD", "--lap", "26", "--data-dir", str(LAS_VEGAS))
+    assert lines[1].startswith("Long stop: the car was stationary for 13.4s, when most stops in this race took about 3.4s.")
+    _, story, _ = run(capsys, "explain", "--year", "2026", "--race", "Las Vegas", "--driver", "HAD", "--data-dir", str(LAS_VEGAS))
+    assert any("(3rd before the stop, 19th after). That was a long stop: 13.4s stationary" in line for line in story)
+
+
+def test_real_penalty_served_at_a_stop(capsys):
+    _, lines, _ = run(capsys, "why-pit", "--year", "2026", "--race", "Las Vegas", "--driver", "HAM", "--lap", "20", "--data-dir", str(LAS_VEGAS))
+    assert "Penalty served: the 10-second time penalty from lap 17 was served at this stop." in lines[2]
+    assert not any(line.startswith("Long stop") for line in lines)
