@@ -41,7 +41,7 @@ First real run: 2026-11-29 evening, 2024 Italian GP (session 9590) and the 2026 
 - [x] AGENTS.md: add naming and commit-message conventions
 - [x] Code quality: `why-pit` says "He came in"; use neutral wording
 - [x] Code quality: `cli._load_driver_data` (six-value tuple) replaced by `_load_driver_race` returning a `_DriverRace` dataclass
-- [ ] AI_USAGE.md: rewrite in my own words; remove placeholders; add how each mistake was caught; fill in "What I would change"
+- [x] AI_USAGE.md: rewritten as paragraphs (drafted by Claude Code 2026-12-04, for me to check it says what I mean); placeholders gone; says how each mistake was caught; "What I would do differently" filled in
 - [ ] Understanding check: be able to explain every line in `src/` and `tests/`
 - [ ] Final: tests pass locally, Actions green on `main`, submit repo link on Canvas
 
