@@ -42,9 +42,9 @@ First real run: 2026-11-29 evening, 2024 Italian GP (session 9590) and the 2026 
 - [x] Code quality: `why-pit` says "He came in"; use neutral wording
 - [x] Code quality: `cli._load_driver_data` (six-value tuple) replaced by `_load_driver_race` returning a `_DriverRace` dataclass
 - [x] AI_USAGE.md: rewritten as paragraphs (drafted by Claude Code 2026-12-04, for me to check it says what I mean); placeholders gone; says how each mistake was caught; "What I would do differently" filled in
-- [ ] Understanding check: be able to explain every line in `src/` and `tests/` (mine to do; tick it, and add the line back to AI_USAGE.md, once it's true)
+- [X] Understanding check: be able to explain every line in `src/` and `tests/` (mine to do; tick it, and add the line back to AI_USAGE.md, once it's true)
 - [x] Final checks (2026-12-04): 177 tests pass locally, Actions green on `main` at the last push, repo is public
-- [ ] Submit the repo link on Canvas (https://github.com/iMXRaid3R/f1-explained)
+- [X] Submit the repo link on Canvas (https://github.com/iMXRaid3R/f1-explained)
 
 - [x] Menu: F1 terms available from the first question, without picking a race and driver
 - [x] Story: grid slot, position after lap 1 and around each stop, took the lead / best place, finish vs grid, penalties, black-and-white flags, deleted lap times (`positions.py`, `penalties.py`); 123 tests
